@@ -1,0 +1,118 @@
+@import url('https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap');
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --font-heading: 'Sora', sans-serif;
+  --font-body: 'Manrope', sans-serif;
+  --font-label: 'Manrope', sans-serif;
+
+  --background-50: 0.985 0.003 90;
+  --background-100: 0.97 0.005 90;
+  --background-200: 0.94 0.007 90;
+  --background-300: 0.90 0.010 90;
+  --background-400: 0.84 0.012 90;
+  --background-500: 0.76 0.012 90;
+  --background-600: 0.66 0.012 90;
+  --background-700: 0.54 0.010 90;
+  --background-800: 0.42 0.010 90;
+  --background-900: 0.32 0.010 90;
+  --background-950: 0.22 0.008 90;
+
+  --primary-50: 0.97 0.020 150;
+  --primary-100: 0.94 0.040 150;
+  --primary-200: 0.90 0.060 150;
+  --primary-300: 0.84 0.090 150;
+  --primary-400: 0.72 0.130 150;
+  --primary-500: 0.62 0.150 150;
+  --primary-600: 0.54 0.150 150;
+  --primary-700: 0.46 0.130 150;
+  --primary-800: 0.38 0.110 150;
+  --primary-900: 0.30 0.090 150;
+  --primary-950: 0.22 0.070 150;
+
+  --accent-50: 0.98 0.020 85;
+  --accent-100: 0.95 0.040 85;
+  --accent-200: 0.91 0.060 82;
+  --accent-300: 0.86 0.090 80;
+  --accent-400: 0.80 0.130 75;
+  --accent-500: 0.74 0.150 70;
+  --accent-600: 0.66 0.150 65;
+  --accent-700: 0.56 0.130 60;
+  --accent-800: 0.46 0.110 55;
+  --accent-900: 0.36 0.090 50;
+  --accent-950: 0.26 0.070 45;
+
+  --secondary-50: 0.97 0.015 110;
+  --secondary-100: 0.94 0.030 110;
+  --secondary-200: 0.90 0.045 110;
+  --secondary-300: 0.84 0.060 108;
+  --secondary-400: 0.74 0.080 105;
+  --secondary-500: 0.65 0.090 100;
+  --secondary-600: 0.57 0.090 100;
+  --secondary-700: 0.48 0.080 100;
+  --secondary-800: 0.40 0.070 100;
+  --secondary-900: 0.31 0.060 100;
+  --secondary-950: 0.23 0.050 100;
+
+  --foreground-50: 0.97 0.005 85;
+  --foreground-100: 0.93 0.007 85;
+  --foreground-200: 0.87 0.010 85;
+  --foreground-300: 0.78 0.012 85;
+  --foreground-400: 0.66 0.015 85;
+  --foreground-500: 0.55 0.015 85;
+  --foreground-600: 0.45 0.015 85;
+  --foreground-700: 0.36 0.015 85;
+  --foreground-800: 0.28 0.015 85;
+  --foreground-900: 0.21 0.015 85;
+  --foreground-950: 0.15 0.012 85;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--font-body);
+  background-color: oklch(var(--background-50));
+  color: oklch(var(--foreground-900));
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-heading);
+}
+
+.font-heading {
+  font-family: var(--font-heading);
+}
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.animate-fade-up {
+  animation: fadeUp 0.7s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.animate-fade-in {
+  animation: fadeIn 0.6s ease both;
+}
+
+/* Anti-spam honeypot field — visually hidden but not via inline styles */
+.contact-honeypot {
+  position: absolute !important;
+  left: -9999px !important;
+  width: 1px !important;
+  height: 1px !important;
+  overflow: hidden !important;
+  opacity: 0 !important;
+  pointer-events: none !important;
+}
