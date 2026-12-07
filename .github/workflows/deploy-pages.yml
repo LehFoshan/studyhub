@@ -1,0 +1,89 @@
+name: Deploy StudyHub to GitHub Pages
+
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: github-pages
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Work out the site base path
+        id: base
+        shell: bash
+        run: |
+          REPO_NAME="${GITHUB_REPOSITORY#*/}"
+          if [[ "$REPO_NAME" == *.github.io ]]; then
+            SITE_BASE="/"
+          else
+            SITE_BASE="/${REPO_NAME}/"
+          fi
+          echo "base=${SITE_BASE}" >> "$GITHUB_OUTPUT"
+          echo "Site will be built for base path: ${SITE_BASE}"
+
+      - name: Install dependencies
+        run: npm install --no-audit --no-fund
+
+      - name: Make sure the Backend connection values exist
+        shell: bash
+        env:
+          BACKEND_URL: ${{ secrets.VITE_PUBLIC_SUPABASE_URL }}
+          BACKEND_KEY: ${{ secrets.VITE_PUBLIC_SUPABASE_ANON_KEY }}
+        run: |
+          touch .env
+          if [ -n "$BACKEND_URL" ] && ! grep -q '^VITE_PUBLIC_SUPABASE_URL=' .env; then
+            echo "VITE_PUBLIC_SUPABASE_URL=\"$BACKEND_URL\"" >> .env
+          fi
+          if [ -n "$BACKEND_KEY" ] && ! grep -q '^VITE_PUBLIC_SUPABASE_ANON_KEY=' .env; then
+            echo "VITE_PUBLIC_SUPABASE_ANON_KEY=\"$BACKEND_KEY\"" >> .env
+          fi
+          echo "Environment keys available:"
+          cut -d= -f1 .env
+
+      - name: Build the site
+        run: npm run build
+        env:
+          BASE_PATH: ${{ steps.base.outputs.base }}
+
+      - name: Add single-page-app fallback
+        run: |
+          cp out/index.html out/404.html
+          touch out/.nojekyll
+
+      - name: Configure GitHub Pages
+        uses: actions/configure-pages@v5
+
+      - name: Upload build output
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: out
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
