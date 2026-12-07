@@ -1,14 +1,26 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { supabase } from '@/lib/supabase';
 import { useAuth } from '@/context/AuthContext';
 import Navbar from '@/components/feature/Navbar';
 import Footer from '@/components/feature/Footer';
+import WeeklyRecapCard from '@/components/feature/WeeklyRecapCard';
+import {
+  buildWeeklySlots,
+  computeStreak,
+  formatDuration,
+  getEnrolledSubjects,
+  getTodayEntries,
+  type CheckRow,
+  type SessionRow,
+} from '@/lib/plan';
 
 type Profile = {
   id: string;
   display_name: string | null;
   level: string;
+  effort?: string | null;
+  session_minutes?: number | null;
   target_university: string | null;
   target_course: string | null;
 };
@@ -28,7 +40,20 @@ type UserSubject = {
   id: number;
   subject_id: number;
   level: string;
+  tier: number | null;
   exam_board: string | null;
+};
+
+type PracticeRow = {
+  id: number;
+  correct: number;
+  total: number;
+  created_at: string;
+};
+
+type MasteryRow = {
+  updated_at: string;
+  mastered: boolean | null;
 };
 
 export default function Dashboard() {
@@ -38,6 +63,10 @@ export default function Dashboard() {
   const [profile, setProfile] = useState<Profile | null>(null);
   const [subjects, setSubjects] = useState<Subject[]>([]);
   const [userSubjects, setUserSubjects] = useState<UserSubject[]>([]);
+  const [sessions, setSessions] = useState<SessionRow[]>([]);
+  const [checks, setChecks] = useState<CheckRow[]>([]);
+  const [practice, setPractice] = useState<PracticeRow[]>([]);
+  const [mastery, setMastery] = useState<MasteryRow[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
   const [switching, setSwitching] = useState(false);
@@ -56,19 +85,39 @@ export default function Dashboard() {
     setLoading(true);
     setError('');
     try {
-      const [profileRes, subjectsRes, userSubjectsRes] = await Promise.all([
-        supabase.from('profiles').select('*').eq('id', user!.id).maybeSingle(),
-        supabase.from('subjects').select('*').order('sort_order'),
-        supabase.from('user_subjects').select('*').eq('user_id', user!.id),
-      ]);
+      const [profileRes, subjectsRes, userSubjectsRes, sessionsRes, checksRes, practiceRes] =
+        await Promise.all([
+          supabase.from('profiles').select('*').eq('id', user!.id).maybeSingle(),
+          supabase.from('subjects').select('*').order('sort_order'),
+          supabase.from('user_subjects').select('*').eq('user_id', user!.id),
+          supabase.from('study_sessions').select('*').eq('user_id', user!.id),
+          supabase.from('calendar_checks').select('*').eq('user_id', user!.id),
+          supabase
+            .from('practice_sessions')
+            .select('id, correct, total, created_at')
+            .eq('user_id', user!.id),
+        ]);
+
+      const masteryRes = await supabase
+        .from('topic_progress')
+        .select('updated_at, mastered')
+        .eq('user_id', user!.id);
 
       if (profileRes.error) throw profileRes.error;
       if (subjectsRes.error) throw subjectsRes.error;
       if (userSubjectsRes.error) throw userSubjectsRes.error;
+      if (sessionsRes.error) throw sessionsRes.error;
+      if (checksRes.error) throw checksRes.error;
+      if (practiceRes.error) throw practiceRes.error;
+      if (masteryRes.error) throw masteryRes.error;
 
       setProfile(profileRes.data as Profile);
       setSubjects((subjectsRes.data as Subject[]) ?? []);
       setUserSubjects((userSubjectsRes.data as UserSubject[]) ?? []);
+      setSessions((sessionsRes.data as SessionRow[]) ?? []);
+      setChecks((checksRes.data as CheckRow[]) ?? []);
+      setPractice((practiceRes.data as PracticeRow[]) ?? []);
+      setMastery((masteryRes.data as MasteryRow[]) ?? []);
     } catch (err) {
       setError(err instanceof Error ? err.message : 'Failed to load your dashboard.');
     } finally {
@@ -107,6 +156,36 @@ export default function Dashboard() {
   );
   const levelLabel = isALevel ? 'A Level' : 'IGCSE';
 
+  const enrolledPlan = useMemo(
+    () => getEnrolledSubjects(profile, subjects, userSubjects),
+    [profile, subjects, userSubjects]
+  );
+
+  const checkMap = useMemo(() => {
+    const map: Record<string, CheckRow> = {};
+    checks.forEach((row) => {
+      map[row.check_date] = row;
+    });
+    return map;
+  }, [checks]);
+
+  const slots = useMemo(() => {
+    const effort = (profile?.effort ?? 'medium') as 'light' | 'medium' | 'heavy';
+    return buildWeeklySlots(sessions, enrolledPlan, effort, profile?.session_minutes ?? 60);
+  }, [sessions, enrolledPlan, profile]);
+
+  const todayEntries = useMemo(() => getTodayEntries(slots, checkMap), [slots, checkMap]);
+  const todayEntry = todayEntries[0];
+
+  const streak = useMemo(
+    () =>
+      computeStreak([
+        ...checks.map((c) => c.check_date),
+        ...practice.map((p) => p.created_at.slice(0, 10)),
+      ]),
+    [checks, practice]
+  );
+
   if (authLoading || loading) {
     return (
       <div className="min-h-screen flex items-center justify-center bg-background-50">
@@ -131,10 +210,16 @@ export default function Dashboard() {
             </h1>
             <p className="mt-1 text-foreground-600">Here's your study setup.</p>
           </div>
-          <span className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-primary-100 text-primary-800 text-sm font-semibold whitespace-nowrap">
-            <i className="ri-graduation-cap-line"></i>
-            {levelLabel}
-          </span>
+          <div className="flex flex-wrap items-center gap-2">
+            <span className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-primary-100 text-primary-800 text-sm font-semibold whitespace-nowrap">
+              <i className="ri-graduation-cap-line"></i>
+              {levelLabel}
+            </span>
+            <span className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-accent-500 text-white text-sm font-bold whitespace-nowrap">
+              <i className="ri-fire-line"></i>
+              {streak}-day streak
+            </span>
+          </div>
         </div>
 
         {error && (
@@ -145,6 +230,122 @@ export default function Dashboard() {
             </button>
           </div>
         )}
+
+        {/* Today's focus */}
+        <section className="mt-6 rounded-xl bg-gradient-to-br from-primary-700 via-primary-600 to-secondary-800 text-white p-6 md:p-7 relative overflow-hidden">
+          <div className="absolute -top-14 -right-8 w-48 h-48 rounded-full bg-white/10 blur-2xl"></div>
+          <div className="absolute bottom-0 left-24 w-32 h-32 rounded-full bg-accent-400/20 blur-2xl"></div>
+          <div className="relative flex flex-col md:flex-row md:items-center md:justify-between gap-5">
+            <div>
+              <p className="text-xs font-semibold uppercase tracking-wide text-white/70">
+                Today ·{' '}
+                {new Date().toLocaleDateString('en-GB', {
+                  weekday: 'long',
+                  day: 'numeric',
+                  month: 'short',
+                })}
+              </p>
+              {todayEntry ? (
+                <>
+                  <h2 className="mt-2 font-heading text-xl md:text-2xl font-bold">
+                    {todayEntry.subjectName}
+                    <span className="text-white/60 font-medium"> · </span>
+                    {formatDuration(todayEntry.durationMinutes)}
+                  </h2>
+                  <p className="mt-1 text-sm text-white/85">{todayEntry.topicTitle}</p>
+                  {todayEntry.checked && (
+                    <p className="mt-2 inline-flex items-center gap-1.5 text-xs font-semibold bg-white/15 px-3 py-1 rounded-full">
+                      <i className="ri-checkbox-circle-fill"></i> Marked complete
+                    </p>
+                  )}
+                </>
+              ) : (
+                <>
+                  <h2 className="mt-2 font-heading text-xl md:text-2xl font-bold">
+                    Rest day — recover well
+                  </h2>
+                  <p className="mt-1 text-sm text-white/80">
+                    Nothing scheduled today. A quick flashcard review keeps the streak alive.
+                  </p>
+                </>
+              )}
+            </div>
+            <div className="flex flex-col sm:flex-row gap-2 shrink-0">
+              {todayEntry && (
+                <Link
+                  to={`/learn/${todayEntry.subjectCode}/${todayEntry.topicIndex}`}
+                  className="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-full bg-white text-primary-800 text-sm font-bold hover:bg-background-100 transition-colors whitespace-nowrap"
+                >
+                  <i className="ri-play-circle-line"></i>
+                  {todayEntry.checked ? 'Revisit lesson' : 'Start today'}
+                </Link>
+              )}
+              <Link
+                to={todayEntry ? '/calendar' : '/flashcards'}
+                className="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-full bg-white/15 backdrop-blur-sm text-white text-sm font-semibold hover:bg-white/25 transition-colors whitespace-nowrap"
+              >
+                <i className={todayEntry ? 'ri-calendar-2-line' : 'ri-stack-line'}></i>
+                {todayEntry ? 'Open calendar' : 'Review cards'}
+              </Link>
+            </div>
+          </div>
+        </section>
+
+        {/* Quick actions */}
+        <section className="mt-4 grid grid-cols-2 lg:grid-cols-4 gap-3">
+          {[
+            {
+              to: '/calendar',
+              icon: 'ri-calendar-check-line',
+              label: 'Study calendar',
+              note: 'See what to learn',
+            },
+            {
+              to: '/practice?mode=cram',
+              icon: 'ri-flashlight-line',
+              label: 'Cram test',
+              note: 'Timed sprint',
+            },
+            {
+              to: '/resources',
+              icon: 'ri-book-open-line',
+              label: 'Resources',
+              note: 'Books & notes',
+            },
+            {
+              to: '/papers',
+              icon: 'ri-file-text-line',
+              label: 'Past papers',
+              note: 'Official links',
+            },
+          ].map((action) => (
+            <Link
+              key={action.to}
+              to={action.to}
+              className="rounded-lg border border-background-200 bg-white p-4 hover:border-primary-300 hover:-translate-y-0.5 transition-all flex items-center gap-3"
+            >
+              <span className="w-9 h-9 rounded-lg bg-primary-100 text-primary-700 flex items-center justify-center shrink-0">
+                <i className={`${action.icon} text-base`}></i>
+              </span>
+              <span className="min-w-0">
+                <span className="block text-sm font-semibold text-foreground-950 truncate">
+                  {action.label}
+                </span>
+                <span className="block text-xs text-foreground-500 truncate">{action.note}</span>
+              </span>
+            </Link>
+          ))}
+        </section>
+
+        {/* Weekly recap */}
+        <div className="mt-4">
+          <WeeklyRecapCard
+            checks={checks}
+            practice={practice}
+            mastery={mastery}
+            streak={streak}
+          />
+        </div>
 
         {/* Level selector */}
         <section className="mt-8 rounded-lg border border-background-200 bg-white p-6">

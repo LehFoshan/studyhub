@@ -6,10 +6,10 @@ import { supabase } from '@/lib/supabase';
 const links = [
   { label: 'Home', to: '/' },
   { label: 'Learn', to: '/learn' },
-  { label: 'Flashcards', to: '/flashcards' },
-  { label: 'Past Papers', to: '/papers' },
-  { label: 'Resources', to: '/resources' },
+  { label: 'Calendar', to: '/calendar' },
   { label: 'Practice', to: '/practice' },
+  { label: 'Flashcards', to: '/flashcards' },
+  { label: 'Resources', to: '/resources' },
 ];
 
 export default function Navbar() {
@@ -39,7 +39,9 @@ export default function Navbar() {
 
         <div className="hidden md:flex items-center gap-1">
           {links.map((link) => {
-            const active = location.pathname === link.to;
+            const active =
+              location.pathname === link.to ||
+              (link.to !== '/' && location.pathname.startsWith(`${link.to}/`));
             return (
               <Link
                 key={link.to}
@@ -82,12 +84,28 @@ export default function Navbar() {
                     Dashboard
                   </Link>
                   <Link
+                    to="/calendar"
+                    onClick={() => setMenuOpen(false)}
+                    className="flex items-center gap-2 px-4 py-2.5 text-sm text-foreground-700 hover:bg-background-100"
+                  >
+                    <i className="ri-calendar-2-line"></i>
+                    Study calendar
+                  </Link>
+                  <Link
                     to="/plan"
                     onClick={() => setMenuOpen(false)}
                     className="flex items-center gap-2 px-4 py-2.5 text-sm text-foreground-700 hover:bg-background-100"
                   >
                     <i className="ri-calendar-check-line"></i>
                     Study plan
+                  </Link>
+                  <Link
+                    to="/papers"
+                    onClick={() => setMenuOpen(false)}
+                    className="flex items-center gap-2 px-4 py-2.5 text-sm text-foreground-700 hover:bg-background-100"
+                  >
+                    <i className="ri-file-text-line"></i>
+                    Past papers
                   </Link>
                   <Link
                     to="/subjects"
@@ -165,11 +183,25 @@ export default function Navbar() {
                   Dashboard
                 </Link>
                 <Link
+                  to="/calendar"
+                  onClick={() => setOpen(false)}
+                  className="px-3 py-2.5 rounded-lg text-sm font-medium text-primary-700 hover:bg-primary-50"
+                >
+                  Study calendar
+                </Link>
+                <Link
                   to="/plan"
                   onClick={() => setOpen(false)}
                   className="px-3 py-2.5 rounded-lg text-sm font-medium text-primary-700 hover:bg-primary-50"
                 >
                   Study plan
+                </Link>
+                <Link
+                  to="/papers"
+                  onClick={() => setOpen(false)}
+                  className="px-3 py-2.5 rounded-lg text-sm font-medium text-primary-700 hover:bg-primary-50"
+                >
+                  Past papers
                 </Link>
                 <Link
                   to="/subjects"

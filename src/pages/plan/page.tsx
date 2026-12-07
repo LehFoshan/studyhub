@@ -229,13 +229,22 @@ export default function Plan() {
               A weekly timetable built around your subjects and effort level.
             </p>
           </div>
-          <Link
-            to="/diagnostic"
-            className="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-background-300 text-sm font-medium text-foreground-700 hover:border-primary-400 transition-colors whitespace-nowrap"
-          >
-            <i className="ri-refresh-line"></i>
-            Re-run diagnostic
-          </Link>
+          <div className="flex flex-wrap gap-2">
+            <Link
+              to="/calendar"
+              className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-primary-500 text-white text-sm font-semibold hover:bg-primary-600 transition-colors whitespace-nowrap"
+            >
+              <i className="ri-calendar-2-line"></i>
+              Open calendar
+            </Link>
+            <Link
+              to="/diagnostic"
+              className="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-background-300 text-sm font-medium text-foreground-700 hover:border-primary-400 transition-colors whitespace-nowrap"
+            >
+              <i className="ri-refresh-line"></i>
+              Re-run diagnostic
+            </Link>
+          </div>
         </div>
 
         {error && (

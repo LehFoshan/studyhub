@@ -22,10 +22,12 @@ export default function Footer() {
               <a href="#study" className="hover:underline">Study</a>
             </h4>
             <ul className="space-y-2.5 text-sm text-background-50/70">
+              <li><Link to="/calendar" className="hover:text-background-50 transition-colors">Study Calendar</Link></li>
+              <li><Link to="/learn" className="hover:text-background-50 transition-colors">Learn</Link></li>
+              <li><Link to="/practice" className="hover:text-background-50 transition-colors">Cram & Practice</Link></li>
+              <li><Link to="/flashcards" className="hover:text-background-50 transition-colors">Flashcards</Link></li>
               <li><Link to="/papers" className="hover:text-background-50 transition-colors">Past Papers</Link></li>
               <li><Link to="/resources" className="hover:text-background-50 transition-colors">Books & Resources</Link></li>
-              <li><Link to="/practice" className="hover:text-background-50 transition-colors">Practice Questions</Link></li>
-              <li><Link to="/dashboard" className="hover:text-background-50 transition-colors">Study Goals</Link></li>
             </ul>
           </div>
 

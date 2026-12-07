@@ -4,7 +4,9 @@ import { supabase } from '@/lib/supabase';
 import { useAuth } from '@/context/AuthContext';
 import Navbar from '@/components/feature/Navbar';
 import Footer from '@/components/feature/Footer';
+import WeeklyRecapCard from '@/components/feature/WeeklyRecapCard';
 import { getCurriculumMap } from '@/data/curriculum';
+import { computeStreak } from '@/lib/plan';
 import { isDue, type ReviewCard } from '@/lib/spacedRepetition';
 
 type Subject = { id: number; code: string; name: string };
@@ -15,6 +17,15 @@ type TopicProgress = {
   quiz_score: number | null;
   quiz_total: number | null;
   mastered: boolean;
+  updated_at?: string | null;
+};
+
+type CheckRow = { check_date: string; subject_code: string };
+type PracticeRow = {
+  correct: number;
+  total: number;
+  created_at: string;
+  mode?: string | null;
 };
 
 export default function Progress() {
@@ -24,6 +35,8 @@ export default function Progress() {
   const [subjects, setSubjects] = useState<Subject[]>([]);
   const [progress, setProgress] = useState<TopicProgress[]>([]);
   const [reviews, setReviews] = useState<ReviewCard[]>([]);
+  const [checks, setChecks] = useState<CheckRow[]>([]);
+  const [practice, setPractice] = useState<PracticeRow[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
 
@@ -48,12 +61,28 @@ export default function Progress() {
         supabase.from('topic_progress').select('*').eq('user_id', user!.id),
         supabase.from('flashcard_reviews').select('*').eq('user_id', user!.id),
       ]);
+      const [checksRes, practiceRes] = await Promise.all([
+        supabase
+          .from('calendar_checks')
+          .select('check_date, subject_code')
+          .eq('user_id', user!.id),
+        supabase
+          .from('practice_sessions')
+          .select('correct, total, created_at, mode')
+          .eq('user_id', user!.id),
+      ]);
+
       if (subjRes.error) throw subjRes.error;
       if (progRes.error) throw progRes.error;
       if (revRes.error) throw revRes.error;
+      if (checksRes.error) throw checksRes.error;
+      if (practiceRes.error) throw practiceRes.error;
+
       setSubjects((subjRes.data as Subject[]) ?? []);
       setProgress((progRes.data as TopicProgress[]) ?? []);
       setReviews((revRes.data as ReviewCard[]) ?? []);
+      setChecks((checksRes.data as CheckRow[]) ?? []);
+      setPractice((practiceRes.data as PracticeRow[]) ?? []);
     } catch (err) {
       setError(err instanceof Error ? err.message : 'Failed to load your progress.');
     } finally {
@@ -93,6 +122,15 @@ export default function Progress() {
   const topSubjects = useMemo(
     () => [...perSubject].sort((a, b) => b.pct - a.pct || b.mastered - a.mastered).slice(0, 6),
     [perSubject]
+  );
+
+  const streak = useMemo(
+    () =>
+      computeStreak([
+        ...checks.map((c) => c.check_date),
+        ...practice.map((p) => p.created_at.slice(0, 10)),
+      ]),
+    [checks, practice]
   );
 
   if (authLoading || loading) {
@@ -181,6 +219,19 @@ export default function Progress() {
               <p className="text-sm text-foreground-500">{s.label}</p>
             </div>
           ))}
+        </section>
+
+        {/* Weekly recap */}
+        <section className="mt-6">
+          <WeeklyRecapCard
+            checks={checks}
+            practice={practice}
+            mastery={progress.map((p) => ({
+              updated_at: p.updated_at ?? '',
+              mastered: p.mastered,
+            }))}
+            streak={streak}
+          />
         </section>
 
         {/* Review reminder */}

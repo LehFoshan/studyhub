@@ -18,29 +18,41 @@ StudyHub is a study hub for IGCSE and A Level students. Students create an accou
 - `/learn/:code/:topicIndex` - Topic lesson (Video / Notes / Quiz / Exam tabs)
 - `/flashcards` - Spaced-repetition flashcards (active recall)
 - `/progress` - My Progress dashboard (topic mastery, quiz scores, cards)
+- `/calendar` - Personalised month calendar: every study day mapped to its exact topic
+- `/practice` - Practice hub: cram tests + adaptive daily practice
+- `/practice/session` - Timed cram test / daily practice question runner
+- `/papers` - Past papers: official CAIE / Edexcel / AQA / OCR portals per subject
+- `/resources` - Curated textbooks, revision notes, websites and videos per subject
 
 ## 3. Core Features
 - [x] Student accounts (email/password sign up + login)
-- [ ] Level selection (IGCSE / A Level, changeable anytime)
-- [ ] Subject selection: mandatory + optional, exam board per subject
-- [ ] Diagnostic exam: auto-scored quiz + self-rating
-- [ ] Study goal generation from diagnostic results
-- [ ] A Level university/course goal
-- [ ] Past papers (official source links)
-- [ ] Books & study resources
-- [ ] Web search for relevant info
-- [ ] Practice: MCQ, short questions, essays (later phase)
+- [x] Level selection (IGCSE / A Level, changeable anytime)
+- [x] Subject selection: mandatory + optional, exam board per subject
+- [x] Diagnostic exam: auto-scored quiz + self-rating
+- [x] Study goal generation from diagnostic results
+- [x] A Level university/course goal
+- [x] Past papers (official exam-board portals per subject)
+- [x] Books & study resources (curated library, filterable by subject/type)
+- [ ] Web search for relevant info (later phase)
+- [x] Practice: MCQ cram tests + adaptive daily practice
 - [x] Topic-based revision notes library (subject > topic)
 - [x] Video lessons per topic (embed + notes)
 - [x] Exam-style questions with mark schemes
 - [x] Flashcard decks with spaced repetition (active recall)
 - [x] "My Progress" dashboard (topics covered & mastered)
+- [x] Personalised study calendar (month view, topic per day, completion ticks)
+- [x] Cram tests (timed, subject or mixed, instant scoring + review)
+- [x] Daily practice (adaptive, weakness-weighted, streak tracking)
+- [x] Personalised dashboard (today's focus, streak, quick actions)
+- [x] Weekly recap card: XP per study day / practice set / correct answer, level ring, earned badges and next-badge goal (dashboard + progress)
 
 ### New tables
 | Table | Purpose |
 |-------|---------|
 | topic_progress | Per-user topic status: video/notes done, quiz score, mastered |
 | flashcard_reviews | Per-user spaced-repetition state per card (ease, interval, due) |
+| calendar_checks | One row per completed study day (subject + topic ticked) |
+| practice_sessions | Cram / daily practice history (mode, subjects, score, duration) |
 
 ## 4. Data Model Design
 

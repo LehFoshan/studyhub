@@ -15,6 +15,8 @@ import LearnSubject from "@/pages/learn/subject/page";
 import LearnTopic from "@/pages/learn/topic/page";
 import Flashcards from "@/pages/flashcards/page";
 import Progress from "@/pages/progress/page";
+import CalendarPage from "@/pages/calendar/page";
+import PracticeSession from "@/pages/practice/session/page";
 
 const routes: RouteObject[] = [
   {
@@ -40,6 +42,14 @@ const routes: RouteObject[] = [
   {
     path: "/practice",
     element: <Practice />,
+  },
+  {
+    path: "/practice/session",
+    element: <PracticeSession />,
+  },
+  {
+    path: "/calendar",
+    element: <CalendarPage />,
   },
   {
     path: "/subjects",
