@@ -84,32 +84,106 @@ export const lessons: Record<string, Lesson> = {
     code: 'math',
     title: 'Mathematics',
     intro:
-      'This session revises the foundational algebra, geometry, and number skills that underpin most IGCSE Mathematics questions.',
+      'This session revises the core number, algebra, geometry, statistics and calculus skills tested across IGCSE Mathematics, grouped by topic.',
     sections: [
       {
-        heading: 'Algebra',
+        heading: 'Number & Arithmetic',
         points: [
-          'Solve linear equations by applying inverse operations to both sides.',
-          'Expand brackets carefully and simplify like terms.',
-          'Factorise quadratics of the form x\u00b2 + bx + c by finding two numbers that multiply to c and add to b.',
-          'Substitute values into formulae and use the correct order of operations (BIDMAS).',
+          'Use place value, negative numbers and the four operations confidently.',
+          'Convert between fractions, decimals and percentages, including recurring decimals.',
+          'Write large and small numbers in standard form a \u00d7 10\u207f where 1 \u2264 a < 10.',
+          'Calculate upper and lower bounds from a value rounded to a given accuracy.',
+          'Apply the rules of indices, including negative and fractional powers.',
         ],
       },
       {
-        heading: 'Geometry and measures',
+        heading: 'Ratio & Proportion',
         points: [
-          'Know area formulas: triangle = \u00bd bh, circle = \u03c0r\u00b2, trapezium = \u00bd(a+b)h.',
-          'Use Pythagoras\u2019 theorem a\u00b2 + b\u00b2 = c\u00b2 for right-angled triangles.',
-          'Apply trigonometric ratios SOHCAHTOA to find missing sides and angles.',
-          'Remember that angles on a straight line sum to 180\u00b0 and in a triangle to 180\u00b0.',
+          'Simplify ratios and divide a quantity into a given ratio.',
+          'Solve direct proportion problems using the unitary method.',
+          'Recognise and solve inverse proportion, where y \u221d 1/x\u207f.',
+          'Use scale factors in recipes, maps and similar figures.',
         ],
       },
       {
-        heading: 'Number and percentages',
+        heading: 'Percentages & Finance',
         points: [
-          'To find a percentage, divide by 100 and multiply; to increase, multiply by 1 + (p/100).',
-          'Express ratios in simplest form and divide quantities in a given ratio.',
-          'Round sensibly and give answers to the degree of accuracy requested.',
+          'Find a percentage of an amount and express one quantity as a percentage of another.',
+          'Calculate percentage increase and decrease, including compound interest.',
+          'Work out reverse percentages to find the original amount.',
+          'Solve profit, loss and VAT problems using multipliers.',
+        ],
+      },
+      {
+        heading: 'Algebraic Expressions & Factorisation',
+        points: [
+          'Expand and simplify expressions, including double brackets.',
+          'Factorise by taking out a common factor and factorising quadratics.',
+          'Simplify algebraic fractions and use the laws of indices.',
+          'Rearrange formulae to change the subject, including when the subject appears twice.',
+        ],
+      },
+      {
+        heading: 'Simultaneous Equations',
+        points: [
+          'Solve two linear simultaneous equations by elimination or substitution.',
+          'Solve a linear and a quadratic equation simultaneously.',
+          'Set up simultaneous equations from a worded or geometric problem.',
+          'Check your solution by substituting back into both equations.',
+        ],
+      },
+      {
+        heading: 'Quadratic Equations & Graphs',
+        points: [
+          'Solve quadratic equations by factorising, completing the square and using the formula.',
+          'Find the turning point of a quadratic by completing the square.',
+          'Sketch quadratic graphs, showing intercepts, roots and the line of symmetry.',
+          'Use the discriminant to determine the number of real roots.',
+        ],
+      },
+      {
+        heading: 'Inequalities & Calculus',
+        points: [
+          'Solve linear inequalities, reversing the sign when multiplying or dividing by a negative.',
+          'Solve quadratic inequalities using a sketch of the curve.',
+          'Find the gradient of a curve by differentiating.',
+          'Locate stationary points by solving dy/dx = 0.',
+        ],
+      },
+      {
+        heading: 'Pythagoras, Trigonometry & Geometry',
+        points: [
+          'Use Pythagoras\u2019 theorem to find missing sides in right-angled triangles.',
+          'Use SOHCAHTOA to find missing sides and angles.',
+          'Use the sine and cosine rules and area = \u00bdab sin C for non-right-angled triangles.',
+          'Use polygon angle facts, including the interior angle sum (n \u2212 2) \u00d7 180\u00b0.',
+        ],
+      },
+      {
+        heading: 'Circles, Sectors & Volume',
+        points: [
+          'Calculate the area and circumference of a circle.',
+          'Find the arc length and area of a sector as a fraction of 360\u00b0.',
+          'Find the volume and surface area of prisms, cylinders, spheres and cones.',
+          'Give answers to a sensible degree of accuracy and include the correct units.',
+        ],
+      },
+      {
+        heading: 'Statistics & Probability',
+        points: [
+          'Find the mean, median, mode and range of data sets and frequency tables.',
+          'Estimate the mean from grouped data using midpoints.',
+          'Draw and use probability trees, including without replacement.',
+          'Use the fact that the probabilities of all outcomes sum to 1.',
+        ],
+      },
+      {
+        heading: 'Transformations, Vectors & Sequences',
+        points: [
+          'Describe and perform translations, rotations, reflections and enlargements.',
+          'Use similar shapes and the scale factor for length, area and volume.',
+          'Find the nth term and the sum of arithmetic sequences and series.',
+          'Add, subtract and find the magnitude of vectors.',
         ],
       },
     ],

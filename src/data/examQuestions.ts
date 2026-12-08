@@ -81,38 +81,131 @@ export const examQuestions: Record<string, ExamQuestion[]> = {
     },
   ],
   math: [
+    // Number & Arithmetic
     {
       question:
-        'Solve the simultaneous equations: 2x + y = 11 and x − y = 1. Show all your working.',
+        'A length is measured as 9 cm correct to the nearest centimetre. (a) Write down the lower bound. (b) Write down the upper bound. (c) A box weighs 120 g correct to 2 significant figures — write down the upper bound of the weight.',
       marks: 4,
       scheme: [
-        'Correct method: add the equations or substitute.',
-        'Correctly eliminates one variable.',
-        'Obtains x = 4.',
-        'Obtains y = 3 (both values needed for full marks).',
+        'Lower bound = 9 − 0.5 = 8.5 cm.',
+        'Upper bound = 9 + 0.5 = 9.5 cm.',
+        '120 g to 2 s.f.: half a unit of the last significant figure = 5 g.',
+        'Upper bound = 125 g.',
       ],
     },
+    // Ratio & Proportion
     {
       question:
-        'A right-angled triangle has a hypotenuse of 13 cm and one side of 5 cm. Calculate the length of the third side and the area of the triangle.',
+        'Pau, Sam and Tia share £240 in the ratio 3 : 4 : 5. Sam and Tia each give £10 of their share to Pau. Work out the new ratio of their amounts in its simplest form.',
+      marks: 4,
+      scheme: [
+        'One part = 240 ÷ 12 = £20, so originally Pau £60, Sam £80, Tia £100.',
+        'Pau receives £20: £80. Sam: £70. Tia: £90.',
+        'New ratio 80 : 70 : 90.',
+        'Simplified to 8 : 7 : 9.',
+      ],
+    },
+    // Percentages & Finance
+    {
+      question:
+        'A bracelet costs 4000 Swiss francs. Its value increases by 7% each year. Work out its value at the end of 3 years, correct to the nearest franc.',
+      marks: 3,
+      scheme: [
+        'Uses the multiplier 1.07 for a 7% increase.',
+        '4000 × 1.07³.',
+        '= 4900 francs (to the nearest franc).',
+      ],
+    },
+    // Algebraic Expressions & Factorisation
+    {
+      question: 'Expand and simplify 3x(2x + 5)(7x − 4).',
+      marks: 3,
+      scheme: [
+        'Expands (2x + 5)(7x − 4) = 14x² + 27x − 20.',
+        'Multiplies the result by 3x.',
+        '= 42x³ + 81x² − 60x.',
+      ],
+    },
+    // Simultaneous Equations
+    {
+      question:
+        'Solve the simultaneous equations 3x + 5y = 8 and 4x + y = −3.5. Show clear algebraic working.',
+      marks: 4,
+      scheme: [
+        'Rearranges one equation to make y (or x) the subject.',
+        'Substitutes to form a single equation in one variable.',
+        'Obtains x = −1.5.',
+        'Obtains y = 2.5.',
+      ],
+    },
+    // Quadratic Equations & Graphs
+    {
+      question:
+        'The curve y = x² + 2x + 3 has a minimum point. (a) Complete the square to write it in the form (x + p)² + q. (b) Write down the coordinates of the minimum point.',
+      marks: 4,
+      scheme: [
+        'Completes the square: (x + 1)² + 2.',
+        'Identifies p = 1 and q = 2.',
+        'Minimum occurs when (x + 1)² = 0, i.e. x = −1.',
+        'Minimum point (−1, 2).',
+      ],
+    },
+    // Inequalities & Calculus
+    {
+      question: 'Solve the inequality 7 − 3t < 2t + 15.',
+      marks: 3,
+      scheme: [
+        'Rearranges to −8 < 5t.',
+        'Divides both sides by 5.',
+        't > −1.6.',
+      ],
+    },
+    // Pythagoras, Trigonometry & Geometry
+    {
+      question:
+        'In triangle ABC, AB = 7 cm, AC = 9 cm and angle BAC = 40°. (a) Calculate BC correct to 3 significant figures. (b) Calculate the area of the triangle.',
       marks: 5,
       scheme: [
-        'Applies Pythagoras: 13² − 5² = 144.',
-        'Third side = 12 cm.',
-        'Uses area = ½ × base × height.',
-        'Correct substitution of the two shorter sides.',
-        'Area = 30 cm² with correct units.',
+        'Uses the cosine rule: BC² = 7² + 9² − 2(7)(9)cos40°.',
+        'BC² ≈ 33.5, so BC ≈ 5.79 cm (3 s.f.).',
+        'Uses area = ½ × 7 × 9 × sin40°.',
+        'Area ≈ 20.2 cm².',
+        'Correct rounding and units.',
       ],
     },
+    // Circles, Sectors & Volume
     {
       question:
-        'A bag contains 5 red, 3 blue and 2 green counters. Two counters are taken without replacement. Find the probability that both are red.',
+        'A sector of a circle has radius 16 cm and angle 140°. Calculate the area of the sector, correct to 3 significant figures.',
+      marks: 2,
+      scheme: [
+        'Uses area = (140/360) × π × 16².',
+        '= 313 cm² (3 s.f.).',
+      ],
+    },
+    // Statistics & Probability
+    {
+      question:
+        'A bag contains 5 red, 3 blue and 2 green counters. Two counters are taken at random without replacement. Find the probability that both counters are red.',
       marks: 4,
       scheme: [
-        'Probability first is red = 5/10.',
+        'Probability the first is red = 5/10.',
         'Recognises the second draw is without replacement: 4/9.',
         'Multiplies: 5/10 × 4/9.',
-        'Final answer = 2/9 (or 0.222...).',
+        'Final answer = 2/9.',
+      ],
+    },
+    // Transformations, Vectors & Sequences
+    {
+      question:
+        'An arithmetic series has 20th term 123 and the sum of the first 30 terms is 2880. Work out the first term a and the common difference d.',
+      marks: 5,
+      scheme: [
+        'Uses a + 19d = 123.',
+        'Uses (30/2)(2a + 29d) = 2880, i.e. 2a + 29d = 192.',
+        'Solves the pair of simultaneous equations.',
+        'd = 6.',
+        'a = 9.',
       ],
     },
   ],

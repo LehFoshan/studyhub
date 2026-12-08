@@ -5,6 +5,7 @@ import { useAuth } from '@/context/AuthContext';
 import Navbar from '@/components/feature/Navbar';
 import Footer from '@/components/feature/Footer';
 import { getCurriculum } from '@/data/curriculum';
+import type { Question } from '@/data/questions';
 
 type Tab = 'video' | 'notes' | 'quiz' | 'exam';
 
@@ -50,6 +51,8 @@ export default function LearnTopic() {
   const [currentIdx, setCurrentIdx] = useState(0);
   const [quizDone, setQuizDone] = useState(false);
   const [showScheme, setShowScheme] = useState(false);
+  const [order, setOrder] = useState<number[]>([]);
+  const [hideTerms, setHideTerms] = useState(false);
 
   useEffect(() => {
     if (authLoading) return;
@@ -122,15 +125,27 @@ export default function LearnTopic() {
     }
   }
 
-  const quiz = useMemo(() => topic?.quiz ?? [], [topic]);
+  const quiz = useMemo<Question[]>(() => topic?.quiz ?? [], [topic]);
+
+  // Shuffle the question order on every attempt so repeat quizzes feel fresh.
+  const activeQuiz = useMemo(
+    () => (order.length === quiz.length && quiz.length > 0 ? order.map((i) => quiz[i]) : quiz),
+    [order, quiz]
+  );
 
   const correctCount = useMemo(
-    () => answers.reduce((n, a, i) => (a === quiz[i]?.answer ? n + 1 : n), 0),
-    [answers, quiz]
+    () => answers.reduce((n, a, i) => (a === activeQuiz[i]?.answer ? n + 1 : n), 0),
+    [answers, activeQuiz]
   );
   const scorePct = quiz.length ? Math.round((correctCount / quiz.length) * 100) : 0;
 
   function startQuiz() {
+    const idxs = quiz.map((_, i) => i);
+    for (let i = idxs.length - 1; i > 0; i -= 1) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [idxs[i], idxs[j]] = [idxs[j], idxs[i]];
+    }
+    setOrder(idxs);
     setAnswers(new Array(quiz.length).fill(-1));
     setCurrentIdx(0);
     setQuizDone(false);
@@ -185,7 +200,7 @@ export default function LearnTopic() {
     { key: 'exam', label: 'Exam question', icon: 'ri-draft-line' },
   ];
 
-  const currentQ = quiz[currentIdx];
+  const currentQ = activeQuiz[currentIdx];
 
   return (
     <div className="min-h-screen bg-background-50">
@@ -287,10 +302,24 @@ export default function LearnTopic() {
         {/* Notes */}
         {tab === 'notes' && (
           <section className="mt-6 rounded-lg border border-background-200 bg-white p-6 md:p-8">
-            <h2 className="font-heading text-xl font-bold text-foreground-950">
-              {topic.notesHeading}
-            </h2>
-            <ul className="mt-5 space-y-3">
+            <div className="flex items-start justify-between gap-3">
+              <h2 className="font-heading text-xl font-bold text-foreground-950">
+                {topic.notesHeading}
+              </h2>
+              <button
+                type="button"
+                onClick={() => setHideTerms((v) => !v)}
+                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full border border-background-300 text-xs font-semibold text-foreground-600 hover:border-primary-400 transition-colors whitespace-nowrap"
+              >
+                <i className={hideTerms ? 'ri-eye-line' : 'ri-eye-off-line'}></i>
+                {hideTerms ? 'Reveal' : 'Active recall'}
+              </button>
+            </div>
+            <ul
+              className={`mt-5 space-y-3 transition-all ${
+                hideTerms ? 'blur-[3px] select-none hover:blur-none' : ''
+              }`}
+            >
               {topic.notes.map((p, i) => (
                 <li key={i} className="flex items-start gap-3 text-foreground-700">
                   <span className="w-6 h-6 rounded-md bg-primary-100 text-primary-700 flex items-center justify-center shrink-0 text-xs font-semibold">
@@ -415,7 +444,7 @@ export default function LearnTopic() {
                 </div>
 
                 <div className="mt-6 space-y-3">
-                  {quiz.map((q, i) => {
+                  {activeQuiz.map((q, i) => {
                     const ok = answers[i] === q.answer;
                     return (
                       <div

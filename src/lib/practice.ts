@@ -9,6 +9,7 @@ export type PoolQuestion = {
   q: string;
   options: string[];
   answer: number;
+  explanation?: string;
 };
 
 export type TopicScore = {
@@ -46,6 +47,7 @@ export function buildPool(subjectCodes: string[]): PoolQuestion[] {
           q: question.q,
           options: question.options,
           answer: question.answer,
+          explanation: question.explanation,
         });
       });
     });

@@ -187,6 +187,13 @@ export default function SessionResults({
                   </p>
                 </div>
 
+                {q.explanation && (
+                  <p className="mt-2 flex items-start gap-1.5 rounded-md bg-background-50 px-3 py-2 text-xs text-foreground-600">
+                    <i className="ri-lightbulb-line text-accent-500 mt-0.5 shrink-0"></i>
+                    <span>{q.explanation}</span>
+                  </p>
+                )}
+
                 <Link
                   to={`/learn/${q.subjectCode}/${q.topicIndex}`}
                   className="mt-3 inline-flex items-center gap-1 text-xs font-semibold text-secondary-700 hover:text-secondary-800"
