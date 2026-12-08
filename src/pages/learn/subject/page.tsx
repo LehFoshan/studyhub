@@ -5,15 +5,7 @@ import { useAuth } from '@/context/AuthContext';
 import Navbar from '@/components/feature/Navbar';
 import Footer from '@/components/feature/Footer';
 import { getCurriculum } from '@/data/curriculum';
-
-type Subject = {
-  id: number;
-  code: string;
-  name: string;
-  level: string;
-  description: string;
-  exam_boards: string[];
-};
+import { lessons } from '@/data/lessons';
 
 type TopicProgress = {
   topic_index: number;
@@ -29,12 +21,12 @@ export default function LearnSubject() {
   const { user, loading: authLoading } = useAuth();
   const navigate = useNavigate();
 
-  const [subject, setSubject] = useState<Subject | null>(null);
   const [progress, setProgress] = useState<TopicProgress[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
 
   const curriculum = code ? getCurriculum(code) : undefined;
+  const lesson = code ? lessons[code] : undefined;
 
   useEffect(() => {
     if (authLoading) return;
@@ -51,17 +43,12 @@ export default function LearnSubject() {
     setLoading(true);
     setError('');
     try {
-      const [subjRes, progRes] = await Promise.all([
-        supabase.from('subjects').select('*').eq('code', code).maybeSingle(),
-        supabase
-          .from('topic_progress')
-          .select('*')
-          .eq('user_id', user!.id)
-          .eq('subject_code', code),
-      ]);
-      if (subjRes.error) throw subjRes.error;
+      const progRes = await supabase
+        .from('topic_progress')
+        .select('*')
+        .eq('user_id', user!.id)
+        .eq('subject_code', code);
       if (progRes.error) throw progRes.error;
-      setSubject(subjRes.data as Subject);
       setProgress((progRes.data as TopicProgress[]) ?? []);
     } catch (err) {
       setError(err instanceof Error ? err.message : 'Failed to load this subject.');
@@ -76,18 +63,7 @@ export default function LearnSubject() {
     return map;
   }, [progress]);
 
-  if (authLoading || loading) {
-    return (
-      <div className="min-h-screen flex items-center justify-center bg-background-50">
-        <div className="text-center">
-          <i className="ri-loader-4-line text-3xl text-primary-500 animate-spin"></i>
-          <p className="mt-3 text-sm text-foreground-500">Loading subject...</p>
-        </div>
-      </div>
-    );
-  }
-
-  if (!curriculum || !subject) {
+  if (!curriculum) {
     return (
       <div className="min-h-screen bg-background-50">
         <Navbar />
@@ -113,11 +89,13 @@ export default function LearnSubject() {
 
   const masteredCount = progress.filter((p) => p.mastered).length;
   const totalTopics = curriculum.topics.length;
+  const totalSubtopics = curriculum.topics.reduce((n, t) => n + t.subtopics.length, 0);
   const pct = totalTopics ? Math.round((masteredCount / totalTopics) * 100) : 0;
 
   return (
     <div className="min-h-screen bg-background-50">
       <Navbar />
+      {loading && <div className="h-0.5 bg-primary-500/70 animate-pulse" />}
 
       <main className="max-w-5xl mx-auto px-4 md:px-6 py-8 md:py-12">
         <Link
@@ -136,16 +114,16 @@ export default function LearnSubject() {
               </span>
               <div>
                 <h1 className="font-heading text-2xl md:text-3xl font-bold text-foreground-950">
-                  {subject.name}
+                  {curriculum.title}
                 </h1>
                 <p className="mt-1 text-sm text-foreground-500">
-                  {totalTopics} topics · {curriculum.topics.reduce((n, t) => n + t.quiz.length, 0)} quiz
-                  questions
+                  {totalTopics} topics · {totalSubtopics} subtopics ·{' '}
+                  {curriculum.topics.reduce((n, t) => n + t.quiz.length, 0)} quiz questions
                 </p>
               </div>
             </div>
             <Link
-              to={`/flashcards?subject=${subject.code}`}
+              to={`/flashcards?subject=${curriculum.code}`}
               className="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-full bg-secondary-500 text-white text-sm font-semibold hover:bg-secondary-600 transition-colors whitespace-nowrap"
             >
               <i className="ri-stack-line"></i>
@@ -153,7 +131,7 @@ export default function LearnSubject() {
             </Link>
           </div>
 
-          <p className="mt-5 text-foreground-600 leading-relaxed">{subject.description}</p>
+          <p className="mt-5 text-foreground-600 leading-relaxed">{lesson?.intro}</p>
 
           <div className="mt-5">
             <div className="flex items-center justify-between text-sm text-foreground-500 mb-1.5">
@@ -170,7 +148,7 @@ export default function LearnSubject() {
         <section className="mt-10">
           <h2 className="font-heading text-xl font-bold text-foreground-950">Topics</h2>
           <p className="mt-1 text-sm text-foreground-600">
-            Each topic has a video lesson, revision notes, a quiz and flashcards.
+            Each topic breaks into focused subtopics, so you can study and quiz one idea at a time.
           </p>
 
           <div className="mt-5 space-y-4">
@@ -194,7 +172,8 @@ export default function LearnSubject() {
                         </h3>
                         <div className="mt-1.5 flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-foreground-500">
                           <span className="inline-flex items-center gap-1">
-                            <i className="ri-play-circle-line"></i>Video
+                            <i className="ri-list-check-2"></i>
+                            {topic.subtopics.length} subtopics
                           </span>
                           <span className="inline-flex items-center gap-1">
                             <i className="ri-file-text-line"></i>
@@ -209,6 +188,21 @@ export default function LearnSubject() {
                             {topic.flashcards.length} cards
                           </span>
                         </div>
+
+                        {topic.subtopics.length > 1 && (
+                          <div className="mt-2.5 flex flex-wrap gap-1.5">
+                            {topic.subtopics.map((st, si) => (
+                              <Link
+                                key={st.index}
+                                to={`/learn/${curriculum.code}/${topic.index}?subtopic=${si}`}
+                                className="inline-flex items-center gap-1 rounded-full bg-background-100 text-foreground-600 px-2.5 py-1 text-xs font-medium hover:bg-primary-100 hover:text-primary-700 transition-colors"
+                              >
+                                {st.title}
+                                <span className="text-foreground-400">{st.quiz.length}</span>
+                              </Link>
+                            ))}
+                          </div>
+                        )}
                       </div>
                     </div>
 
@@ -227,7 +221,7 @@ export default function LearnSubject() {
                         </span>
                       )}
                       <Link
-                        to={`/learn/${subject.code}/${topic.index}`}
+                        to={`/learn/${curriculum.code}/${topic.index}`}
                         className="inline-flex items-center gap-1 px-5 py-2 rounded-full bg-primary-500 text-white text-sm font-semibold hover:bg-primary-600 transition-colors whitespace-nowrap"
                       >
                         Start

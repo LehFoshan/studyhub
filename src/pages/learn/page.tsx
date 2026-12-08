@@ -105,31 +105,28 @@ export default function Learn() {
       if (!q) return true;
       if (s.name.toLowerCase().includes(q)) return true;
       const cur = curriculum[s.code];
-      return !!cur && cur.topics.some((t) => t.title.toLowerCase().includes(q));
+      return (
+        !!cur &&
+        cur.topics.some(
+          (t) =>
+            t.title.toLowerCase().includes(q) ||
+            t.subtopics.some((st) => st.title.toLowerCase().includes(q))
+        )
+      );
     });
   }, [subjects, selectedLevel, selectedBoard, selectedSubject, search, curriculum]);
-
-  if (authLoading || loading) {
-    return (
-      <div className="min-h-screen flex items-center justify-center bg-background-50">
-        <div className="text-center">
-          <i className="ri-loader-4-line text-3xl text-primary-500 animate-spin"></i>
-          <p className="mt-3 text-sm text-foreground-500">Loading the learning hub...</p>
-        </div>
-      </div>
-    );
-  }
 
   return (
     <div className="min-h-screen bg-background-50">
       <Navbar />
+      {loading && <div className="h-0.5 bg-primary-500/70 animate-pulse" />}
 
       <main className="max-w-7xl mx-auto px-4 md:px-6 py-8 md:py-12">
         {/* Header */}
         <div className="text-center max-w-3xl mx-auto">
           <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-accent-100 text-accent-800 text-sm font-medium">
-            <i className="ri-play-circle-line"></i>
-            Video lessons, notes, quizzes & flashcards
+            <i className="ri-list-check-2"></i>
+            Focused subtopics, notes, quizzes & flashcards
           </span>
           <h1 className="mt-5 font-heading text-3xl md:text-5xl font-extrabold text-foreground-950">
             Learn every topic, step by step
@@ -213,7 +210,19 @@ export default function Learn() {
             </span>
           </div>
 
-          {filtered.length === 0 ? (
+          {loading ? (
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+              {Array.from({ length: 6 }).map((_, i) => (
+                <div key={i} className="rounded-lg border border-background-200 bg-white p-5 animate-pulse">
+                  <div className="w-11 h-11 rounded-lg bg-background-100"></div>
+                  <div className="mt-4 h-4 w-2/3 rounded bg-background-100"></div>
+                  <div className="mt-2 h-3 w-full rounded bg-background-100"></div>
+                  <div className="mt-1.5 h-3 w-4/5 rounded bg-background-100"></div>
+                  <div className="mt-4 h-1.5 w-full rounded bg-background-100"></div>
+                </div>
+              ))}
+            </div>
+          ) : filtered.length === 0 ? (
             <div className="rounded-lg border border-dashed border-background-300 bg-background-50 p-10 text-center">
               <i className="ri-search-eye-line text-3xl text-foreground-400"></i>
               <p className="mt-3 text-sm text-foreground-600">

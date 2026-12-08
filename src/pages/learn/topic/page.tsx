@@ -1,18 +1,14 @@
 import { useEffect, useMemo, useState } from 'react';
-import { Link, useNavigate, useParams } from 'react-router-dom';
+import { Link, useNavigate, useParams, useSearchParams } from 'react-router-dom';
 import { supabase } from '@/lib/supabase';
 import { useAuth } from '@/context/AuthContext';
 import Navbar from '@/components/feature/Navbar';
 import Footer from '@/components/feature/Footer';
 import { getCurriculum } from '@/data/curriculum';
+import { getGuide } from '@/data/guides';
 import type { Question } from '@/data/questions';
 
-type Tab = 'video' | 'notes' | 'quiz' | 'exam';
-
-type Subject = {
-  code: string;
-  name: string;
-};
+type Tab = 'notes' | 'quiz' | 'exam';
 
 type TopicProgress = {
   video_done: boolean;
@@ -38,13 +34,13 @@ export default function LearnTopic() {
   const index = Number(topicIndex);
   const curriculum = code ? getCurriculum(code) : undefined;
   const topic = curriculum?.topics[index];
+  const guide = code ? getGuide(code) : undefined;
 
-  const [subject, setSubject] = useState<Subject | null>(null);
   const [progress, setProgress] = useState<TopicProgress>(emptyProgress);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
 
-  const [tab, setTab] = useState<Tab>('video');
+  const [tab, setTab] = useState<Tab>('notes');
 
   // Quiz state
   const [answers, setAnswers] = useState<number[]>([]);
@@ -53,6 +49,12 @@ export default function LearnTopic() {
   const [showScheme, setShowScheme] = useState(false);
   const [order, setOrder] = useState<number[]>([]);
   const [hideTerms, setHideTerms] = useState(false);
+
+  const [searchParams, setSearchParams] = useSearchParams();
+  const [selectedSubtopic, setSelectedSubtopic] = useState<number | null>(() => {
+    const raw = Number(searchParams.get('subtopic'));
+    return Number.isInteger(raw) && raw >= 0 ? raw : null;
+  });
 
   useEffect(() => {
     if (authLoading) return;
@@ -69,19 +71,14 @@ export default function LearnTopic() {
     setLoading(true);
     setError('');
     try {
-      const [subjRes, progRes] = await Promise.all([
-        supabase.from('subjects').select('code, name').eq('code', code).maybeSingle(),
-        supabase
-          .from('topic_progress')
-          .select('*')
-          .eq('user_id', user!.id)
-          .eq('subject_code', code)
-          .eq('topic_index', index)
-          .maybeSingle(),
-      ]);
-      if (subjRes.error) throw subjRes.error;
+      const progRes = await supabase
+        .from('topic_progress')
+        .select('*')
+        .eq('user_id', user!.id)
+        .eq('subject_code', code)
+        .eq('topic_index', index)
+        .maybeSingle();
       if (progRes.error) throw progRes.error;
-      setSubject(subjRes.data as Subject);
       if (progRes.data) {
         const p = progRes.data as TopicProgress;
         setProgress({
@@ -125,7 +122,16 @@ export default function LearnTopic() {
     }
   }
 
-  const quiz = useMemo<Question[]>(() => topic?.quiz ?? [], [topic]);
+  const subtopics = useMemo(() => topic?.subtopics ?? [], [topic]);
+  const activeSubtopic =
+    selectedSubtopic !== null ? subtopics[selectedSubtopic] ?? null : null;
+  const notesHeading = activeSubtopic?.notesHeading ?? topic?.notesHeading ?? '';
+  const notes = activeSubtopic?.notes ?? topic?.notes ?? [];
+
+  const quiz = useMemo<Question[]>(
+    () => (activeSubtopic ? activeSubtopic.quiz : topic?.quiz ?? []),
+    [activeSubtopic, topic]
+  );
 
   // Shuffle the question order on every attempt so repeat quizzes feel fresh.
   const activeQuiz = useMemo(
@@ -139,20 +145,43 @@ export default function LearnTopic() {
   );
   const scorePct = quiz.length ? Math.round((correctCount / quiz.length) * 100) : 0;
 
-  function startQuiz() {
-    const idxs = quiz.map((_, i) => i);
+  function startQuiz(qs: Question[] = quiz) {
+    const idxs = qs.map((_, i) => i);
     for (let i = idxs.length - 1; i > 0; i -= 1) {
       const j = Math.floor(Math.random() * (i + 1));
       [idxs[i], idxs[j]] = [idxs[j], idxs[i]];
     }
     setOrder(idxs);
-    setAnswers(new Array(quiz.length).fill(-1));
+    setAnswers(new Array(qs.length).fill(-1));
     setCurrentIdx(0);
     setQuizDone(false);
   }
 
+  function selectSubtopic(next: number | null) {
+    const target = next !== null ? subtopics[next] ?? null : null;
+    setSelectedSubtopic(target ? next : null);
+    setQuizDone(false);
+    setCurrentIdx(0);
+
+    const nextQuiz = target ? target.quiz : topic?.quiz ?? [];
+    if (tab === 'quiz') {
+      startQuiz(nextQuiz);
+    } else {
+      setAnswers([]);
+      setOrder([]);
+    }
+
+    const params = new URLSearchParams(searchParams);
+    if (target) params.set('subtopic', String(next));
+    else params.delete('subtopic');
+    setSearchParams(params, { replace: true });
+  }
+
   async function finishQuiz() {
     setQuizDone(true);
+    // Mastery is tracked at topic level, so subtopic quizzes show results but
+    // do not overwrite the full-topic score.
+    if (activeSubtopic) return;
     const passed = scorePct >= 67;
     await saveProgress({
       quiz_score: correctCount,
@@ -161,18 +190,7 @@ export default function LearnTopic() {
     });
   }
 
-  if (authLoading || loading) {
-    return (
-      <div className="min-h-screen flex items-center justify-center bg-background-50">
-        <div className="text-center">
-          <i className="ri-loader-4-line text-3xl text-primary-500 animate-spin"></i>
-          <p className="mt-3 text-sm text-foreground-500">Loading lesson...</p>
-        </div>
-      </div>
-    );
-  }
-
-  if (!curriculum || !topic || !subject) {
+  if (!curriculum || !topic) {
     return (
       <div className="min-h-screen bg-background-50">
         <Navbar />
@@ -194,7 +212,6 @@ export default function LearnTopic() {
   }
 
   const tabs: { key: Tab; label: string; icon: string }[] = [
-    { key: 'video', label: 'Video', icon: 'ri-play-circle-line' },
     { key: 'notes', label: 'Notes', icon: 'ri-file-text-line' },
     { key: 'quiz', label: 'Quiz', icon: 'ri-question-line' },
     { key: 'exam', label: 'Exam question', icon: 'ri-draft-line' },
@@ -205,14 +222,15 @@ export default function LearnTopic() {
   return (
     <div className="min-h-screen bg-background-50">
       <Navbar />
+      {loading && <div className="h-0.5 bg-primary-500/70 animate-pulse" />}
 
       <main className="max-w-4xl mx-auto px-4 md:px-6 py-8 md:py-12">
         <Link
-          to={`/learn/${subject.code}`}
+          to={`/learn/${curriculum.code}`}
           className="inline-flex items-center gap-1 text-sm font-medium text-foreground-600 hover:text-primary-700"
         >
           <i className="ri-arrow-left-line"></i>
-          {subject.name}
+          {curriculum.title}
         </Link>
 
         {/* Title */}
@@ -232,12 +250,54 @@ export default function LearnTopic() {
           )}
         </div>
 
+        {/* Subtopics */}
+        {subtopics.length > 1 && (
+          <div className="mt-5">
+            <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wide text-foreground-500">
+              <i className="ri-list-check-2"></i>
+              Subtopics
+            </div>
+            <div className="mt-2 flex flex-wrap gap-2">
+              <button
+                type="button"
+                onClick={() => selectSubtopic(null)}
+                className={`inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full border text-xs font-semibold transition-colors cursor-pointer ${
+                  activeSubtopic
+                    ? 'border-background-300 text-foreground-600 hover:border-primary-400'
+                    : 'bg-primary-500 border-primary-500 text-white'
+                }`}
+              >
+                All subtopics
+                <span className="opacity-80">{topic.quiz.length}</span>
+              </button>
+              {subtopics.map((s, si) => (
+                <button
+                  key={s.index}
+                  type="button"
+                  onClick={() => selectSubtopic(si)}
+                  className={`inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full border text-xs font-semibold transition-colors cursor-pointer ${
+                    activeSubtopic && si === selectedSubtopic
+                      ? 'bg-primary-500 border-primary-500 text-white'
+                      : 'border-background-300 text-foreground-600 hover:border-primary-400'
+                  }`}
+                >
+                  {s.title}
+                  <span className="opacity-70">{s.quiz.length}</span>
+                </button>
+              ))}
+            </div>
+          </div>
+        )}
+
         {/* Tabs */}
         <div className="mt-6 inline-flex flex-wrap gap-1 rounded-full border border-background-200 bg-white p-1">
           {tabs.map((t) => (
             <button
               key={t.key}
-              onClick={() => setTab(t.key)}
+              onClick={() => {
+                setTab(t.key);
+                if (t.key === 'quiz' && answers.length !== quiz.length) startQuiz();
+              }}
               className={`inline-flex items-center gap-2 px-4 py-2 rounded-full text-sm font-medium whitespace-nowrap transition-colors ${
                 tab === t.key
                   ? 'bg-primary-500 text-white'
@@ -250,61 +310,12 @@ export default function LearnTopic() {
           ))}
         </div>
 
-        {/* Video */}
-        {tab === 'video' && (
-          <section className="mt-6">
-            <div className="relative rounded-2xl overflow-hidden border border-background-200">
-              <div className="aspect-video w-full bg-gradient-to-br from-foreground-900 via-foreground-800 to-primary-900 flex items-center justify-center">
-                <div className="text-center px-6">
-                  <a
-                    href={`https://www.youtube.com/results?search_query=${encodeURIComponent(topic.videoQuery)}`}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    onClick={() => saveProgress({ video_done: true })}
-                    className="inline-flex w-20 h-20 rounded-full bg-white/15 backdrop-blur-sm items-center justify-center hover:bg-white/25 transition-colors"
-                    aria-label="Play video lesson"
-                  >
-                    <i className="ri-play-fill text-4xl text-white"></i>
-                  </a>
-                  <h2 className="mt-5 font-heading text-lg md:text-2xl font-bold text-white">
-                    {topic.videoTitle}
-                  </h2>
-                  <p className="mt-2 text-sm text-white/70">
-                    Animated walkthrough of this topic — opens the video lesson in a new tab.
-                  </p>
-                </div>
-              </div>
-            </div>
-
-            <div className="mt-6 rounded-lg border border-background-200 bg-white p-6">
-              <h3 className="font-heading font-semibold text-foreground-950 flex items-center gap-2">
-                <i className="ri-lightbulb-line text-accent-600"></i>
-                While you watch
-              </h3>
-              <ul className="mt-3 space-y-2">
-                {topic.notes.slice(0, 3).map((p, i) => (
-                  <li key={i} className="flex items-start gap-2 text-sm text-foreground-700">
-                    <i className="ri-checkbox-blank-circle-fill text-[6px] text-secondary-500 mt-1.5 shrink-0"></i>
-                    <span>{p}</span>
-                  </li>
-                ))}
-              </ul>
-              <button
-                onClick={() => setTab('notes')}
-                className="mt-5 inline-flex items-center gap-1 text-sm font-semibold text-primary-700 hover:text-primary-800"
-              >
-                Read the full notes <i className="ri-arrow-right-line"></i>
-              </button>
-            </div>
-          </section>
-        )}
-
         {/* Notes */}
         {tab === 'notes' && (
           <section className="mt-6 rounded-lg border border-background-200 bg-white p-6 md:p-8">
             <div className="flex items-start justify-between gap-3">
               <h2 className="font-heading text-xl font-bold text-foreground-950">
-                {topic.notesHeading}
+                {notesHeading}
               </h2>
               <button
                 type="button"
@@ -315,12 +326,28 @@ export default function LearnTopic() {
                 {hideTerms ? 'Reveal' : 'Active recall'}
               </button>
             </div>
+
+            {guide && (
+              <div className="mt-5 rounded-xl overflow-hidden border border-background-200">
+                <img
+                  src={guide.image}
+                  alt={`${guide.title} illustrated notes`}
+                  title={`${guide.title} study notes`}
+                  className="w-full h-40 md:h-52 object-cover"
+                />
+                <p className="px-4 py-2.5 text-xs text-foreground-500 bg-background-50">
+                  <i className="ri-book-read-line mr-1"></i>
+                  {guide.title} — {guide.tagline}
+                </p>
+              </div>
+            )}
+
             <ul
               className={`mt-5 space-y-3 transition-all ${
                 hideTerms ? 'blur-[3px] select-none hover:blur-none' : ''
               }`}
             >
-              {topic.notes.map((p, i) => (
+              {notes.map((p, i) => (
                 <li key={i} className="flex items-start gap-3 text-foreground-700">
                   <span className="w-6 h-6 rounded-md bg-primary-100 text-primary-700 flex items-center justify-center shrink-0 text-xs font-semibold">
                     {i + 1}
@@ -329,6 +356,22 @@ export default function LearnTopic() {
                 </li>
               ))}
             </ul>
+
+            {guide && guide.keyTerms.length > 0 && (
+              <div className="mt-6 rounded-lg border border-secondary-200 bg-secondary-50 p-5">
+                <h3 className="flex items-center gap-2 font-heading font-semibold text-secondary-900">
+                  <i className="ri-key-2-line"></i> Key terms
+                </h3>
+                <dl className="mt-3 grid grid-cols-1 sm:grid-cols-2 gap-3">
+                  {guide.keyTerms.map((term) => (
+                    <div key={term.term} className="text-sm">
+                      <dt className="font-semibold text-foreground-900">{term.term}</dt>
+                      <dd className="text-foreground-600 leading-relaxed">{term.definition}</dd>
+                    </div>
+                  ))}
+                </dl>
+              </div>
+            )}
 
             <div className="mt-7 flex flex-col sm:flex-row gap-3">
               <button
@@ -342,7 +385,7 @@ export default function LearnTopic() {
                 {progress.notes_done ? 'Back to quiz' : 'Mark as read & start quiz'}
               </button>
               <Link
-                to={`/flashcards?subject=${subject.code}`}
+                to={`/flashcards?subject=${curriculum.code}`}
                 className="px-6 py-3 rounded-full border border-background-300 text-sm font-semibold text-foreground-700 hover:border-secondary-400 whitespace-nowrap text-center"
               >
                 Practise with flashcards
@@ -365,7 +408,7 @@ export default function LearnTopic() {
                     Question {currentIdx + 1} of {quiz.length}
                   </span>
                   <span className="text-xs font-medium text-secondary-700 bg-secondary-100 px-2.5 py-1 rounded-full whitespace-nowrap">
-                    {topic.title}
+                    {activeSubtopic ? activeSubtopic.title : topic.title}
                   </span>
                 </div>
                 <div className="h-2 rounded-full bg-background-100 overflow-hidden mb-6">
@@ -405,6 +448,35 @@ export default function LearnTopic() {
                     );
                   })}
                 </div>
+
+                {answers[currentIdx] !== -1 && answers[currentIdx] !== undefined && (
+                  <div
+                    className={`mt-5 rounded-lg border px-4 py-3 text-sm animate-fade-in ${
+                      answers[currentIdx] === currentQ.answer
+                        ? 'border-primary-200 bg-primary-50 text-primary-900'
+                        : 'border-accent-200 bg-accent-50 text-accent-900'
+                    }`}
+                  >
+                    <p className="font-semibold flex items-center gap-1.5">
+                      <i
+                        className={
+                          answers[currentIdx] === currentQ.answer
+                            ? 'ri-checkbox-circle-line'
+                            : 'ri-close-circle-line'
+                        }
+                      ></i>
+                      {answers[currentIdx] === currentQ.answer
+                        ? 'Correct — well done!'
+                        : `Not quite. The answer is ${currentQ.options[currentQ.answer]}.`}
+                    </p>
+                    {answers[currentIdx] !== currentQ.answer && currentQ.explanation && (
+                      <p className="mt-1.5 flex items-start gap-1.5 text-foreground-700 leading-relaxed">
+                        <i className="ri-lightbulb-line text-accent-500 mt-0.5 shrink-0"></i>
+                        <span>Here&apos;s how to do it: {currentQ.explanation}</span>
+                      </p>
+                    )}
+                  </div>
+                )}
 
                 <div className="mt-6 flex items-center justify-between">
                   <button
@@ -458,6 +530,12 @@ export default function LearnTopic() {
                           <i className={`mr-1 ${ok ? 'ri-check-line text-primary-600' : 'ri-close-line text-accent-600'}`}></i>
                           Correct answer: <strong>{q.options[q.answer]}</strong>
                         </p>
+                        {!ok && q.explanation && (
+                          <p className="mt-2 flex items-start gap-1.5 rounded-md bg-background-50 px-3 py-2 text-xs text-foreground-600">
+                            <i className="ri-lightbulb-line text-accent-500 mt-0.5 shrink-0"></i>
+                            <span>{q.explanation}</span>
+                          </p>
+                        )}
                       </div>
                     );
                   })}
@@ -471,7 +549,7 @@ export default function LearnTopic() {
                     Retry quiz
                   </button>
                   <Link
-                    to={`/learn/${subject.code}`}
+                    to={`/learn/${curriculum.code}`}
                     className="px-6 py-3 rounded-full border border-background-300 text-sm font-semibold text-foreground-700 hover:border-primary-400 whitespace-nowrap text-center"
                   >
                     Back to topics
@@ -533,7 +611,7 @@ export default function LearnTopic() {
         <div className="mt-8 flex items-center justify-between">
           {topic.index > 0 ? (
             <Link
-              to={`/learn/${subject.code}/${topic.index - 1}`}
+              to={`/learn/${curriculum.code}/${topic.index - 1}`}
               className="inline-flex items-center gap-1 text-sm font-medium text-foreground-600 hover:text-primary-700"
             >
               <i className="ri-arrow-left-line"></i>Previous topic
@@ -543,7 +621,7 @@ export default function LearnTopic() {
           )}
           {topic.index < curriculum.topics.length - 1 && (
             <Link
-              to={`/learn/${subject.code}/${topic.index + 1}`}
+              to={`/learn/${curriculum.code}/${topic.index + 1}`}
               className="inline-flex items-center gap-1 text-sm font-medium text-foreground-600 hover:text-primary-700"
             >
               Next topic<i className="ri-arrow-right-line"></i>

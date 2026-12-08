@@ -14,8 +14,8 @@ StudyHub is a study hub for IGCSE and A Level students. Students create an accou
 - `/resources` - Books & study resources
 - `/practice` - MCQ / short questions / essays (later phase)
 - `/learn` - Learning hub: subject picker + exam-board filter, topic library
-- `/learn/:code` - Subject topics page (video, notes, quiz, flashcards per topic)
-- `/learn/:code/:topicIndex` - Topic lesson (Video / Notes / Quiz / Exam tabs)
+- `/learn/:code` - Subject topics page, with a subtopic chip per topic (links to a focused lesson)
+- `/learn/:code/:topicIndex` - Topic lesson (Notes / Quiz / Exam tabs), filterable by subtopic via `?subtopic=N`
 - `/flashcards` - Spaced-repetition flashcards (active recall)
 - `/progress` - My Progress dashboard (topic mastery, quiz scores, cards)
 - `/calendar` - Personalised month calendar: every study day mapped to its exact topic
@@ -36,7 +36,8 @@ StudyHub is a study hub for IGCSE and A Level students. Students create an accou
 - [ ] Web search for relevant info (later phase)
 - [x] Practice: MCQ cram tests + adaptive daily practice
 - [x] Topic-based revision notes library (subject > topic)
-- [x] Video lessons per topic (embed + notes)
+- [x] Subtopics per topic: each subtopic carries focused notes, its own question set and flashcards
+- [x] In-app illustrated study guides per subject (replaces external resource links and videos)
 - [x] Exam-style questions with mark schemes
 - [x] Flashcard decks with spaced repetition (active recall)
 - [x] "My Progress" dashboard (topics covered & mastered)
@@ -53,6 +54,8 @@ StudyHub is a study hub for IGCSE and A Level students. Students create an accou
 | flashcard_reviews | Per-user spaced-repetition state per card (ease, interval, due) |
 | calendar_checks | One row per completed study day (subject + topic ticked) |
 | practice_sessions | Cram / daily practice history (mode, subjects, score, duration) |
+| question_bank | Scalable question store: subject, topic, choices, answer, difficulty, explanation |
+| flashcards | Card front/back pairs per topic, generated from the question bank |
 
 ## 4. Data Model Design
 
