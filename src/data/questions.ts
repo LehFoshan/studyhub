@@ -1,3 +1,5 @@
+import { businessQuestionBank } from './business0450';
+
 export type Question = {
   topic: string;
   q: string;
@@ -984,7 +986,8 @@ export const questions: Record<string, Question[]> = {
       explanation: 'Enzymes are proteins that act as biological catalysts, speeding up reactions without being used up.',
     },
   ],
-  business: [
+  business: businessQuestionBank,
+  business_legacy: [
     {
       topic: 'Business Activity & Factors of Production',
       q: 'Which of these is a primary sector activity?',

@@ -17,6 +17,7 @@ import Flashcards from "@/pages/flashcards/page";
 import Progress from "@/pages/progress/page";
 import CalendarPage from "@/pages/calendar/page";
 import PracticeSession from "@/pages/practice/session/page";
+import BusinessCourse from "@/pages/business-0450/page";
 
 const routes: RouteObject[] = [
   {
@@ -78,6 +79,10 @@ const routes: RouteObject[] = [
   {
     path: "/learn/:code/:topicIndex",
     element: <LearnTopic />,
+  },
+  {
+    path: "/business-0450",
+    element: <BusinessCourse />,
   },
   {
     path: "/flashcards",

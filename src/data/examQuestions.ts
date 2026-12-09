@@ -1,3 +1,5 @@
+import { businessUnitExams } from './businessExamBank';
+
 export type ExamQuestion = {
   question: string;
   marks: number;
@@ -326,7 +328,8 @@ export const examQuestions: Record<string, ExamQuestion[]> = {
       ],
     },
   ],
-  business: [
+  business: businessUnitExams,
+  business_legacy: [
     {
       question:
         'Explain the four factors of production and give a real-world example of each.',

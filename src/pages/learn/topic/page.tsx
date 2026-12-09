@@ -598,6 +598,17 @@ export default function LearnTopic() {
                     </ul>
                   </div>
                 )}
+
+                {curriculum.code === 'business' && (
+                  <Link
+                    to="/business-0450"
+                    className="mt-5 inline-flex items-center gap-2 rounded-lg border border-primary-200 bg-primary-50 px-4 py-3 text-sm font-semibold text-primary-800 hover:border-primary-400 transition-colors"
+                  >
+                    <i className="ri-award-line"></i>
+                    Open the full 0450 bank: 2, 4, 6, 8 and 12-mark questions
+                    <i className="ri-arrow-right-line"></i>
+                  </Link>
+                )}
               </>
             ) : (
               <p className="text-sm text-foreground-600">

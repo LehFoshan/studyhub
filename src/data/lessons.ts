@@ -1,3 +1,5 @@
+import { businessLesson } from './business0450';
+
 export type LessonSection = {
   heading: string;
   points: string[];
@@ -291,7 +293,8 @@ export const lessons: Record<string, Lesson> = {
       },
     ],
   },
-  business: {
+  business: businessLesson,
+  business_legacy: {
     code: 'business',
     title: 'Business Studies',
     intro:

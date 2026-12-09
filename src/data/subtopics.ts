@@ -1,3 +1,5 @@
+import { businessSubtopics } from './business0450';
+
 export type SubtopicDef = {
   title: string;
   // Indices into the topic's question list (see src/data/questions.ts).
@@ -622,7 +624,8 @@ export const subtopics: Record<string, Record<string, SubtopicDef[]>> = {
       },
     ],
   },
-  business: {
+  business: businessSubtopics,
+  business_legacy: {
     'Business Activity & Factors of Production': [
       {
         title: 'Sectors of Industry',
