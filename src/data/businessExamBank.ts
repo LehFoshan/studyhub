@@ -139,7 +139,7 @@ export const businessQuestions: TierQuestion[] = [
   {
     id: 'u1-q1',
     unit: 1,
-    chapterLabel: 'Ch 1 · Business Activity',
+    chapterLabel: 'Ch 1 · Business Activity and Economic Sectors',
     marks: 2,
     caseId: 'freshbake',
     prompt: 'Define the term \u201cadded value\u201d.',
@@ -161,7 +161,7 @@ export const businessQuestions: TierQuestion[] = [
   {
     id: 'u1-q2',
     unit: 1,
-    chapterLabel: 'Ch 2 · Classification of Businesses',
+    chapterLabel: 'Ch 1 · Business Activity and Economic Sectors',
     marks: 4,
     caseId: 'freshbake',
     prompt: 'Outline two business sectors in which FreshBake Artisans operates.',
@@ -188,7 +188,7 @@ export const businessQuestions: TierQuestion[] = [
   {
     id: 'u1-q3',
     unit: 1,
-    chapterLabel: 'Ch 3 · Business Growth',
+    chapterLabel: 'Ch 2 · Enterprise, Business Growth and Size',
     marks: 6,
     caseId: 'freshbake',
     prompt:
@@ -221,7 +221,7 @@ export const businessQuestions: TierQuestion[] = [
   {
     id: 'u1-q4',
     unit: 1,
-    chapterLabel: 'Ch 5 · Stakeholder Objectives',
+    chapterLabel: 'Ch 4 · Business Objectives and Stakeholder Objectives',
     marks: 8,
     caseId: 'freshbake',
     prompt:
@@ -254,7 +254,7 @@ export const businessQuestions: TierQuestion[] = [
   {
     id: 'u1-q5',
     unit: 1,
-    chapterLabel: 'Ch 4 · Types of Business Organisation',
+    chapterLabel: 'Ch 3 · Types of Business Organisation',
     marks: 12,
     caseId: 'freshbake',
     prompt:
@@ -293,7 +293,7 @@ export const businessQuestions: TierQuestion[] = [
   {
     id: 'u1-q6',
     unit: 1,
-    chapterLabel: 'Ch 5 · Business Objectives',
+    chapterLabel: 'Ch 4 · Business Objectives and Stakeholder Objectives',
     marks: 6,
     caseId: 'freshbake',
     prompt: 'Explain two possible objectives Maya may have for FreshBake Artisans.',
@@ -326,7 +326,7 @@ export const businessQuestions: TierQuestion[] = [
   {
     id: 'u2-q1',
     unit: 2,
-    chapterLabel: 'Ch 7 · Organisation and Management',
+    chapterLabel: 'Ch 6 · Organisation and Management',
     marks: 2,
     caseId: 'harbourview',
     prompt: 'Define the term \u201cspan of control\u201d.',
@@ -346,7 +346,7 @@ export const businessQuestions: TierQuestion[] = [
   {
     id: 'u2-q2',
     unit: 2,
-    chapterLabel: 'Ch 6 · Motivating Employees',
+    chapterLabel: 'Ch 8 · Motivating Employees',
     marks: 4,
     caseId: 'harbourview',
     prompt: 'Outline two financial methods of motivating Harbour View\u2019s hotel staff.',
@@ -372,7 +372,7 @@ export const businessQuestions: TierQuestion[] = [
   {
     id: 'u2-q3',
     unit: 2,
-    chapterLabel: 'Ch 8 · Recruitment and Training',
+    chapterLabel: 'Ch 5 · Human Resource Management (HRM)',
     marks: 6,
     caseId: 'harbourview',
     prompt: 'Explain two benefits to Harbour View of providing induction training to new staff.',
@@ -403,7 +403,7 @@ export const businessQuestions: TierQuestion[] = [
   {
     id: 'u2-q4',
     unit: 2,
-    chapterLabel: 'Ch 9 · Communication',
+    chapterLabel: 'Ch 7 · Methods of Communication',
     marks: 8,
     caseId: 'harbourview',
     prompt:
@@ -436,7 +436,7 @@ export const businessQuestions: TierQuestion[] = [
   {
     id: 'u2-q5',
     unit: 2,
-    chapterLabel: 'Ch 7 · Leadership Styles',
+    chapterLabel: 'Ch 6 · Organisation and Management',
     marks: 12,
     caseId: 'harbourview',
     prompt:
@@ -475,7 +475,7 @@ export const businessQuestions: TierQuestion[] = [
   {
     id: 'u2-q6',
     unit: 2,
-    chapterLabel: 'Ch 8 · Recruitment',
+    chapterLabel: 'Ch 5 · Human Resource Management (HRM)',
     marks: 12,
     caseId: 'harbourview',
     prompt:
@@ -515,7 +515,7 @@ export const businessQuestions: TierQuestion[] = [
   {
     id: 'u3-q1',
     unit: 3,
-    chapterLabel: 'Ch 10 · Marketing and the Customer',
+    chapterLabel: 'Ch 9 · Marketing and the Market',
     marks: 2,
     caseId: 'nourish',
     prompt: 'Define the term \u201cniche market\u201d.',
@@ -535,7 +535,7 @@ export const businessQuestions: TierQuestion[] = [
   {
     id: 'u3-q2',
     unit: 3,
-    chapterLabel: 'Ch 11 · Market Research',
+    chapterLabel: 'Ch 10 · Market Research',
     marks: 4,
     caseId: 'nourish',
     prompt: 'Outline two methods of primary market research Nourish Kitchen could use.',
@@ -561,7 +561,7 @@ export const businessQuestions: TierQuestion[] = [
   {
     id: 'u3-q3',
     unit: 3,
-    chapterLabel: 'Ch 12 · Marketing Mix: Product',
+    chapterLabel: 'Ch 11 · The Marketing Mix: Product',
     marks: 6,
     caseId: 'nourish',
     prompt: 'Explain two benefits to Nourish Kitchen of building a strong brand image.',
@@ -592,7 +592,7 @@ export const businessQuestions: TierQuestion[] = [
   {
     id: 'u3-q4',
     unit: 3,
-    chapterLabel: 'Ch 13 · Marketing Mix: Price',
+    chapterLabel: 'Ch 12 · The Marketing Mix: Price',
     marks: 8,
     caseId: 'nourish',
     prompt:
@@ -626,7 +626,7 @@ export const businessQuestions: TierQuestion[] = [
   {
     id: 'u3-q5',
     unit: 3,
-    chapterLabel: 'Ch 17 · Marketing Strategy',
+    chapterLabel: 'Ch 16 · Marketing Strategy, Entering New Markets and Legal Control',
     marks: 12,
     caseId: 'nourish',
     prompt:
@@ -667,7 +667,7 @@ export const businessQuestions: TierQuestion[] = [
   {
     id: 'u3-q6',
     unit: 3,
-    chapterLabel: 'Ch 16 · Technology and the Marketing Mix',
+    chapterLabel: 'Ch 15 · E-commerce',
     marks: 6,
     caseId: 'nourish',
     prompt: 'Explain two benefits to Nourish Kitchen of using social media marketing.',
@@ -700,7 +700,7 @@ export const businessQuestions: TierQuestion[] = [
   {
     id: 'u4-q1',
     unit: 4,
-    chapterLabel: 'Ch 18 · Production',
+    chapterLabel: 'Ch 17 · Production of Goods and Services',
     marks: 2,
     caseId: 'craftco',
     prompt: 'Define the term \u201cproductivity\u201d.',
@@ -720,7 +720,7 @@ export const businessQuestions: TierQuestion[] = [
   {
     id: 'u4-q2',
     unit: 4,
-    chapterLabel: 'Ch 19 · Costs and Scale',
+    chapterLabel: 'Ch 20 · Costs, Scale of Production and Break-even Analysis',
     marks: 4,
     caseId: 'craftco',
     prompt: 'Outline two economies of scale Craft & Co could gain from accepting the retailer\u2019s large order.',
@@ -746,7 +746,7 @@ export const businessQuestions: TierQuestion[] = [
   {
     id: 'u4-q3',
     unit: 4,
-    chapterLabel: 'Ch 20 · Quality Production',
+    chapterLabel: 'Ch 21 · Quality of Goods and Services',
     marks: 6,
     caseId: 'craftco',
     prompt: 'Explain two benefits to Craft & Co of introducing quality assurance.',
@@ -777,7 +777,7 @@ export const businessQuestions: TierQuestion[] = [
   {
     id: 'u4-q4',
     unit: 4,
-    chapterLabel: 'Ch 19 · Break-even Analysis',
+    chapterLabel: 'Ch 20 · Costs, Scale of Production and Break-even Analysis',
     marks: 8,
     caseId: 'craftco',
     prompt:
@@ -811,7 +811,7 @@ export const businessQuestions: TierQuestion[] = [
   {
     id: 'u4-q5',
     unit: 4,
-    chapterLabel: 'Ch 21 · Location Decisions',
+    chapterLabel: 'Ch 22 · Location Decisions',
     marks: 12,
     caseId: 'craftco',
     prompt:
@@ -850,7 +850,7 @@ export const businessQuestions: TierQuestion[] = [
   {
     id: 'u4-q6',
     unit: 4,
-    chapterLabel: 'Ch 18 · Production Methods',
+    chapterLabel: 'Ch 17 · Production of Goods and Services',
     marks: 6,
     caseId: 'craftco',
     prompt:
@@ -884,7 +884,7 @@ export const businessQuestions: TierQuestion[] = [
   {
     id: 'u5-q1',
     unit: 5,
-    chapterLabel: 'Ch 23 · Cash flow and Working Capital',
+    chapterLabel: 'Ch 24 · Cash Flow Forecasts',
     marks: 2,
     caseId: 'sunrise',
     prompt: 'Define the term \u201cworking capital\u201d.',
@@ -904,7 +904,7 @@ export const businessQuestions: TierQuestion[] = [
   {
     id: 'u5-q2',
     unit: 5,
-    chapterLabel: 'Ch 22 · Sources of Finance',
+    chapterLabel: 'Ch 23 · Business Finance',
     marks: 4,
     caseId: 'sunrise',
     prompt: 'Outline two internal sources of finance Sunrise Bakery could use for the new kitchen.',
@@ -930,7 +930,7 @@ export const businessQuestions: TierQuestion[] = [
   {
     id: 'u5-q3',
     unit: 5,
-    chapterLabel: 'Ch 23 · Cash-flow Forecasts',
+    chapterLabel: 'Ch 24 · Cash Flow Forecasts',
     marks: 6,
     caseId: 'sunrise',
     prompt: 'Explain two problems a negative net cash flow could cause Sunrise Bakery Ltd.',
@@ -961,7 +961,7 @@ export const businessQuestions: TierQuestion[] = [
   {
     id: 'u5-q4',
     unit: 5,
-    chapterLabel: 'Ch 26 · Analysis of Accounts',
+    chapterLabel: 'Ch 27 · Analysis of Accounts',
     marks: 8,
     caseId: 'sunrise',
     prompt:
@@ -996,7 +996,7 @@ export const businessQuestions: TierQuestion[] = [
   {
     id: 'u5-q5',
     unit: 5,
-    chapterLabel: 'Ch 22 · Business Finance',
+    chapterLabel: 'Ch 23 · Business Finance',
     marks: 12,
     caseId: 'sunrise',
     prompt:
@@ -1036,7 +1036,7 @@ export const businessQuestions: TierQuestion[] = [
   {
     id: 'u5-q6',
     unit: 5,
-    chapterLabel: 'Ch 24 · Income Statements',
+    chapterLabel: 'Ch 25 · Profit and Loss',
     marks: 6,
     caseId: 'sunrise',
     prompt:
@@ -1070,7 +1070,7 @@ export const businessQuestions: TierQuestion[] = [
   {
     id: 'u6-q1',
     unit: 6,
-    chapterLabel: 'Ch 29 · The International Economy',
+    chapterLabel: 'Ch 29 · Business and the International Economy',
     marks: 2,
     caseId: 'solarwave',
     prompt: 'Define the term \u201cglobalisation\u201d.',
@@ -1090,7 +1090,7 @@ export const businessQuestions: TierQuestion[] = [
   {
     id: 'u6-q2',
     unit: 6,
-    chapterLabel: 'Ch 29 · Protectionism',
+    chapterLabel: 'Ch 29 · Business and the International Economy',
     marks: 4,
     caseId: 'solarwave',
     prompt: 'Outline two reasons why a government might impose a tariff on imported solar panels.',
@@ -1116,7 +1116,7 @@ export const businessQuestions: TierQuestion[] = [
   {
     id: 'u6-q3',
     unit: 6,
-    chapterLabel: 'Ch 30 · Multinational Companies',
+    chapterLabel: 'Ch 29 · Business and the International Economy',
     marks: 6,
     caseId: 'solarwave',
     prompt: 'Explain two benefits to Vietnam of SolarWave building a factory there.',
@@ -1147,7 +1147,7 @@ export const businessQuestions: TierQuestion[] = [
   {
     id: 'u6-q4',
     unit: 6,
-    chapterLabel: 'Ch 31 · Exchange Rates',
+    chapterLabel: 'Ch 29 · Business and the International Economy',
     marks: 8,
     caseId: 'solarwave',
     prompt:
@@ -1181,7 +1181,7 @@ export const businessQuestions: TierQuestion[] = [
   {
     id: 'u6-q5',
     unit: 6,
-    chapterLabel: 'Ch 28 & 30 · Ethics and MNCs',
+    chapterLabel: 'Ch 30 & 31 · Environment, Ethics and Pressure Groups',
     marks: 12,
     caseId: 'solarwave',
     prompt:
@@ -1220,7 +1220,7 @@ export const businessQuestions: TierQuestion[] = [
   {
     id: 'u6-q6',
     unit: 6,
-    chapterLabel: 'Ch 27 · Government Policy',
+    chapterLabel: 'Ch 28 · Economic Issues',
     marks: 8,
     caseId: 'solarwave',
     prompt:

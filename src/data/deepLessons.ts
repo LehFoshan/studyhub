@@ -1,3 +1,5 @@
+import { businessDeepLessons } from './business0450';
+
 export type LessonBlock = {
   // Matches the subtopic title so the right section can be highlighted.
   subtopic: string;
@@ -675,6 +677,10 @@ const mathLessons: DeepLesson[] = [
 
 const deepLessons: Record<string, TopicLessons> = {
   math: mathLessons.reduce<TopicLessons>((acc, lesson) => {
+    acc[lesson.topic] = [...(acc[lesson.topic] ?? []), lesson];
+    return acc;
+  }, {}),
+  business: businessDeepLessons.reduce<TopicLessons>((acc, lesson) => {
     acc[lesson.topic] = [...(acc[lesson.topic] ?? []), lesson];
     return acc;
   }, {}),
