@@ -1,4 +1,5 @@
 import { businessQuestionBank } from './business0450';
+import { extraQuestions } from './extraQuestions';
 
 export type Question = {
   topic: string;
@@ -2077,3 +2078,9 @@ export const questions: Record<string, Question[]> = {
     },
   ],
 };
+
+// Merge the supplementary bank in so every subject has a pool deep enough to
+// build a full 15-question quiz (focus + same-topic + spaced recall).
+Object.entries(extraQuestions).forEach(([code, extra]) => {
+  questions[code] = [...(questions[code] ?? []), ...extra];
+});

@@ -16,6 +16,8 @@ StudyHub is a study hub for IGCSE and A Level students. Students create an accou
 - `/learn` - Learning hub: subject picker + exam-board filter, topic library
 - `/learn/:code` - Subject topics page, with a subtopic chip per topic (links to a focused lesson)
 - `/learn/:code/:topicIndex` - Topic lesson (Notes / Quiz / Exam tabs), filterable by subtopic via `?subtopic=N`
+- `/exam-bank/:code` - Full subject exam bank with self-marking mark schemes (all subjects)
+- `/business-0450` - Cambridge 0450 course hub: rubric table + 2/4/6/8/12-mark AO-tagged bank
 - `/flashcards` - Spaced-repetition flashcards (active recall)
 - `/progress` - My Progress dashboard (topic mastery, quiz scores, cards)
 - `/calendar` - Personalised month calendar: every study day mapped to its exact topic
@@ -36,6 +38,9 @@ StudyHub is a study hub for IGCSE and A Level students. Students create an accou
 - [ ] Web search for relevant info (later phase)
 - [x] Practice: MCQ cram tests + adaptive daily practice
 - [x] Topic-based revision notes library (subject > topic)
+- [x] Every quiz is a full 15 questions: focus subtopic questions + same-topic + spaced recall, each labelled
+- [x] Notes are teacher-style lessons: objectives, concept, method steps, worked example, common mistake, quiz checklist, examiner tips
+- [x] Mark-scheme exam bank for every subject (`/exam-bank/:code`) with tap-to-award self-marking
 - [x] Subtopics per topic: each subtopic carries focused notes, its own question set and flashcards
 - [x] In-app illustrated study guides per subject (replaces external resource links and videos)
 - [x] Exam-style questions with mark schemes

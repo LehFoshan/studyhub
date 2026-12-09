@@ -18,6 +18,7 @@ import Progress from "@/pages/progress/page";
 import CalendarPage from "@/pages/calendar/page";
 import PracticeSession from "@/pages/practice/session/page";
 import BusinessCourse from "@/pages/business-0450/page";
+import ExamBank from "@/pages/exam-bank/page";
 
 const routes: RouteObject[] = [
   {
@@ -83,6 +84,10 @@ const routes: RouteObject[] = [
   {
     path: "/business-0450",
     element: <BusinessCourse />,
+  },
+  {
+    path: "/exam-bank/:code",
+    element: <ExamBank />,
   },
   {
     path: "/flashcards",
