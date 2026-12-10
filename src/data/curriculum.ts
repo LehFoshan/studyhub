@@ -16,6 +16,8 @@ export type Subtopic = {
   notes: string[];
   quiz: Question[];
   flashcards: Flashcard[];
+  // Edexcel grade band, when the subject supplies one.
+  level?: string;
 };
 
 export type Topic = {
@@ -97,6 +99,7 @@ function buildSubtopics(
       notes: def.notes.length > 0 ? def.notes : fallbackNotes,
       quiz: qs,
       flashcards: buildSubtopicFlashcards(code, topicIndex, built.length, qs),
+      level: def.level,
     });
   });
 

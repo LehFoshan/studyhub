@@ -1,4 +1,5 @@
 import { businessQuestionBank } from './business0450';
+import { mathQuestionBank } from './mathEdexcel';
 import { extraQuestions } from './extraQuestions';
 
 export type Question = {
@@ -2084,3 +2085,7 @@ export const questions: Record<string, Question[]> = {
 Object.entries(extraQuestions).forEach(([code, extra]) => {
   questions[code] = [...(questions[code] ?? []), ...extra];
 });
+
+// Mathematics follows the Edexcel eight-strand structure, so its question bank
+// lives in ./mathEdexcel.ts and replaces the older four-strand topic list.
+questions.math = mathQuestionBank;

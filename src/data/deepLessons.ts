@@ -675,8 +675,55 @@ const mathLessons: DeepLesson[] = [
   },
 ];
 
+// The hand-written lesson blocks below were authored per old topic. Map each
+// one onto its Edexcel strand so the new topic list keeps the same teaching text.
+const mathStrandByOldTopic: Record<string, string> = {
+  'Number & Arithmetic': 'Numbers',
+  'Ratio & Proportion': 'Ratio, Proportion and Finance',
+  'Percentages & Finance': 'Ratio, Proportion and Finance',
+  'Algebraic Expressions & Factorisation': 'Algebra',
+  'Simultaneous Equations': 'Algebra',
+  'Quadratic Equations & Graphs': 'Algebra',
+  'Inequalities & Calculus': 'Algebra',
+  'Pythagoras, Trigonometry & Geometry': 'Trigonometry and Vectors',
+  'Circles, Sectors & Volume': 'Geometry',
+  'Statistics & Probability': 'Statistics',
+  'Transformations, Vectors & Sequences': 'Graphs',
+};
+
+const mathStrandLessons: DeepLesson[] = (() => {
+  const order: string[] = [];
+  const grouped = new Map<string, { blocks: LessonBlock[]; objectives: string[]; examTip: string }>();
+
+  mathLessons.forEach((lesson) => {
+    const strand = mathStrandByOldTopic[lesson.topic];
+    if (!strand) return;
+    let entry = grouped.get(strand);
+    if (!entry) {
+      entry = { blocks: [], objectives: [], examTip: lesson.examTip };
+      grouped.set(strand, entry);
+      order.push(strand);
+    }
+    entry.blocks.push(...lesson.blocks);
+    lesson.objectives.forEach((objective) => {
+      if (!entry!.objectives.includes(objective)) entry!.objectives.push(objective);
+    });
+  });
+
+  return order.map((strand) => {
+    const entry = grouped.get(strand)!;
+    return {
+      code: 'math',
+      topic: strand,
+      objectives: entry.objectives.slice(0, 3),
+      blocks: entry.blocks,
+      examTip: entry.examTip,
+    };
+  });
+})();
+
 const deepLessons: Record<string, TopicLessons> = {
-  math: mathLessons.reduce<TopicLessons>((acc, lesson) => {
+  math: mathStrandLessons.reduce<TopicLessons>((acc, lesson) => {
     acc[lesson.topic] = [...(acc[lesson.topic] ?? []), lesson];
     return acc;
   }, {}),

@@ -215,8 +215,8 @@ export default function LearnSubject() {
                         </div>
 
                         {topic.subtopics.length > 1 && (
-                          <div className="mt-2.5 flex flex-wrap gap-1.5">
-                            {topic.subtopics.map((st, si) => (
+                          <div className="mt-2.5 flex flex-wrap items-center gap-1.5">
+                            {topic.subtopics.slice(0, 6).map((st, si) => (
                               <Link
                                 key={st.index}
                                 to={`/learn/${curriculum.code}/${topic.index}?subtopic=${si}`}
@@ -226,6 +226,14 @@ export default function LearnSubject() {
                                 <span className="text-foreground-400">{st.quiz.length}</span>
                               </Link>
                             ))}
+                            {topic.subtopics.length > 6 && (
+                              <Link
+                                to={`/learn/${curriculum.code}/${topic.index}`}
+                                className="inline-flex items-center gap-1 rounded-full bg-primary-50 text-primary-700 px-2.5 py-1 text-xs font-semibold hover:bg-primary-100 transition-colors whitespace-nowrap"
+                              >
+                                +{topic.subtopics.length - 6} more
+                              </Link>
+                            )}
                           </div>
                         )}
                       </div>

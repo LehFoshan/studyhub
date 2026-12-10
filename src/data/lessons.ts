@@ -1,4 +1,5 @@
 import { businessLesson } from './business0450';
+import { mathLesson } from './mathEdexcel';
 
 export type LessonSection = {
   heading: string;
@@ -746,6 +747,9 @@ export const lessons: Record<string, Lesson> = {
     ],
   },
 };
+
+// Mathematics is defined in ./mathEdexcel.ts with the Edexcel eight-strand structure.
+lessons.math = mathLesson;
 
 export function getLesson(code: string): Lesson | undefined {
   return lessons[code];

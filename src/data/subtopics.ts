@@ -1,4 +1,5 @@
 import { businessSubtopics } from './business0450';
+import { mathSubtopics } from './mathEdexcel';
 
 export type SubtopicDef = {
   title: string;
@@ -6,6 +7,8 @@ export type SubtopicDef = {
   questions: number[];
   // Focused revision points shown on the subtopic's Notes tab.
   notes: string[];
+  // Optional Edexcel grade band shown alongside the subtopic.
+  level?: string;
 };
 
 // Topic -> subtopics. Keyed by subject code then by the exact topic title used
@@ -1320,6 +1323,9 @@ export const subtopics: Record<string, Record<string, SubtopicDef[]>> = {
     ],
   },
 };
+
+// Mathematics follows the Edexcel eight-strand structure from ./mathEdexcel.ts.
+subtopics.math = mathSubtopics;
 
 export function getSubtopicDefs(code: string, topic: string): SubtopicDef[] {
   return subtopics[code]?.[topic] ?? [];

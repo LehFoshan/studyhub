@@ -74,8 +74,14 @@ export default function LessonView({
     if (deep) {
       if (!subtopicTitle) return deep.blocks;
       const active = deep.blocks.filter((b) => b.subtopic === subtopicTitle);
-      const rest = deep.blocks.filter((b) => b.subtopic !== subtopicTitle);
-      return [...active, ...rest];
+      if (active.length > 0) {
+        const rest = deep.blocks.filter((b) => b.subtopic !== subtopicTitle);
+        return [...active, ...rest];
+      }
+      // This subtopic has its own notes but no hand-written teaching block yet,
+      // so teach it from its notes and keep the strand's own blocks underneath.
+      const fromNotes = buildFallbackBlocks(topicTitle, subtopicTitle, notes, guide);
+      return [...fromNotes, ...deep.blocks.slice(0, 3)];
     }
     return buildFallbackBlocks(topicTitle, subtopicTitle, notes, guide);
   }, [deep, subtopicTitle, topicTitle, notes, guide]);

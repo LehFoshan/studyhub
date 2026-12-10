@@ -1,4 +1,5 @@
 import { businessUnitExams } from './businessExamBank';
+import { mathSectionExams } from './mathEdexcel';
 
 export type ExamQuestion = {
   question: string;
@@ -880,6 +881,9 @@ export const examQuestions: Record<string, ExamQuestion[]> = {
     },
   ],
 };
+
+// Mathematics uses one exam question per Edexcel strand (see ./mathEdexcel.ts).
+examQuestions.math = mathSectionExams;
 
 export function getExamQuestions(code: string): ExamQuestion[] {
   return examQuestions[code] ?? [];

@@ -338,6 +338,12 @@ export default function LearnTopic() {
                 <h2 className="mt-2 font-heading text-xl font-bold text-foreground-950">
                   {notesHeading}
                 </h2>
+                {activeSubtopic?.level && (
+                  <span className="mt-2 inline-flex items-center gap-1 rounded-full bg-secondary-100 px-2.5 py-1 text-[11px] font-bold text-secondary-800 whitespace-nowrap">
+                    <i className="ri-bar-chart-grouped-line"></i>
+                    {activeSubtopic.level}
+                  </span>
+                )}
               </div>
             </div>
 
