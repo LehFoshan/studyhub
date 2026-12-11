@@ -906,6 +906,11 @@ examQuestions.cs = appliedExams('cs');
 examQuestions.english = appliedExams('english');
 examQuestions.eng_lit = appliedExams('eng_lit');
 
+// Accounting and Geography use one exam question per unit
+// (see ./accounting, ./geography).
+examQuestions.accounting = appliedExams('accounting');
+examQuestions.geography = appliedExams('geography');
+
 export function getExamQuestions(code: string): ExamQuestion[] {
   return examQuestions[code] ?? [];
 }

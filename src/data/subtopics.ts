@@ -1348,6 +1348,10 @@ subtopics.cs = appliedSubtopics('cs');
 subtopics.english = appliedSubtopics('english');
 subtopics.eng_lit = appliedSubtopics('eng_lit');
 
+// Accounting and Geography use one subtopic per chapter.
+subtopics.accounting = appliedSubtopics('accounting');
+subtopics.geography = appliedSubtopics('geography');
+
 export function getSubtopicDefs(code: string, topic: string): SubtopicDef[] {
   return subtopics[code]?.[topic] ?? [];
 }

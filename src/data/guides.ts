@@ -418,35 +418,43 @@ export const GUIDES: Record<string, StudyGuide> = {
   accounting: {
     code: 'accounting',
     title: 'Accounting',
-    tagline: 'Double entry, the accounting equation and financial statements.',
+    tagline: 'Double entry, financial statements, adjustments and ratio analysis.',
     overview:
-      'Accounting records and reports the financial life of a business. This guide covers the accounting equation, double-entry bookkeeping and the key financial statements, with the accuracy the subject demands.',
+      'Accounting records and reports the financial life of a business. This guide follows the course’s four units: the accounting equation and double entry, preparing financial statements, adjustments and control, then analysis and decision making — with the accuracy and reasoning the subject demands.',
     image:
       'https://readdy.ai/api/search-image?query=Accounting%20desk%20with%20ledger%20book%2C%20calculator%2C%20financial%20statements%20and%20pen%2C%20soft%20natural%20light%2C%20clean%20neutral%20background%2C%20editorial%20finance%20aesthetic%20with%20shallow%20depth%20of%20field&width=1200&height=600&seq=guide-accounting-hero&orientation=landscape',
     readMinutes: 9,
     sections: [
       {
-        heading: 'The accounting equation',
+        heading: 'The accounting equation and double entry',
         body: [
-          'Assets = Liabilities + Equity (Capital).',
-          'Assets are what a business owns; liabilities are what it owes.',
-          'Every transaction affects at least two accounts — this is double entry.',
+          'Assets = Liabilities + Capital. Assets are what the business owns; liabilities are what it owes; capital is the owner’s stake.',
+          'Every transaction is recorded twice: a debit increasing assets and expenses, and an equal credit increasing liabilities, capital and income.',
+          'Transactions enter the books of prime entry — sales and purchases day books, the cash book — before being posted to the ledgers.',
         ],
       },
       {
-        heading: 'Double entry',
+        heading: 'Preparing financial statements',
         body: [
-          'Debits increase assets and expenses; credits increase liabilities, equity and income.',
-          'For every debit there is an equal credit.',
-          'The trial balance lists all debit and credit balances to check they match.',
+          'A trial balance lists every balance to check total debits equal total credits, though it cannot catch errors of principle or complete omission.',
+          'Gross profit = revenue − cost of sales, where cost of sales = opening inventory + purchases − closing inventory. Profit for the year then deducts the expenses.',
+          'The statement of financial position shows assets, liabilities and capital on a single date, with non-current assets at net book value.',
         ],
       },
       {
-        heading: 'Financial statements',
+        heading: 'Adjustments and control',
         body: [
-          'The income statement shows profit = revenue − expenses over a period.',
-          'The statement of financial position shows assets, liabilities and capital at a point in time.',
-          'Depreciation spreads the cost of a non-current asset over its useful life.',
+          'Depreciation spreads an asset’s cost over its useful life — straight-line charges an equal amount, reducing balance charges a percentage of book value.',
+          'Accruals add expenses incurred but unpaid; prepayments deduct expenses paid in advance. Bad debts are written off under the prudence principle.',
+          'A bank reconciliation explains differences such as unpresented cheques, and control accounts prove a ledger agrees with its list of balances.',
+        ],
+      },
+      {
+        heading: 'Analysis and decision making',
+        body: [
+          'Profitability: gross profit margin and profit margin express profit as a percentage of revenue; return on capital employed measures profit on the owner’s investment.',
+          'Liquidity: the current ratio compares current assets with current liabilities; the liquid ratio removes inventory for a stricter test.',
+          'Cash flow is not profit. A forecast predicts receipts and payments, and a profitable business can still fail if it runs short of cash to pay its debts.',
         ],
       },
     ],
@@ -454,45 +462,54 @@ export const GUIDES: Record<string, StudyGuide> = {
       { term: 'Debit', definition: 'An entry that increases assets or expenses.' },
       { term: 'Trial balance', definition: 'A list of all balances to check debits equal credits.' },
       { term: 'Depreciation', definition: 'The fall in value of an asset over its useful life.' },
+      { term: 'Current ratio', definition: 'Current assets divided by current liabilities.' },
     ],
     examTips: [
       'Keep debits and credits balanced for every entry.',
       'Show workings in calculations for method marks.',
-      'Use correct headings and formats in statements.',
+      'Interpret each ratio, do not just calculate it.',
     ],
   },
   geography: {
     code: 'geography',
     title: 'Geography',
-    tagline: 'Physical processes, people and the environment.',
+    tagline: 'Rivers, coasts, tectonics, population and development.',
     overview:
-      'Geography connects physical processes with human activity. This guide covers plate tectonics, rivers, urbanisation and development, with the case-study detail and map skills exams test.',
+      'Geography connects physical processes with human activity. This guide follows the course’s four units: rivers, coasts and climate, tectonics and landscapes, population and settlement, then development and the environment — with the case-study detail and map skills exams test.',
     image:
       'https://readdy.ai/api/search-image?query=Geography%20study%20scene%20with%20topographic%20map%2C%20globe%2C%20compass%20and%20notebook%20on%20a%20wooden%20desk%2C%20soft%20natural%20light%2C%20clean%20neutral%20background%2C%20editorial%20aesthetic%20with%20shallow%20depth%20of%20field&width=1200&height=600&seq=guide-geography-hero&orientation=landscape',
     readMinutes: 9,
     sections: [
       {
-        heading: 'Physical geography',
+        heading: 'Rivers, coasts and climate',
         body: [
-          'Plate tectonics explains earthquakes, volcanoes and mountain building.',
-          'Rivers erode, transport and deposit material from source to mouth.',
-          'Weather is short-term; climate is the average weather over 30+ years.',
+          'Rivers erode by hydraulic action, abrasion, attrition and solution, shaping V-shaped valleys, waterfalls, meanders and deltas from source to mouth.',
+          'On the coast, waves erode headlands and longshore drift moves sediment, building spits, bars and beaches where deposition dominates.',
+          'Weather is short-term; climate is the average weather over 30 years or more. Climate graphs show average monthly temperature and rainfall.',
         ],
       },
       {
-        heading: 'Human geography',
+        heading: 'Tectonics and landscapes',
         body: [
-          'Urbanisation is the growth in the proportion of people living in cities.',
-          'Push factors drive people from rural areas; pull factors attract them to cities.',
-          'Population structure is shown in a population pyramid.',
+          'The crust is broken into plates that move on the mantle. Divergent boundaries create new crust, convergent boundaries collide, and transform boundaries slide past.',
+          'Earthquakes release built-up pressure along faults; volcanoes occur at boundaries and at hot spots over rising mantle plumes.',
+          'Igneous, sedimentary and metamorphic rocks form in different ways, and weathering breaks them down where they lie.',
         ],
       },
       {
-        heading: 'People and environment',
+        heading: 'Population and settlement',
         body: [
-          'Climate change is driven by rising greenhouse gas emissions.',
-          'Sustainability balances meeting needs today with protecting the future.',
-          'Development is often measured by the Human Development Index (HDI).',
+          'Population density = population ÷ area. Population pyramids show age and sex structure, and birth and death rates drive natural change.',
+          'Migration is driven by push factors away from a place and pull factors towards another, and can be voluntary or forced.',
+          'Urbanisation raises the share of people in towns and cities, creating megacities and, where growth is rapid, shanty towns.',
+        ],
+      },
+      {
+        heading: 'Development and the environment',
+        body: [
+          'Development is measured by GDP per capita and the Human Development Index, which combines income, education and life expectancy.',
+          'Economies shift from primary to secondary and tertiary sectors as they develop, with resources distributed unevenly.',
+          'Sustainability balances present needs with protecting the future through conservation, renewable energy and recycling.',
         ],
       },
     ],
@@ -500,6 +517,7 @@ export const GUIDES: Record<string, StudyGuide> = {
       { term: 'Urbanisation', definition: 'The rise in the proportion of people living in urban areas.' },
       { term: 'Push factor', definition: 'A reason that drives people away from a place.' },
       { term: 'Sustainability', definition: 'Meeting present needs without harming future generations.' },
+      { term: 'Longshore drift', definition: 'The movement of sediment along a coast by waves.' },
     ],
     examTips: [
       'Refer to specific places and case studies by name.',

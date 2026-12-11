@@ -765,7 +765,7 @@ lessons.mandarin = mandarinLesson;
 
 // Design & Technology, Economics and Computer Science use the unit → chapter
 // structure from ./dt, ./economics and ./computerScience.
-['dt', 'economics', 'cs', 'english', 'eng_lit'].forEach((code) => {
+['dt', 'economics', 'cs', 'english', 'eng_lit', 'accounting', 'geography'].forEach((code) => {
   const built = appliedLesson(code);
   if (built) lessons[code] = built;
 });

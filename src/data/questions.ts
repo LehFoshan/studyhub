@@ -2113,3 +2113,8 @@ questions.cs = appliedQuestionBank('cs');
 // structure (see ./englishLanguage, ./englishLiterature).
 questions.english = appliedQuestionBank('english');
 questions.eng_lit = appliedQuestionBank('eng_lit');
+
+// Accounting and Geography follow the same unit → chapter structure
+// (see ./accounting, ./geography).
+questions.accounting = appliedQuestionBank('accounting');
+questions.geography = appliedQuestionBank('geography');

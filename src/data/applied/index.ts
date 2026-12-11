@@ -8,6 +8,8 @@ import { economicsUnits } from '../economics';
 import { computerScienceUnits } from '../computerScience';
 import { englishLanguageUnits } from '../englishLanguage';
 import { englishLiteratureUnits } from '../englishLiterature';
+import { accountingUnits } from '../accounting';
+import { geographyUnits } from '../geography';
 
 export const appliedUnits: Record<string, ScienceUnit[]> = {
   dt: dtUnits,
@@ -15,6 +17,8 @@ export const appliedUnits: Record<string, ScienceUnit[]> = {
   cs: computerScienceUnits,
   english: englishLanguageUnits,
   eng_lit: englishLiteratureUnits,
+  accounting: accountingUnits,
+  geography: geographyUnits,
 };
 
 // Flat question list per subject, grouped by unit so topic order matches the
@@ -77,6 +81,16 @@ const lessonMeta: Record<string, { title: string; intro: string }> = {
     title: 'English Literature',
     intro:
       'English Literature is organised into four units: reading poetry, prose and the novel, drama and Shakespeare, then writing about literature. Each chapter has focused notes, a 15-question quiz and an exam-style question with a mark scheme.',
+  },
+  accounting: {
+    title: 'Accounting',
+    intro:
+      'Accounting is organised into four units: the accounting equation and double entry, preparing financial statements, adjustments and control, then analysis and decision making. Every chapter has its own notes, a full 15-question quiz and a worked exam question.',
+  },
+  geography: {
+    title: 'Geography',
+    intro:
+      'Geography is organised into four units: rivers, coasts and climate, tectonics and landscapes, population and settlement, then development and the environment. Every chapter has its own notes, a full 15-question quiz and a worked exam question.',
   },
 };
 
@@ -304,6 +318,113 @@ const exams: Record<string, Record<string, ExamQuestion>> = {
         'Corrects the homophone: "their books".',
         'Replaces the comma splice with a semicolon or full stop before "however".',
         'Explains each correction clearly using the correct grammar terms.',
+      ],
+    },
+  },
+  accounting: {
+    'The Accounting Equation and Double Entry': {
+      question:
+        'A business starts with $20,000 of cash. It then buys equipment for $6,000 cash and receives a $4,000 loan from the bank. (a) Show the accounting equation after the owner invests the cash. (b) Update the equation after both new transactions.',
+      marks: 6,
+      scheme: [
+        'Opening position: Assets $20,000 = Liabilities $0 + Capital $20,000.',
+        'Equipment purchase: assets unchanged (cash $14,000 + equipment $6,000).',
+        'Records the purchase as debit equipment and credit cash.',
+        'Loan: assets rise to $24,000 and liabilities rise to $4,000.',
+        'Capital stays at $20,000.',
+        'Confirms assets ($24,000) = liabilities + capital ($4,000 + $20,000).',
+      ],
+    },
+    'Preparing Financial Statements': {
+      question:
+        'A trader has revenue of $80,000, opening inventory $6,000, purchases $45,000 and closing inventory $5,000. Expenses are $14,000. (a) Calculate the cost of sales. (b) Calculate gross profit. (c) Calculate profit for the year.',
+      marks: 6,
+      scheme: [
+        'Cost of sales = opening inventory + purchases \u2212 closing inventory.',
+        'Cost of sales = 6,000 + 45,000 \u2212 5,000 = $46,000.',
+        'Gross profit = revenue \u2212 cost of sales.',
+        'Gross profit = 80,000 \u2212 46,000 = $34,000.',
+        'Profit for the year = gross profit \u2212 expenses.',
+        'Profit for the year = 34,000 \u2212 14,000 = $20,000.',
+      ],
+    },
+    'Adjustments and Control': {
+      question:
+        'A machine costs $30,000 and is expected to last 5 years with a residual value of $5,000. (a) Calculate the annual straight-line depreciation. (b) State the net book value after 2 years. (c) Explain one reason for charging depreciation.',
+      marks: 5,
+      scheme: [
+        'Depreciable amount = 30,000 \u2212 5,000 = $25,000.',
+        'Annual charge = 25,000 \u00f7 5 = $5,000.',
+        'Accumulated depreciation after 2 years = $10,000.',
+        'Net book value = 30,000 \u2212 10,000 = $20,000.',
+        'Explains depreciation reflects wear, age or obsolescence and matches cost to periods benefiting from use.',
+      ],
+    },
+    'Analysis and Decision Making': {
+      question:
+        'A business has current assets of $60,000 (including inventory of $20,000) and current liabilities of $30,000. (a) Calculate the current ratio. (b) Calculate the liquid ratio. (c) Comment on its liquidity.',
+      marks: 6,
+      scheme: [
+        'Current ratio = current assets \u00f7 current liabilities = 60,000 \u00f7 30,000.',
+        'Current ratio = 2:1.',
+        'Liquid ratio uses current assets minus inventory = 40,000.',
+        'Liquid ratio = 40,000 \u00f7 30,000 = 1.33:1.',
+        'Both ratios above 1 indicate short-term debts can be covered.',
+        'Comments that some liquidity depends on selling inventory.',
+      ],
+    },
+  },
+  geography: {
+    'Rivers, Coasts and Climate': {
+      question:
+        'Explain how a waterfall and a gorge are formed along the course of a river. Use named processes in your answer.',
+      marks: 6,
+      scheme: [
+        'Hard rock overlies softer rock in the upper course.',
+        'Soft rock is eroded faster by hydraulic action and abrasion.',
+        'A step or drop develops and the river plunges over it.',
+        'The plunge pool deepens through erosion, undercutting the hard rock.',
+        'Overhanging hard rock collapses and the waterfall retreats upstream.',
+        'The retreat leaves a steep-sided gorge.',
+      ],
+    },
+    'Tectonics and Landscapes': {
+      question:
+        'Explain why earthquakes occur at plate boundaries and describe two factors that affect the damage they cause.',
+      marks: 6,
+      scheme: [
+        'Plates move past or into each other, building friction and pressure.',
+        'Pressure is released suddenly as seismic waves, causing an earthquake.',
+        'Names the focus and epicentre.',
+        'Damage factor: population density and building quality.',
+        'Damage factor: magnitude and depth of the focus.',
+        'Clear link between physical process and impact.',
+      ],
+    },
+    'Population and Settlement': {
+      question:
+        'Discuss the push and pull factors that encourage rural-to-urban migration in a named developing country, and one impact on the destination city.',
+      marks: 6,
+      scheme: [
+        'Names a suitable developing country and city.',
+        'Push factors such as lack of jobs and poor services in rural areas.',
+        'Pull factors such as employment and healthcare in the city.',
+        'Explains how these factors interact to cause migration.',
+        'Names an impact such as pressure on housing or services.',
+        'Balanced and specific reasoning.',
+      ],
+    },
+    'Development and the Environment': {
+      question:
+        'Evaluate the view that renewable energy is the best way for a developing country to meet rising energy demand.',
+      marks: 6,
+      scheme: [
+        'Case for renewables: lower emissions and long-term sustainability.',
+        'Renewables reduce reliance on imported fossil fuels.',
+        'Case against: high initial cost and reliability issues.',
+        'Fossil fuels may be cheaper and quicker to install.',
+        'Considers social and environmental impacts.',
+        'Reaches a justified overall judgement.',
       ],
     },
   },
