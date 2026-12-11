@@ -26,6 +26,7 @@ StudyHub is a study hub for IGCSE and A Level students. Students create an accou
 - `/papers` - Past papers: official CAIE / Edexcel / AQA / OCR portals per subject
 - `/resources` - Curated textbooks, revision notes, websites and videos per subject
 - `/classroom` - Teacher class code + roster + task setting; student join-by-code + task list
+- `/classroom/task/:taskId` - Runs a task set by the teacher (linked website quiz, teacher-written questions, or instructions)
 - `/admin` - Administrator console: every account, activity trail, warnings, timeouts, bans, daily teacher code
 
 ## 3. Core Features
@@ -35,6 +36,8 @@ StudyHub is a study hub for IGCSE and A Level students. Students create an accou
 - [x] Account moderation: warnings that appear on screen within seconds (or at next login), timeouts, bans
 - [x] Activity trail per account (page visits + moderation events) visible to the admin
 - [x] Teacher class codes: students join a class once and teachers get a roster + can set tasks
+- [x] Teacher tasks can link a StudyHub quiz (subject → topic → optional subtopic, up to 15 shuffled questions), carry the teacher's own multiple-choice questions with a marked correct answer, or be plain instructions
+- [x] Student task runner scores the quiz and stores the result; the teacher sees each student's score on their task
 - [x] Level selection (IGCSE / A Level, changeable anytime)
 - [x] Subject selection: mandatory + optional, exam board per subject
 - [x] Diagnostic exam: auto-scored quiz + self-rating
@@ -68,6 +71,8 @@ StudyHub is a study hub for IGCSE and A Level students. Students create an accou
 | practice_sessions | Cram / daily practice history (mode, subjects, score, duration) |
 | question_bank | Scalable question store: subject, topic, choices, answer, difficulty, explanation |
 | flashcards | Card front/back pairs per topic, generated from the question bank |
+| class_tasks | Teacher-set tasks: kind (text/quiz/custom), linked subject/topic/subtopic, custom questions, target student, due date |
+| class_task_results | One score row per student per task (correct, total, completed_at) |
 
 ## 4. Data Model Design
 

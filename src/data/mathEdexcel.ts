@@ -9,6 +9,19 @@ import { mathSection5 } from './math/unit5';
 import { mathSection6 } from './math/unit6';
 import { mathSection7 } from './math/unit7';
 import { mathSection8 } from './math/unit8';
+import { buildNumberDrills } from './math/drills/numbers';
+
+// Edexcel GCSE Mathematics — eight strands, each broken into its topics.
+// Content lives in ./math/unitN.ts so each file stays small and maintainable.
+// Practice sets are merged in per subtopic so a quiz only ever asks about the
+// topic it belongs to.
+const withDrills = (section: MathSectionSeed): MathSectionSeed => ({
+  ...section,
+  subtopics: section.subtopics.map((subtopic) => ({
+    ...subtopic,
+    mcqs: [...subtopic.mcqs, ...buildNumberDrills(subtopic.title, subtopic.level)],
+  })),
+});
 
 // Edexcel GCSE Mathematics — eight strands, each broken into its topics.
 // Content lives in ./math/unitN.ts so each file stays small and maintainable.
@@ -21,7 +34,7 @@ export const mathSections: MathSectionSeed[] = [
   mathSection6,
   mathSection7,
   mathSection8,
-];
+].map(withDrills);
 
 // Flat question list, grouped by strand, ready for the curriculum builder.
 export type MathQuestion = MathMcq & { topic: string };

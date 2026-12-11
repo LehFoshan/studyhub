@@ -5,8 +5,15 @@ import { businessUnit3 } from './business/unit3';
 import { businessUnit4 } from './business/unit4';
 import { businessUnit5 } from './business/unit5';
 import { businessUnit6 } from './business/unit6';
+import { businessExtra1 } from './business/extra1';
+import { businessExtra3 } from './business/extra3';
+import { businessExtra4 } from './business/extra4';
+import { businessExtra5 } from './business/extra5';
+import { businessExtra6 } from './business/extra6';
 
 export type { BusinessMcq } from './business/types';
+
+type AuthoredMcq = UnitSeed['chapters'][number]['mcqs'][number];
 
 // Cambridge IGCSE Business Studies (0450) — six units, thirty-one chapters.
 // Content lives in ./business/unitN.ts so each file stays small and maintainable.
@@ -19,9 +26,26 @@ export const businessUnits: UnitSeed[] = [
   businessUnit6,
 ];
 
+// Extra on-topic questions per chapter, keyed by chapter number. Merged below so
+// every chapter can run a full 15-question quiz using only its own content.
+const extraByChapter: Record<number, AuthoredMcq[]> = {
+  ...businessExtra1,
+  ...businessExtra3,
+  ...businessExtra4,
+  ...businessExtra5,
+  ...businessExtra6,
+};
+
+const chapterQuestions = (chapter: { number: number; mcqs: AuthoredMcq[] }): AuthoredMcq[] => [
+  ...chapter.mcqs,
+  ...(extraByChapter[chapter.number] ?? []),
+];
+
 // Flat question list, grouped by unit, ready for the curriculum builder.
 export const businessQuestionBank: BusinessMcq[] = businessUnits.flatMap((unit) =>
-  unit.chapters.flatMap((chapter) => chapter.mcqs.map((m) => ({ ...m, topic: unit.title })))
+  unit.chapters.flatMap((chapter) =>
+    chapterQuestions(chapter).map((m) => ({ ...m, topic: unit.title }))
+  )
 );
 
 export type BusinessSubtopicDef = {
@@ -36,12 +60,13 @@ export const businessSubtopics: Record<string, BusinessSubtopicDef[]> = business
   (acc, unit) => {
     let offset = 0;
     acc[unit.title] = unit.chapters.map((chapter) => {
+      const mcqs = chapterQuestions(chapter);
       const def: BusinessSubtopicDef = {
         title: `Ch ${chapter.number}: ${chapter.title}`,
-        questions: chapter.mcqs.map((_, i) => offset + i),
+        questions: mcqs.map((_, i) => offset + i),
         notes: chapter.notes,
       };
-      offset += chapter.mcqs.length;
+      offset += mcqs.length;
       return def;
     });
     return acc;

@@ -41,29 +41,34 @@ export function buildBankRows(): BankQuestion[] {
   return rows;
 }
 
-// Ensure the Backend tables are populated from the static bank. Runs once per
-// session and is non-blocking — the UI always renders from the bundled data, so
-// there is never a loading screen. The database copy is what lets the bank scale
-// to thousands of questions and power search, analytics and new tools later.
+// Ensure the Backend tables mirror the bundled bank. The bundled bank is the
+// source of truth, so when it grows (new practice sets) the database copy is
+// refreshed to match. Runs once per session and is non-blocking — the UI always
+// renders from the bundled data, so there is never a loading screen.
 export async function ensureQuestionBankSeeded(): Promise<void> {
   if (seedStarted) return;
   seedStarted = true;
   try {
+    const rows = buildBankRows();
+    const codes = Array.from(new Set(rows.map((r) => r.subject_code)));
+
+    // The mirror only needs seeding when it holds no rows for these subjects.
+    // Refreshing a stale mirror is done server-side (the tables allow inserts,
+    // not deletes), so a partially filled table is left alone.
     const { count, error } = await supabase
       .from('question_bank')
-      .select('id', { count: 'exact', head: true });
+      .select('id', { count: 'exact', head: true })
+      .in('subject_code', codes);
     if (error) return;
     if ((count ?? 0) > 0) return;
 
-    const rows = buildBankRows();
-    // Insert in chunks to stay well within request limits.
     const CHUNK = 200;
     for (let i = 0; i < rows.length; i += CHUNK) {
       // eslint-disable-next-line no-await-in-loop
       const { error: insertError } = await supabase
         .from('question_bank')
         .insert(rows.slice(i, i + CHUNK));
-      if (insertError) break;
+      if (insertError) return;
     }
 
     const cardRows = rows.map((r) => ({
@@ -78,7 +83,7 @@ export async function ensureQuestionBankSeeded(): Promise<void> {
       const { error: cardError } = await supabase
         .from('flashcards')
         .insert(cardRows.slice(i, i + CHUNK));
-      if (cardError) break;
+      if (cardError) return;
     }
   } catch {
     // Seeding is a background convenience — never block or break the app.

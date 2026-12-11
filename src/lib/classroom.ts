@@ -16,6 +16,14 @@ export type MemberRow = {
   joined_at: string;
 };
 
+export type TaskKind = 'text' | 'quiz' | 'custom';
+
+export type CustomQuestion = {
+  q: string;
+  options: string[];
+  answer: number;
+};
+
 export type TaskRow = {
   id: number;
   teacher_id: string;
@@ -24,6 +32,20 @@ export type TaskRow = {
   details: string | null;
   due_date: string | null;
   created_at: string;
+  task_type: TaskKind;
+  subject_code: string | null;
+  topic_index: number | null;
+  subtopic_index: number | null;
+  questions: CustomQuestion[] | null;
+};
+
+export type TaskResult = {
+  id: number;
+  task_id: number;
+  student_id: string;
+  correct: number;
+  total: number;
+  completed_at: string;
 };
 
 export function makeClassCode(length = 6): string {
@@ -169,6 +191,11 @@ export async function addClassTask(input: {
   title: string;
   details: string;
   dueDate: string | null;
+  taskType?: TaskKind;
+  subjectCode?: string | null;
+  topicIndex?: number | null;
+  subtopicIndex?: number | null;
+  questions?: CustomQuestion[] | null;
 }): Promise<TaskRow> {
   const { data, error } = await supabase
     .from('class_tasks')
@@ -178,11 +205,54 @@ export async function addClassTask(input: {
       title: input.title.trim(),
       details: input.details.trim() || null,
       due_date: input.dueDate || null,
+      task_type: input.taskType ?? 'text',
+      subject_code: input.subjectCode ?? null,
+      topic_index: input.topicIndex ?? null,
+      subtopic_index: input.subtopicIndex ?? null,
+      questions: input.questions ?? null,
     })
     .select('*')
     .single();
   if (error) throw new Error(error.message);
   return data as TaskRow;
+}
+
+export async function fetchClassTask(taskId: number): Promise<TaskRow | null> {
+  const { data, error } = await supabase
+    .from('class_tasks')
+    .select('*')
+    .eq('id', taskId)
+    .maybeSingle();
+  if (error) throw error;
+  return (data as TaskRow | null) ?? null;
+}
+
+export async function fetchTaskResults(): Promise<TaskResult[]> {
+  const { data, error } = await supabase
+    .from('class_task_results')
+    .select('*')
+    .order('completed_at', { ascending: false });
+  if (error) throw error;
+  return (data as TaskResult[]) ?? [];
+}
+
+export async function saveTaskResult(input: {
+  taskId: number;
+  studentId: string;
+  correct: number;
+  total: number;
+}): Promise<void> {
+  const { error } = await supabase.from('class_task_results').upsert(
+    {
+      task_id: input.taskId,
+      student_id: input.studentId,
+      correct: input.correct,
+      total: input.total,
+      completed_at: new Date().toISOString(),
+    },
+    { onConflict: 'task_id,student_id' }
+  );
+  if (error) throw new Error(error.message);
 }
 
 export async function deleteClassTask(taskId: number): Promise<void> {

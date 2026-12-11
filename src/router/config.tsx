@@ -21,6 +21,7 @@ import BusinessCourse from "@/pages/business-0450/page";
 import ExamBank from "@/pages/exam-bank/page";
 import AdminPage from "@/pages/admin/page";
 import ClassroomPage from "@/pages/classroom/page";
+import ClassTaskPage from "@/pages/classroom/task/page";
 
 const routes: RouteObject[] = [
   {
@@ -94,6 +95,10 @@ const routes: RouteObject[] = [
   {
     path: "/classroom",
     element: <ClassroomPage />,
+  },
+  {
+    path: "/classroom/task/:taskId",
+    element: <ClassTaskPage />,
   },
   {
     path: "/admin",
