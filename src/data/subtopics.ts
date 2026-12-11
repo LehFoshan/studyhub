@@ -1,6 +1,8 @@
 import { businessSubtopics } from './business0450';
 import { mathSubtopics } from './mathEdexcel';
 import { mandarinSubtopics } from './mandarin';
+import { scienceSubtopics } from './science';
+import { appliedSubtopics } from './applied';
 
 export type SubtopicDef = {
   title: string;
@@ -1330,6 +1332,21 @@ subtopics.math = mathSubtopics;
 
 // Chinese (Mandarin) uses the skill-based subtopics from ./mandarin.
 subtopics.mandarin = mandarinSubtopics;
+
+// Physics, Chemistry and Biology use one subtopic per chapter (see ./science).
+subtopics.physics = scienceSubtopics('physics');
+subtopics.chemistry = scienceSubtopics('chemistry');
+subtopics.biology = scienceSubtopics('biology');
+
+// Design & Technology, Economics and Computer Science use one subtopic per
+// chapter (see ./dt, ./economics, ./computerScience).
+subtopics.dt = appliedSubtopics('dt');
+subtopics.economics = appliedSubtopics('economics');
+subtopics.cs = appliedSubtopics('cs');
+
+// English Language and Literature use one subtopic per chapter.
+subtopics.english = appliedSubtopics('english');
+subtopics.eng_lit = appliedSubtopics('eng_lit');
 
 export function getSubtopicDefs(code: string, topic: string): SubtopicDef[] {
   return subtopics[code]?.[topic] ?? [];

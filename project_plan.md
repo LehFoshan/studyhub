@@ -54,6 +54,10 @@ StudyHub is a study hub for IGCSE and A Level students. Students create an accou
 - [x] Practice: MCQ cram tests + adaptive daily practice
 - [x] Topic-based revision notes library (subject > topic)
 - [x] Every quiz is a full 15 questions: focus subtopic questions + same-topic + spaced recall, each labelled
+- [x] Mathematics: all eight Edexcel strands now carry 15 questions per subtopic (author-set plus generated on-topic practice)
+- [x] Physics, Chemistry and Biology rebuilt in the same format as Business and Mathematics: 4 units → 12 chapters each, with chapter notes, a 15-question quiz per chapter and a unit exam question with mark scheme
+- [x] Design & Technology, Economics and Computer Science rebuilt in the same format: 4 units → 12 chapters each, with chapter notes, a 15-question quiz per chapter and a unit exam question with mark scheme
+- [x] Removed sample data: the fabricated homepage "This week's plan" percentages and made-up marketing counts are gone, replaced with figures counted from the real subject catalogue
 - [x] Notes are teacher-style lessons: objectives, concept, method steps, worked example, common mistake, quiz checklist, examiner tips
 - [x] Mark-scheme exam bank for every subject (`/exam-bank/:code`) with tap-to-award self-marking
 - [x] Subtopics per topic: each subtopic carries focused notes, its own question set and flashcards
@@ -193,3 +197,8 @@ StudyHub is a study hub for IGCSE and A Level students. Students create an accou
 ### Phase 5: Practice & University Goal (later)
 - Goal: MCQ/short/essay practice, A Level university goal.
 - Deliverable: practice modules, university goal setup.
+
+### Phase 6: Full subject content build
+- Goal: bring every subject up to the same depth as Business Studies and Mathematics.
+- Done: Mathematics (15 questions per subtopic across all 8 strands); Physics, Chemistry and Biology (4 units, 12 chapters each, 15 questions per chapter); Design & Technology, Economics and Computer Science (4 units, 12 chapters each, 15 questions per chapter).
+- Next: English Language, English Literature, Accounting, Geography, History, Art & Design, Additional Mathematics, Further Mathematics, Psychology, Sociology and Global Perspectives.

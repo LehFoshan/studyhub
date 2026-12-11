@@ -1,6 +1,8 @@
 import { businessLesson } from './business0450';
 import { mathLesson } from './mathEdexcel';
 import { mandarinLesson } from './mandarin';
+import { scienceLesson } from './science';
+import { appliedLesson } from './applied';
 
 export type LessonSection = {
   heading: string;
@@ -754,6 +756,19 @@ lessons.math = mathLesson;
 
 // Chinese (Mandarin) is defined in ./mandarin with its skill-based topics.
 lessons.mandarin = mandarinLesson;
+
+// Science subjects are defined in ./science: four units, twelve chapters each.
+['physics', 'chemistry', 'biology'].forEach((code) => {
+  const built = scienceLesson(code);
+  if (built) lessons[code] = built;
+});
+
+// Design & Technology, Economics and Computer Science use the unit → chapter
+// structure from ./dt, ./economics and ./computerScience.
+['dt', 'economics', 'cs', 'english', 'eng_lit'].forEach((code) => {
+  const built = appliedLesson(code);
+  if (built) lessons[code] = built;
+});
 
 export function getLesson(code: string): Lesson | undefined {
   return lessons[code];

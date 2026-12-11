@@ -2,6 +2,8 @@ import { businessQuestionBank } from './business0450';
 import { mathQuestionBank } from './mathEdexcel';
 import { mandarinQuestionBank } from './mandarin';
 import { extraQuestions } from './extraQuestions';
+import { scienceQuestionBank } from './science';
+import { appliedQuestionBank } from './applied';
 
 export type Question = {
   topic: string;
@@ -2094,3 +2096,20 @@ questions.math = mathQuestionBank;
 // Chinese (Mandarin) uses the dedicated Writing / Reading / Listening / Speaking /
 // Pinyin structure from ./mandarin so every quiz stays on its own skill.
 questions.mandarin = mandarinQuestionBank;
+
+// Physics, Chemistry and Biology use the unit → chapter structure in ./science,
+// where every chapter carries its own 15-question deck.
+questions.physics = scienceQuestionBank('physics');
+questions.chemistry = scienceQuestionBank('chemistry');
+questions.biology = scienceQuestionBank('biology');
+
+// Design & Technology, Economics and Computer Science follow the same
+// unit → chapter structure (see ./dt, ./economics, ./computerScience).
+questions.dt = appliedQuestionBank('dt');
+questions.economics = appliedQuestionBank('economics');
+questions.cs = appliedQuestionBank('cs');
+
+// English Language and English Literature follow the same unit → chapter
+// structure (see ./englishLanguage, ./englishLiterature).
+questions.english = appliedQuestionBank('english');
+questions.eng_lit = appliedQuestionBank('eng_lit');

@@ -234,27 +234,35 @@ export const GUIDES: Record<string, StudyGuide> = {
     readMinutes: 9,
     sections: [
       {
-        heading: 'Reading comprehension',
+        heading: 'Reading and comprehension',
         body: [
           'Identify the writer’s purpose, tone and audience before you answer.',
-          'Use your own words where the question asks you to paraphrase — avoid copying.',
-          'Back every point with a short quotation or close reference to the text.',
+          'Separate what a text states directly from what it only implies, and support every inference with a quotation.',
+          'Name a technique, quote it, then explain the effect on the reader — labelling alone earns nothing.',
         ],
       },
       {
-        heading: 'Summary writing',
-        body: [
-          'Underline only the points that answer the specific question.',
-          'Write in continuous prose and stay within the word limit — aim for about 90% of the maximum.',
-          'Use linking words to connect ideas smoothly.',
-        ],
-      },
-      {
-        heading: 'Directed writing',
+        heading: 'Analytical and directed writing',
         body: [
           'Match your register and format to the task: letter, article, speech or report.',
-          'Plan a clear structure: opening, developed paragraphs, conclusion.',
-          'Vary sentence length and proofread for spelling, punctuation and agreement.',
+          'Summarise only the points that answer the question, in continuous prose and within the word limit.',
+          'Build an argument from reasons and evidence, answer a counter-argument, and use persuasive devices deliberately.',
+        ],
+      },
+      {
+        heading: 'Descriptive and narrative writing',
+        body: [
+          'Show, don’t tell: reveal feeling through action, sensory detail and precise verbs.',
+          'Structure a story with exposition, rising action, a clear climax and a resolution.',
+          'Control pace with sentence length, and keep one consistent narrative voice.',
+        ],
+      },
+      {
+        heading: 'Grammar, punctuation and accuracy',
+        body: [
+          'Vary sentence types — simple, compound and complex — and check every clause has a subject and verb.',
+          'Use semicolons to join related main clauses, and punctuate direct speech with inverted commas.',
+          'Proofread for homophones and subject-verb agreement; two minutes can recover several marks.',
         ],
       },
     ],
@@ -878,27 +886,35 @@ export const GUIDES: Record<string, StudyGuide> = {
     readMinutes: 8,
     sections: [
       {
-        heading: 'Literary techniques',
-        body: [
-          'A simile compares using “like” or “as”; a metaphor states one thing is another.',
-          'Personification gives human qualities to objects or ideas.',
-          'Imagery appeals to the senses to create a vivid picture.',
-        ],
-      },
-      {
-        heading: 'Poetry analysis',
+        heading: 'Reading poetry',
         body: [
           'Consider form, structure, rhyme and rhythm, not just meaning.',
-          'Identify the speaker’s voice and the poem’s tone.',
-          'Link language choices to the overall theme or effect.',
+          'Explain what imagery suggests and how it shapes the reader’s response, rather than only naming the device.',
+          'Analyse sound devices such as alliteration, assonance and sibilance for the effect they create.',
         ],
       },
       {
-        heading: 'Drama',
+        heading: 'Prose and the novel',
         body: [
-          'Shakespeare used blank verse (unrhymed iambic pentameter).',
-          'Stage directions reveal character and setting.',
-          'Dramatic irony is when the audience knows more than a character.',
+          'Distinguish the narrator’s voice from the writer’s, and judge how reliable that voice is.',
+          'Analyse character and setting through language, dialogue and contrast.',
+          'Explain how structure — flashbacks, subplots, cyclical endings — develops theme.',
+        ],
+      },
+      {
+        heading: 'Drama and Shakespeare',
+        body: [
+          'Shakespeare used blank verse (unrhymed iambic pentameter) for noble characters and prose for comedy or low status.',
+          'Discuss stagecraft, soliloquy, aside and dramatic irony as things an audience watches.',
+          'Analyse tragedy through the tragic hero, hamartia and the release of catharsis.',
+        ],
+      },
+      {
+        heading: 'Writing about literature',
+        body: [
+          'Build a thesis and let every paragraph advance it rather than retelling the plot.',
+          'Embed short quotations in your own sentences and zoom in on single words.',
+          'Use context to support analysis, offer an alternative reading, and resolve the argument in your conclusion.',
         ],
       },
     ],

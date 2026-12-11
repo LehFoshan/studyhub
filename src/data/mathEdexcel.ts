@@ -10,16 +10,21 @@ import { mathSection6 } from './math/unit6';
 import { mathSection7 } from './math/unit7';
 import { mathSection8 } from './math/unit8';
 import { buildNumberDrills } from './math/drills/numbers';
+import { buildCoreDrills } from './math/drills/core';
 
 // Edexcel GCSE Mathematics — eight strands, each broken into its topics.
-// Content lives in ./math/unitN.ts so each file stays small and maintainable.
 // Practice sets are merged in per subtopic so a quiz only ever asks about the
-// topic it belongs to.
+// topic it belongs to, and every subtopic carries a full 15-question deck.
 const withDrills = (section: MathSectionSeed): MathSectionSeed => ({
   ...section,
   subtopics: section.subtopics.map((subtopic) => ({
     ...subtopic,
-    mcqs: [...subtopic.mcqs, ...buildNumberDrills(subtopic.title, subtopic.level)],
+    mcqs: [
+      ...subtopic.mcqs,
+      ...(section.title === 'Numbers'
+        ? buildNumberDrills(subtopic.title, subtopic.level)
+        : buildCoreDrills(subtopic.title, subtopic.level, section.title)),
+    ],
   })),
 });
 

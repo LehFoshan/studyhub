@@ -1,6 +1,8 @@
 import { businessUnitExams } from './businessExamBank';
 import { mathSectionExams } from './mathEdexcel';
 import { mandarinExams } from './mandarin';
+import { scienceExams } from './science';
+import { appliedExams } from './applied';
 
 export type ExamQuestion = {
   question: string;
@@ -888,6 +890,21 @@ examQuestions.math = mathSectionExams;
 
 // Chinese (Mandarin) uses one exam question per skill topic (see ./mandarin).
 examQuestions.mandarin = mandarinExams;
+
+// Science subjects use one exam question per unit (see ./science).
+examQuestions.physics = scienceExams('physics');
+examQuestions.chemistry = scienceExams('chemistry');
+examQuestions.biology = scienceExams('biology');
+
+// Design & Technology, Economics and Computer Science use one exam question per
+// unit (see ./dt, ./economics, ./computerScience).
+examQuestions.dt = appliedExams('dt');
+examQuestions.economics = appliedExams('economics');
+examQuestions.cs = appliedExams('cs');
+
+// English Language and English Literature use one exam question per unit.
+examQuestions.english = appliedExams('english');
+examQuestions.eng_lit = appliedExams('eng_lit');
 
 export function getExamQuestions(code: string): ExamQuestion[] {
   return examQuestions[code] ?? [];

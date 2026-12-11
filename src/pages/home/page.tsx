@@ -59,6 +59,7 @@ export default function Home() {
 
   const mandatory = subjects.filter((s) => s.is_mandatory);
   const optional = subjects.filter((s) => !s.is_mandatory);
+  const boards = Array.from(new Set(subjects.flatMap((s) => s.exam_boards ?? [])));
 
   return (
     <div className="min-h-screen bg-background-50">
@@ -99,17 +100,19 @@ export default function Home() {
         </div>
       </section>
 
-      {/* Stats */}
+      {/* Course figures — counted from the subject catalogue */}
       <section className="bg-background-50 border-b border-background-200">
-        <div className="max-w-7xl mx-auto px-4 md:px-6 py-10 grid grid-cols-2 lg:grid-cols-4 gap-6">
+        <div className="max-w-7xl mx-auto px-4 md:px-6 py-10 grid grid-cols-1 sm:grid-cols-3 gap-6">
           {[
-            { value: '20+', label: 'Subjects covered' },
-            { value: '2', label: 'Exam levels' },
-            { value: '4', label: 'Exam boards' },
-            { value: '1000s', label: 'Past papers linked' },
-          ].map((stat, i) => (
+            { value: subjects.length ? String(subjects.length) : '—', label: 'Subjects in the catalogue' },
+            { value: '2', label: 'Exam levels — IGCSE and A Level' },
+            {
+              value: boards.length ? String(boards.length) : '—',
+              label: 'Exam boards supported',
+            },
+          ].map((stat) => (
             <div key={stat.label} className="text-center">
-              <div className={`font-heading text-3xl md:text-4xl font-extrabold ${i === 1 ? 'text-accent-500' : 'text-foreground-950'}`}>
+              <div className="font-heading text-3xl md:text-4xl font-extrabold text-foreground-950">
                 {stat.value}
               </div>
               <div className="mt-1 text-sm text-foreground-500">{stat.label}</div>
@@ -284,29 +287,33 @@ export default function Home() {
             <div className="rounded-xl border border-background-200 bg-white p-6 shadow-sm">
               <div className="flex items-center justify-between mb-5">
                 <div>
-                  <p className="text-xs font-medium text-foreground-500">This week's plan</p>
-                  <p className="font-heading font-bold text-lg text-foreground-950">Your study goals</p>
+                  <p className="text-xs font-medium text-foreground-500">Inside your plan</p>
+                  <p className="font-heading font-bold text-lg text-foreground-950">Built from your own results</p>
                 </div>
-                <span className="px-3 py-1 rounded-full bg-primary-100 text-primary-700 text-xs font-semibold">On track</span>
+                <span className="w-9 h-9 rounded-lg bg-primary-100 text-primary-700 flex items-center justify-center">
+                  <i className="ri-route-line"></i>
+                </span>
               </div>
               <ul className="space-y-4">
                 {[
-                  { s: 'Physics', t: 'Mechanics — forces & motion', pct: 72, tint: 'bg-primary-500' },
-                  { s: 'Business', t: 'Factors of production', pct: 45, tint: 'bg-accent-500' },
-                  { s: 'Mathematics', t: 'Algebra — quadratic equations', pct: 88, tint: 'bg-secondary-500' },
+                  { icon: 'ri-focus-3-line', title: 'Diagnostic first', text: 'Your first results set the baseline for every subject.' },
+                  { icon: 'ri-calendar-check-line', title: 'Weekly tasks', text: 'Topics are scheduled from the gaps the diagnostic finds.' },
+                  { icon: 'ri-line-chart-line', title: 'Updated as you go', text: 'Quiz scores and completions reshape the plan each week.' },
                 ].map((row) => (
-                  <li key={row.s}>
-                    <div className="flex items-center justify-between mb-1.5">
-                      <span className="text-sm font-semibold text-foreground-900">{row.s}</span>
-                      <span className="text-xs font-medium text-foreground-500">{row.pct}%</span>
-                    </div>
-                    <p className="text-xs text-foreground-500 mb-1.5">{row.t}</p>
-                    <div className="h-2 rounded-full bg-background-100 overflow-hidden">
-                      <div className={`h-full rounded-full ${row.tint}`} style={{ width: `${row.pct}%` }}></div>
+                  <li key={row.title} className="flex gap-3">
+                    <span className="w-8 h-8 rounded-lg bg-background-100 text-foreground-600 flex items-center justify-center shrink-0">
+                      <i className={`${row.icon} text-sm`}></i>
+                    </span>
+                    <div>
+                      <p className="text-sm font-semibold text-foreground-900">{row.title}</p>
+                      <p className="text-xs text-foreground-500 leading-relaxed">{row.text}</p>
                     </div>
                   </li>
                 ))}
               </ul>
+              <p className="mt-5 text-xs text-foreground-400">
+                Nothing shown here is a sample — your plan starts once you sign in and take the diagnostic.
+              </p>
             </div>
           </div>
         </div>
