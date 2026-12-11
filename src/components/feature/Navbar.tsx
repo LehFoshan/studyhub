@@ -6,6 +6,7 @@ import { supabase } from '@/lib/supabase';
 const links = [
   { label: 'Home', to: '/' },
   { label: 'Learn', to: '/learn' },
+  { label: 'Classroom', to: '/classroom' },
   { label: 'Calendar', to: '/calendar' },
   { label: 'Practice', to: '/practice' },
   { label: 'Flashcards', to: '/flashcards' },
@@ -13,7 +14,7 @@ const links = [
 ];
 
 export default function Navbar() {
-  const { user } = useAuth();
+  const { user, isAdmin } = useAuth();
   const navigate = useNavigate();
   const location = useLocation();
   const [open, setOpen] = useState(false);
@@ -83,6 +84,24 @@ export default function Navbar() {
                     <i className="ri-dashboard-line"></i>
                     Dashboard
                   </Link>
+                  <Link
+                    to="/classroom"
+                    onClick={() => setMenuOpen(false)}
+                    className="flex items-center gap-2 px-4 py-2.5 text-sm text-foreground-700 hover:bg-background-100"
+                  >
+                    <i className="ri-team-line"></i>
+                    Classroom
+                  </Link>
+                  {isAdmin && (
+                    <Link
+                      to="/admin"
+                      onClick={() => setMenuOpen(false)}
+                      className="flex items-center gap-2 px-4 py-2.5 text-sm font-semibold text-primary-800 hover:bg-primary-50"
+                    >
+                      <i className="ri-shield-user-line"></i>
+                      Admin console
+                    </Link>
+                  )}
                   <Link
                     to="/calendar"
                     onClick={() => setMenuOpen(false)}
@@ -182,6 +201,22 @@ export default function Navbar() {
                 >
                   Dashboard
                 </Link>
+                <Link
+                  to="/classroom"
+                  onClick={() => setOpen(false)}
+                  className="px-3 py-2.5 rounded-lg text-sm font-medium text-primary-700 hover:bg-primary-50"
+                >
+                  Classroom
+                </Link>
+                {isAdmin && (
+                  <Link
+                    to="/admin"
+                    onClick={() => setOpen(false)}
+                    className="px-3 py-2.5 rounded-lg text-sm font-semibold text-primary-800 bg-primary-50"
+                  >
+                    Admin console
+                  </Link>
+                )}
                 <Link
                   to="/calendar"
                   onClick={() => setOpen(false)}

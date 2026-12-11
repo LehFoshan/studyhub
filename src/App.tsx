@@ -4,6 +4,8 @@ import { AppRoutes } from "./router";
 import { I18nextProvider } from "react-i18next";
 import i18n from "./i18n";
 import { AuthProvider } from "./context/AuthContext";
+import AccountGuard from "@/components/feature/AccountGuard";
+import ActivityTracker from "@/components/feature/ActivityTracker";
 import { ensureQuestionBankSeeded } from "@/lib/questionBank";
 
 
@@ -16,7 +18,10 @@ function App() {
     <I18nextProvider i18n={i18n}>
       <AuthProvider>
         <BrowserRouter basename={__BASE_PATH__}>
-          <AppRoutes />
+          <AccountGuard>
+            <ActivityTracker />
+            <AppRoutes />
+          </AccountGuard>
         </BrowserRouter>
       </AuthProvider>
     </I18nextProvider>

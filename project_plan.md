@@ -25,9 +25,16 @@ StudyHub is a study hub for IGCSE and A Level students. Students create an accou
 - `/practice/session` - Timed cram test / daily practice question runner
 - `/papers` - Past papers: official CAIE / Edexcel / AQA / OCR portals per subject
 - `/resources` - Curated textbooks, revision notes, websites and videos per subject
+- `/classroom` - Teacher class code + roster + task setting; student join-by-code + task list
+- `/admin` - Administrator console: every account, activity trail, warnings, timeouts, bans, daily teacher code
 
 ## 3. Core Features
 - [x] Student accounts (email/password sign up + login)
+- [x] Teacher accounts (created with a daily, admin-visible teacher code entered only once)
+- [x] Administrator account (username `admin`, password `27643510`) with an admin-only console
+- [x] Account moderation: warnings that appear on screen within seconds (or at next login), timeouts, bans
+- [x] Activity trail per account (page visits + moderation events) visible to the admin
+- [x] Teacher class codes: students join a class once and teachers get a roster + can set tasks
 - [x] Level selection (IGCSE / A Level, changeable anytime)
 - [x] Subject selection: mandatory + optional, exam board per subject
 - [x] Diagnostic exam: auto-scored quiz + self-rating
