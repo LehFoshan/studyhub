@@ -27,12 +27,15 @@ StudyHub is a study hub for IGCSE and A Level students. Students create an accou
 - `/resources` - Curated textbooks, revision notes, websites and videos per subject
 - `/classroom` - Teacher class code + roster + task setting; student join-by-code + task list
 - `/classroom/task/:taskId` - Runs a task set by the teacher (linked website quiz, teacher-written questions, or instructions)
+- `/settings` - Account settings: interface language (English, Chinese, Spanish, French, Hindi, Arabic) + account info
 - `/admin` - Administrator console: every account, activity trail, warnings, timeouts, bans, daily teacher code
 
 ## 3. Core Features
 - [x] Student accounts (email/password sign up + login)
 - [x] Teacher accounts (created with a daily, admin-visible teacher code entered only once)
 - [x] Administrator account (username `admin`, password `27643510`) with an admin-only console
+- [x] Account settings page with a language preference (English, Chinese, Spanish, French, Hindi, Arabic), saved on the account and applied to navigation and interface
+- [x] Language switching only affects navigation/interface: English subject stays English, all non-language subjects keep English (exams are in English), and the Chinese subject is fully Chinese
 - [x] Account moderation: warnings that appear on screen within seconds (or at next login), timeouts, bans
 - [x] Activity trail per account (page visits + moderation events) visible to the admin
 - [x] Teacher class codes: students join a class once and teachers get a roster + can set tasks
@@ -86,6 +89,7 @@ StudyHub is a study hub for IGCSE and A Level students. Students create an accou
 | level | text | 'igcse' or 'a_level' |
 | target_university | text | A Level target university |
 | target_course | text | A Level target course |
+| language | text | Interface language code (en/zh/es/fr/hi/ar), default 'en' |
 
 ### Table: subjects
 | Field | Type | Description |

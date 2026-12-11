@@ -639,48 +639,48 @@ export const GUIDES: Record<string, StudyGuide> = {
   },
   mandarin: {
     code: 'mandarin',
-    title: 'Chinese (Mandarin)',
-    tagline: 'Pinyin, tones, characters and everyday structures.',
+    title: '中文（普通话）',
+    tagline: '拼音、声调、汉字与日常表达。',
     overview:
-      'Mandarin builds four skills: listening, reading, speaking and writing. This guide covers tones, characters and common structures, with the accuracy that wins marks.',
+      '中文（普通话）培养四项技能：听力、阅读、口语和写作。本指南涵盖声调、汉字与常用句式，并强调能得分的准确性。',
     image:
       'https://readdy.ai/api/search-image?query=Mandarin%20study%20scene%20with%20Chinese%20calligraphy%20characters%2C%20brush%2C%20notebook%20and%20pinyin%20charts%20on%20a%20wooden%20desk%2C%20soft%20natural%20light%2C%20clean%20neutral%20background%2C%20editorial%20aesthetic%20with%20shallow%20depth%20of%20field&width=1200&height=600&seq=guide-mandarin-hero&orientation=landscape',
     readMinutes: 8,
     sections: [
       {
-        heading: 'Pinyin and tones',
+        heading: '拼音与声调',
         body: [
-          'Mandarin has four tones plus a neutral tone — tone changes meaning.',
-          'Practise minimal pairs like mā (mother) vs mǎ (horse).',
-          'Write tone marks on the correct vowel and keep pinyin consistent.',
+          '普通话有四个声调，外加轻声——声调会改变意思。',
+          '练习成对对比，例如 mā（妈）与 mǎ（马）。',
+          '调号写在正确的元音上，并保持拼音书写一致。',
         ],
       },
       {
-        heading: 'Characters and radicals',
+        heading: '汉字与部首',
         body: [
-          'Recognise common radicals to guess meaning and pronunciation.',
-          'Practise stroke order — correct order improves memory and legibility.',
-          'Learn characters in words and phrases, not in isolation.',
+          '认识常见部首，可以推测字义和读音。',
+          '练习笔顺——正确的笔顺能提高记忆和书写清晰度。',
+          '把汉字放在词语和短语里学，不要孤立地记。',
         ],
       },
       {
-        heading: 'Common structures',
+        heading: '常用句式',
         body: [
-          'Master basic patterns: subject + verb + object, and 把 sentences.',
-          'Use measure words correctly: 个, 本, 张, 条.',
-          'Practise question forms with 吗, 什么 and 哪.',
+          '掌握基本句式：主语＋动词＋宾语，以及「把」字句。',
+          '正确使用量词：个、本、张、条。',
+          '用「吗」「什么」「哪」练习疑问句。',
         ],
       },
     ],
     keyTerms: [
-      { term: 'Pinyin', definition: 'The romanised spelling system for Mandarin sounds.' },
-      { term: 'Radical', definition: 'A component that hints at a character’s meaning.' },
-      { term: 'Measure word', definition: 'A word used between a number and a noun.' },
+      { term: '拼音', definition: '普通话读音的罗马字母拼写系统。' },
+      { term: '部首', definition: '提示汉字意义的组成部分。' },
+      { term: '量词', definition: '用在数词和名词之间的词。' },
     ],
     examTips: [
-      'Learn tone marks precisely — they affect meaning.',
-      'Keep characters the right size and stroke order.',
-      'Rehearse speaking topics aloud regularly.',
+      '准确掌握调号——它会影响意思。',
+      '注意汉字大小和笔顺。',
+      '经常大声练习口语话题。',
     ],
   },
   add_math: {

@@ -57,9 +57,9 @@ export const mandarinSubtopics: Record<string, MandarinSubtopicDef[]> = mandarin
 // Topic-level lesson overview, consumed by the curriculum builder.
 export const mandarinLesson: Lesson = {
   code: 'mandarin',
-  title: 'Chinese (Mandarin)',
+  title: '中文（普通话）',
   intro:
-    'Chinese (Mandarin) is built around the four examined skills — writing, reading, listening and speaking — with pinyin as the optional sound foundation. Reading is broken into separate micro-skills (skimming, scanning, inference, vocabulary and exam speed) so you can strengthen each one, then test it on full passages.',
+    '中文（普通话）围绕四项考试技能——写作、阅读、听力和口语——并以拼音作为可选的声音基础。阅读分为略读、扫读、推断、词汇和答题速度等独立微技能，方便你逐项加强，再用完整短文检验。',
   sections: mandarinTopics.map((topic) => ({
     heading: topic.title,
     points: [topic.overview, ...topic.subtopics.slice(0, 2).map((subtopic) => subtopic.notes[0])],

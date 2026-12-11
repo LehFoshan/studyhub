@@ -1,20 +1,22 @@
 import { useState } from 'react';
 import { Link, useNavigate, useLocation } from 'react-router-dom';
+import { useTranslation } from 'react-i18next';
 import { useAuth } from '@/context/AuthContext';
 import { supabase } from '@/lib/supabase';
 
 const links = [
-  { label: 'Home', to: '/' },
-  { label: 'Learn', to: '/learn' },
-  { label: 'Classroom', to: '/classroom' },
-  { label: 'Calendar', to: '/calendar' },
-  { label: 'Practice', to: '/practice' },
-  { label: 'Flashcards', to: '/flashcards' },
-  { label: 'Resources', to: '/resources' },
+  { key: 'nav.home', to: '/' },
+  { key: 'nav.learn', to: '/learn' },
+  { key: 'nav.classroom', to: '/classroom' },
+  { key: 'nav.calendar', to: '/calendar' },
+  { key: 'nav.practice', to: '/practice' },
+  { key: 'nav.flashcards', to: '/flashcards' },
+  { key: 'nav.resources', to: '/resources' },
 ];
 
 export default function Navbar() {
   const { user, isAdmin } = useAuth();
+  const { t } = useTranslation();
   const navigate = useNavigate();
   const location = useLocation();
   const [open, setOpen] = useState(false);
@@ -53,7 +55,7 @@ export default function Navbar() {
                     : 'text-foreground-600 hover:text-foreground-900 hover:bg-background-100'
                 }`}
               >
-                {link.label}
+                {t(link.key)}
               </Link>
             );
           })}
@@ -82,7 +84,7 @@ export default function Navbar() {
                     className="flex items-center gap-2 px-4 py-2.5 text-sm text-foreground-700 hover:bg-background-100"
                   >
                     <i className="ri-dashboard-line"></i>
-                    Dashboard
+                    {t('nav.dashboard')}
                   </Link>
                   <Link
                     to="/classroom"
@@ -90,7 +92,7 @@ export default function Navbar() {
                     className="flex items-center gap-2 px-4 py-2.5 text-sm text-foreground-700 hover:bg-background-100"
                   >
                     <i className="ri-team-line"></i>
-                    Classroom
+                    {t('nav.classroom')}
                   </Link>
                   {isAdmin && (
                     <Link
@@ -99,7 +101,7 @@ export default function Navbar() {
                       className="flex items-center gap-2 px-4 py-2.5 text-sm font-semibold text-primary-800 hover:bg-primary-50"
                     >
                       <i className="ri-shield-user-line"></i>
-                      Admin console
+                      {t('nav.adminConsole')}
                     </Link>
                   )}
                   <Link
@@ -108,7 +110,7 @@ export default function Navbar() {
                     className="flex items-center gap-2 px-4 py-2.5 text-sm text-foreground-700 hover:bg-background-100"
                   >
                     <i className="ri-calendar-2-line"></i>
-                    Study calendar
+                    {t('nav.studyCalendar')}
                   </Link>
                   <Link
                     to="/plan"
@@ -116,7 +118,7 @@ export default function Navbar() {
                     className="flex items-center gap-2 px-4 py-2.5 text-sm text-foreground-700 hover:bg-background-100"
                   >
                     <i className="ri-calendar-check-line"></i>
-                    Study plan
+                    {t('nav.studyPlan')}
                   </Link>
                   <Link
                     to="/papers"
@@ -124,7 +126,7 @@ export default function Navbar() {
                     className="flex items-center gap-2 px-4 py-2.5 text-sm text-foreground-700 hover:bg-background-100"
                   >
                     <i className="ri-file-text-line"></i>
-                    Past papers
+                    {t('nav.pastPapers')}
                   </Link>
                   <Link
                     to="/subjects"
@@ -132,7 +134,7 @@ export default function Navbar() {
                     className="flex items-center gap-2 px-4 py-2.5 text-sm text-foreground-700 hover:bg-background-100"
                   >
                     <i className="ri-book-2-line"></i>
-                    Subjects
+                    {t('nav.subjects')}
                   </Link>
                   <Link
                     to="/progress"
@@ -140,14 +142,22 @@ export default function Navbar() {
                     className="flex items-center gap-2 px-4 py-2.5 text-sm text-foreground-700 hover:bg-background-100"
                   >
                     <i className="ri-line-chart-line"></i>
-                    My progress
+                    {t('nav.myProgress')}
+                  </Link>
+                  <Link
+                    to="/settings"
+                    onClick={() => setMenuOpen(false)}
+                    className="flex items-center gap-2 px-4 py-2.5 text-sm text-foreground-700 hover:bg-background-100"
+                  >
+                    <i className="ri-settings-3-line"></i>
+                    {t('nav.accountSettings')}
                   </Link>
                   <button
                     onClick={handleSignOut}
                     className="flex items-center gap-2 w-full px-4 py-2.5 text-sm text-foreground-700 hover:bg-background-100 text-left"
                   >
                     <i className="ri-logout-box-line"></i>
-                    Sign out
+                    {t('nav.signOut')}
                   </button>
                 </div>
               )}
@@ -158,13 +168,13 @@ export default function Navbar() {
                 to="/auth"
                 className="px-4 py-2 rounded-full text-sm font-semibold text-foreground-700 hover:text-foreground-900 whitespace-nowrap"
               >
-                Sign in
+                {t('nav.signIn')}
               </Link>
               <Link
                 to="/auth?mode=signup"
                 className="px-4 py-2 rounded-full bg-primary-500 text-background-50 text-sm font-semibold hover:bg-primary-600 whitespace-nowrap transition-colors"
               >
-                Get started
+                {t('nav.getStarted')}
               </Link>
             </>
           )}
@@ -173,7 +183,7 @@ export default function Navbar() {
         <button
           className="md:hidden w-10 h-10 flex items-center justify-center text-foreground-800"
           onClick={() => setOpen((v) => !v)}
-          aria-label="Toggle menu"
+          aria-label={t('nav.toggleMenu')}
         >
           <i className={`text-xl ${open ? 'ri-close-line' : 'ri-menu-line'}`}></i>
         </button>
@@ -188,7 +198,7 @@ export default function Navbar() {
               onClick={() => setOpen(false)}
               className="px-3 py-2.5 rounded-lg text-sm font-medium text-foreground-700 hover:bg-background-100"
             >
-              {link.label}
+              {t(link.key)}
             </Link>
           ))}
           <div className="flex flex-col gap-2 pt-2 border-t border-background-200 mt-1">
@@ -199,14 +209,14 @@ export default function Navbar() {
                   onClick={() => setOpen(false)}
                   className="px-3 py-2.5 rounded-lg text-sm font-medium text-primary-700 hover:bg-primary-50"
                 >
-                  Dashboard
+                  {t('nav.dashboard')}
                 </Link>
                 <Link
                   to="/classroom"
                   onClick={() => setOpen(false)}
                   className="px-3 py-2.5 rounded-lg text-sm font-medium text-primary-700 hover:bg-primary-50"
                 >
-                  Classroom
+                  {t('nav.classroom')}
                 </Link>
                 {isAdmin && (
                   <Link
@@ -214,7 +224,7 @@ export default function Navbar() {
                     onClick={() => setOpen(false)}
                     className="px-3 py-2.5 rounded-lg text-sm font-semibold text-primary-800 bg-primary-50"
                   >
-                    Admin console
+                    {t('nav.adminConsole')}
                   </Link>
                 )}
                 <Link
@@ -222,41 +232,48 @@ export default function Navbar() {
                   onClick={() => setOpen(false)}
                   className="px-3 py-2.5 rounded-lg text-sm font-medium text-primary-700 hover:bg-primary-50"
                 >
-                  Study calendar
+                  {t('nav.studyCalendar')}
                 </Link>
                 <Link
                   to="/plan"
                   onClick={() => setOpen(false)}
                   className="px-3 py-2.5 rounded-lg text-sm font-medium text-primary-700 hover:bg-primary-50"
                 >
-                  Study plan
+                  {t('nav.studyPlan')}
                 </Link>
                 <Link
                   to="/papers"
                   onClick={() => setOpen(false)}
                   className="px-3 py-2.5 rounded-lg text-sm font-medium text-primary-700 hover:bg-primary-50"
                 >
-                  Past papers
+                  {t('nav.pastPapers')}
                 </Link>
                 <Link
                   to="/subjects"
                   onClick={() => setOpen(false)}
                   className="px-3 py-2.5 rounded-lg text-sm font-medium text-primary-700 hover:bg-primary-50"
                 >
-                  Subjects
+                  {t('nav.subjects')}
                 </Link>
                 <Link
                   to="/progress"
                   onClick={() => setOpen(false)}
                   className="px-3 py-2.5 rounded-lg text-sm font-medium text-primary-700 hover:bg-primary-50"
                 >
-                  My progress
+                  {t('nav.myProgress')}
+                </Link>
+                <Link
+                  to="/settings"
+                  onClick={() => setOpen(false)}
+                  className="px-3 py-2.5 rounded-lg text-sm font-medium text-primary-700 hover:bg-primary-50"
+                >
+                  {t('nav.accountSettings')}
                 </Link>
                 <button
                   onClick={handleSignOut}
                   className="px-3 py-2.5 rounded-lg text-sm font-medium text-foreground-700 hover:bg-background-100 text-left"
                 >
-                  Sign out
+                  {t('nav.signOut')}
                 </button>
               </>
             ) : (
@@ -265,7 +282,7 @@ export default function Navbar() {
                 onClick={() => setOpen(false)}
                 className="px-3 py-2.5 rounded-lg text-sm font-semibold text-primary-700 hover:bg-primary-50"
               >
-                Sign in / Get started
+                {t('nav.signIn')} / {t('nav.getStarted')}
               </Link>
             )}
           </div>

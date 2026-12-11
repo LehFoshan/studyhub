@@ -1,6 +1,9 @@
 import { Link } from 'react-router-dom';
+import { useTranslation } from 'react-i18next';
 
 export default function Footer() {
+  const { t } = useTranslation();
+
   return (
     <footer className="bg-secondary-900 text-background-50">
       <div className="max-w-7xl mx-auto px-4 md:px-6 py-14">
@@ -13,47 +16,47 @@ export default function Footer() {
               <span className="font-heading font-bold text-lg">StudyHub</span>
             </div>
             <p className="text-sm text-background-50/70 leading-relaxed">
-              Your all-in-one study hub for IGCSE and A Level. Past papers, practice questions, and personalised study goals.
+              {t('footer.tagline')}
             </p>
           </div>
 
           <div>
             <h4 className="font-heading font-semibold text-sm mb-4 text-background-50">
-              <a href="#study" className="hover:underline">Study</a>
+              <a href="#study" className="hover:underline">{t('footer.study')}</a>
             </h4>
             <ul className="space-y-2.5 text-sm text-background-50/70">
-              <li><Link to="/calendar" className="hover:text-background-50 transition-colors">Study Calendar</Link></li>
-              <li><Link to="/learn" className="hover:text-background-50 transition-colors">Learn</Link></li>
-              <li><Link to="/practice" className="hover:text-background-50 transition-colors">Cram & Practice</Link></li>
-              <li><Link to="/flashcards" className="hover:text-background-50 transition-colors">Flashcards</Link></li>
-              <li><Link to="/papers" className="hover:text-background-50 transition-colors">Past Papers</Link></li>
-              <li><Link to="/resources" className="hover:text-background-50 transition-colors">Books & Resources</Link></li>
+              <li><Link to="/calendar" className="hover:text-background-50 transition-colors">{t('footer.studyCalendar')}</Link></li>
+              <li><Link to="/learn" className="hover:text-background-50 transition-colors">{t('footer.learn')}</Link></li>
+              <li><Link to="/practice" className="hover:text-background-50 transition-colors">{t('footer.practice')}</Link></li>
+              <li><Link to="/flashcards" className="hover:text-background-50 transition-colors">{t('footer.flashcards')}</Link></li>
+              <li><Link to="/papers" className="hover:text-background-50 transition-colors">{t('footer.pastPapers')}</Link></li>
+              <li><Link to="/resources" className="hover:text-background-50 transition-colors">{t('footer.books')}</Link></li>
             </ul>
           </div>
 
           <div>
             <h4 className="font-heading font-semibold text-sm mb-4 text-background-50">
-              <a href="#levels" className="hover:underline">Levels</a>
+              <a href="#levels" className="hover:underline">{t('footer.levels')}</a>
             </h4>
             <ul className="space-y-2.5 text-sm text-background-50/70">
-              <li><a href="#igcse" className="hover:text-background-50 transition-colors">IGCSE</a></li>
-              <li><a href="#alevel" className="hover:text-background-50 transition-colors">A Level</a></li>
-              <li><a href="#boards" className="hover:text-background-50 transition-colors">Exam Boards</a></li>
+              <li><a href="#igcse" className="hover:text-background-50 transition-colors">{t('footer.igcse')}</a></li>
+              <li><a href="#alevel" className="hover:text-background-50 transition-colors">{t('footer.aLevel')}</a></li>
+              <li><a href="#boards" className="hover:text-background-50 transition-colors">{t('footer.examBoards')}</a></li>
             </ul>
           </div>
 
           <div>
-            <h4 className="font-heading font-semibold text-sm mb-4 text-background-50">Get Started</h4>
+            <h4 className="font-heading font-semibold text-sm mb-4 text-background-50">{t('footer.getStarted')}</h4>
             <ul className="space-y-2.5 text-sm text-background-50/70">
-              <li><Link to="/auth?mode=signup" className="hover:text-background-50 transition-colors">Create account</Link></li>
-              <li><Link to="/auth" className="hover:text-background-50 transition-colors">Sign in</Link></li>
+              <li><Link to="/auth?mode=signup" className="hover:text-background-50 transition-colors">{t('footer.createAccount')}</Link></li>
+              <li><Link to="/auth" className="hover:text-background-50 transition-colors">{t('footer.signIn')}</Link></li>
             </ul>
           </div>
         </div>
 
         <div className="mt-12 pt-6 border-t border-background-50/15 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-background-50/50">
-          <p>© {new Date().getFullYear()} StudyHub. All rights reserved.</p>
-          <p>Past papers are linked to official exam board sources.</p>
+          <p>© {new Date().getFullYear()} StudyHub. {t('footer.copyright')}</p>
+          <p>{t('footer.pastPapersNote')}</p>
         </div>
       </div>
     </footer>
