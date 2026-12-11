@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { getCurriculumMap } from '@/data/curriculum';
 import {
   addClassTask,
@@ -17,16 +17,27 @@ const KIND_TABS: { key: TaskKind; label: string; icon: string; hint: string }[] 
   { key: 'text', label: 'Instructions only', icon: 'ri-file-text-line', hint: 'Just a note for the student' },
 ];
 
+export type TaskPreset = {
+  key: string;
+  studentId: string;
+  subjectCode: string;
+  topicIndex: number;
+  subtopicIndex: number | null;
+  hint: string;
+};
+
 export default function TaskBuilder({
   teacherId,
   members,
   profiles,
   onCreated,
+  preset,
 }: {
   teacherId: string;
   members: MemberRow[];
   profiles: Record<string, MemberProfile>;
   onCreated: (task: TaskRow) => void;
+  preset?: TaskPreset | null;
 }) {
   const curriculumMap = useMemo(() => getCurriculumMap(), []);
   const subjects = useMemo(
@@ -55,6 +66,22 @@ export default function TaskBuilder({
   const [saving, setSaving] = useState(false);
   const [feedback, setFeedback] = useState('');
   const [error, setError] = useState('');
+  const [presetHint, setPresetHint] = useState('');
+
+  // A suggested quiz from the progress overview pre-fills this form.
+  useEffect(() => {
+    if (!preset) return;
+    setKind('quiz');
+    setTarget(preset.studentId);
+    setSubjectCode(preset.subjectCode);
+    setTopicIndex(preset.topicIndex);
+    setSubtopicIndex(preset.subtopicIndex === null ? '' : String(preset.subtopicIndex));
+    setTitle('');
+    setDetails('');
+    setError('');
+    setFeedback('');
+    setPresetHint(preset.hint);
+  }, [preset]);
 
   function changeSubject(code: string) {
     setSubjectCode(code);
@@ -139,6 +166,7 @@ export default function TaskBuilder({
       setDetails('');
       setDueDate('');
       setQuestions([{ ...EMPTY_QUESTION }]);
+      setPresetHint('');
       setFeedback(target ? 'Task set for that student.' : 'Task set for the whole class.');
     } catch (err) {
       setError(err instanceof Error ? err.message : 'Could not set the task.');
@@ -148,7 +176,7 @@ export default function TaskBuilder({
   }
 
   return (
-    <section className="rounded-xl border border-background-200 bg-white p-5">
+    <section id="set-task-panel" className="rounded-xl border border-background-200 bg-white p-5">
       <h3 className="flex items-center gap-2 font-heading font-bold text-foreground-950">
         <i className="ri-task-line"></i>
         Set a task
@@ -156,6 +184,24 @@ export default function TaskBuilder({
       <p className="mt-1 text-xs text-foreground-500">
         Link a quiz straight from StudyHub, write your own questions, or just leave instructions.
       </p>
+
+      {presetHint && (
+        <div className="mt-3 flex items-start gap-2 rounded-lg border border-primary-300 bg-primary-50 px-3 py-2 text-[11px] text-primary-900">
+          <i className="ri-magic-line mt-0.5"></i>
+          <span className="flex-1">
+            Pre-filled from your class progress: <strong className="font-semibold">{presetHint}</strong>{' '}
+            — review and press Set task.
+          </span>
+          <button
+            type="button"
+            onClick={() => setPresetHint('')}
+            className="shrink-0 w-6 h-6 flex items-center justify-center rounded-full hover:bg-primary-100 cursor-pointer"
+            aria-label="Dismiss suggestion"
+          >
+            <i className="ri-close-line"></i>
+          </button>
+        </div>
+      )}
 
       {/* Mode tabs */}
       <div className="mt-4 grid grid-cols-3 gap-1 rounded-xl bg-background-100 p-1">

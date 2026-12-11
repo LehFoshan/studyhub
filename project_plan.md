@@ -38,6 +38,8 @@ StudyHub is a study hub for IGCSE and A Level students. Students create an accou
 - [x] Teacher class codes: students join a class once and teachers get a roster + can set tasks
 - [x] Teacher tasks can link a StudyHub quiz (subject → topic → optional subtopic, up to 15 shuffled questions), carry the teacher's own multiple-choice questions with a marked correct answer, or be plain instructions
 - [x] Student task runner scores the quiz and stores the result; the teacher sees each student's score on their task
+- [x] Class progress overview for teachers: class average, hand-in rate, students below target, each student's average across all set tasks, accuracy broken down per subject and per weak topic/subtopic
+- [x] Suggested tasks: the overview turns a student's weakest topics into ready-made quizzes (subject → topic → subtopic) that pre-fill the task builder for that student
 - [x] Level selection (IGCSE / A Level, changeable anytime)
 - [x] Subject selection: mandatory + optional, exam board per subject
 - [x] Diagnostic exam: auto-scored quiz + self-rating

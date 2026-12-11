@@ -14,7 +14,9 @@ import {
   type TaskRow,
 } from '@/lib/classroom';
 import { describeTaskTarget } from '@/lib/taskQuiz';
-import TaskBuilder from './TaskBuilder';
+import type { TaskSuggestion } from '@/lib/analytics';
+import ClassAnalytics from './ClassAnalytics';
+import TaskBuilder, { type TaskPreset } from './TaskBuilder';
 
 const KIND_META: Record<string, { label: string; icon: string; className: string }> = {
   quiz: { label: 'Website quiz', icon: 'ri-book-open-line', className: 'bg-primary-100 text-primary-800' },
@@ -37,6 +39,7 @@ export default function TeacherWorkspace({
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
   const [copied, setCopied] = useState(false);
+  const [preset, setPreset] = useState<TaskPreset | null>(null);
 
   const load = useCallback(async () => {
     setLoading(true);
@@ -90,6 +93,22 @@ export default function TeacherWorkspace({
     return profiles[studentId]?.display_name ?? 'Student';
   }
 
+  function handleSuggestedTask(suggestion: TaskSuggestion) {
+    setPreset({
+      key: `${suggestion.key}:${Date.now()}`,
+      studentId: suggestion.studentId,
+      subjectCode: suggestion.subjectCode,
+      topicIndex: suggestion.topicIndex,
+      subtopicIndex: suggestion.subtopicIndex,
+      hint: suggestion.title,
+    });
+    setTimeout(() => {
+      document
+        .getElementById('set-task-panel')
+        ?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }, 60);
+  }
+
   function resultsFor(taskId: number) {
     return results.filter((r) => r.task_id === taskId);
   }
@@ -130,6 +149,15 @@ export default function TeacherWorkspace({
       {error && (
         <div className="rounded-lg border border-accent-300 bg-accent-50 px-4 py-3 text-sm text-accent-900">{error}</div>
       )}
+
+      <ClassAnalytics
+        members={members}
+        profiles={profiles}
+        tasks={tasks}
+        results={results}
+        loading={loading}
+        onSetSuggestedTask={handleSuggestedTask}
+      />
 
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-5">
         {/* Roster */}
@@ -182,6 +210,7 @@ export default function TeacherWorkspace({
           teacherId={teacherId}
           members={members}
           profiles={profiles}
+          preset={preset}
           onCreated={(task) =>
             setTasks((prev) => [task, ...prev.filter((t) => t.id !== task.id)])
           }

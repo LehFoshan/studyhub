@@ -1,5 +1,6 @@
 import { businessSubtopics } from './business0450';
 import { mathSubtopics } from './mathEdexcel';
+import { mandarinSubtopics } from './mandarin';
 
 export type SubtopicDef = {
   title: string;
@@ -1326,6 +1327,9 @@ export const subtopics: Record<string, Record<string, SubtopicDef[]>> = {
 
 // Mathematics follows the Edexcel eight-strand structure from ./mathEdexcel.ts.
 subtopics.math = mathSubtopics;
+
+// Chinese (Mandarin) uses the skill-based subtopics from ./mandarin.
+subtopics.mandarin = mandarinSubtopics;
 
 export function getSubtopicDefs(code: string, topic: string): SubtopicDef[] {
   return subtopics[code]?.[topic] ?? [];

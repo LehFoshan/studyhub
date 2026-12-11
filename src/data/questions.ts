@@ -1,5 +1,6 @@
 import { businessQuestionBank } from './business0450';
 import { mathQuestionBank } from './mathEdexcel';
+import { mandarinQuestionBank } from './mandarin';
 import { extraQuestions } from './extraQuestions';
 
 export type Question = {
@@ -2089,3 +2090,7 @@ Object.entries(extraQuestions).forEach(([code, extra]) => {
 // Mathematics follows the Edexcel eight-strand structure, so its question bank
 // lives in ./mathEdexcel.ts and replaces the older four-strand topic list.
 questions.math = mathQuestionBank;
+
+// Chinese (Mandarin) uses the dedicated Writing / Reading / Listening / Speaking /
+// Pinyin structure from ./mandarin so every quiz stays on its own skill.
+questions.mandarin = mandarinQuestionBank;

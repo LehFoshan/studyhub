@@ -1,5 +1,6 @@
 import { businessLesson } from './business0450';
 import { mathLesson } from './mathEdexcel';
+import { mandarinLesson } from './mandarin';
 
 export type LessonSection = {
   heading: string;
@@ -750,6 +751,9 @@ export const lessons: Record<string, Lesson> = {
 
 // Mathematics is defined in ./mathEdexcel.ts with the Edexcel eight-strand structure.
 lessons.math = mathLesson;
+
+// Chinese (Mandarin) is defined in ./mandarin with its skill-based topics.
+lessons.mandarin = mandarinLesson;
 
 export function getLesson(code: string): Lesson | undefined {
   return lessons[code];

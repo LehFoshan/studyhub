@@ -1,5 +1,6 @@
 import { businessUnitExams } from './businessExamBank';
 import { mathSectionExams } from './mathEdexcel';
+import { mandarinExams } from './mandarin';
 
 export type ExamQuestion = {
   question: string;
@@ -884,6 +885,9 @@ export const examQuestions: Record<string, ExamQuestion[]> = {
 
 // Mathematics uses one exam question per Edexcel strand (see ./mathEdexcel.ts).
 examQuestions.math = mathSectionExams;
+
+// Chinese (Mandarin) uses one exam question per skill topic (see ./mandarin).
+examQuestions.mandarin = mandarinExams;
 
 export function getExamQuestions(code: string): ExamQuestion[] {
   return examQuestions[code] ?? [];
