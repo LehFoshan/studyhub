@@ -1352,6 +1352,20 @@ subtopics.eng_lit = appliedSubtopics('eng_lit');
 subtopics.accounting = appliedSubtopics('accounting');
 subtopics.geography = appliedSubtopics('geography');
 
+// History, Art & Design, Additional Mathematics, Further Mathematics, Psychology,
+// Sociology and Global Perspectives use one subtopic per chapter.
+[
+  'history',
+  'art',
+  'add_math',
+  'further_math',
+  'psychology',
+  'sociology',
+  'global_perspectives',
+].forEach((code) => {
+  subtopics[code] = appliedSubtopics(code);
+});
+
 export function getSubtopicDefs(code: string, topic: string): SubtopicDef[] {
   return subtopics[code]?.[topic] ?? [];
 }

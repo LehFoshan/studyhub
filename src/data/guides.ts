@@ -995,6 +995,277 @@ export const GUIDES: Record<string, StudyGuide> = {
   },
 };
 
+// The subjects rebuilt on the unit → chapter structure publish a guide that
+// follows their four units, so the overview a student reads matches the
+// chapters they actually see in the learning hub.
+const UNIT_GUIDE_SECTIONS: Record<string, GuideSection[]> = {
+  history: [
+    {
+      heading: 'Peacemaking and the League of Nations',
+      body: [
+        'The Treaty of Versailles blamed Germany through Article 231, limited its armed forces, removed territory and colonies, and imposed reparations.',
+        'The League worked through an Assembly of equal votes and a Council of great powers, but the USA never joined and it had no army of its own.',
+        'The Manchurian and Abyssinian crises showed that economic sanctions could not stop a determined great power.',
+      ],
+    },
+    {
+      heading: 'The Road to War and the Cold War',
+      body: [
+        'Hitler\u2019s aims were to overturn Versailles, unite German speakers and win Lebensraum; appeasement met each step until Poland in 1939.',
+        'The Cold War grew from ideological division and from the Yalta and Potsdam settlements, which left Germany and Europe divided.',
+        'Containment was tested in Korea, Cuba and Vietnam, and each case revealed the limits of what force could achieve.',
+      ],
+    },
+    {
+      heading: 'Germany, 1918\u201345',
+      body: [
+        'The Weimar Republic survived invasion, hyperinflation and the Munich Putsch, then stabilised through the Dawes Plan and Stresemann\u2019s diplomacy.',
+        'The Depression destroyed that stability, and the Reichstag Fire and Enabling Act turned Nazi electoral support into dictatorship.',
+        'The regime combined terror through the SS and Gestapo with consent built by propaganda and the Hitler Youth.',
+      ],
+    },
+    {
+      heading: 'Russia, 1905\u201341',
+      body: [
+        'The 1905 Revolution failed because the army stayed loyal and the October Manifesto split the opposition.',
+        'War, food shortages and the loss of army loyalty brought down Tsardom in February 1917, and the Bolsheviks seized power in October.',
+        'Stalin used the General Secretaryship, socialism in one country and then the Five-Year Plans, collectivisation and the purges to build a totalitarian state.',
+      ],
+    },
+  ],
+  art: [
+    {
+      heading: 'Recording and researching',
+      body: [
+        'Recording means drawing from primary sources, measuring proportion before adding tone and detail.',
+        'Each medium behaves differently, so testing pencil, charcoal and paint shows exploration rather than repetition.',
+        'Research into artists counts only when it is analysed and connected to your own intentions.',
+      ],
+    },
+    {
+      heading: 'Exploring ideas and composition',
+      body: [
+        'Composition arranges line, shape, form, tone, texture and space using balance, contrast and emphasis.',
+        'Colour choices should be justified: complementary colours create tension, analogous colours create harmony.',
+        'Development is a visible sequence of studies that refine one idea rather than a set of unrelated outcomes.',
+      ],
+    },
+    {
+      heading: 'Areas of study',
+      body: [
+        'Painting and related media are assessed on layering, colour and composition.',
+        'Graphic communication is judged on clarity, typography and visual hierarchy.',
+        'Three-dimensional design and photography depend on form, structure, light and viewpoint.',
+      ],
+    },
+    {
+      heading: 'Presenting and evaluating',
+      body: [
+        'The portfolio is marked on the whole journey, so select work that shows progression and discard repetition.',
+        'The externally set assignment rewards preparation: record, explore and develop before the timed session.',
+        'Evaluation judges your work against your stated intentions and the assessment objectives, ending with a specific next step.',
+      ],
+    },
+  ],
+  add_math: [
+    {
+      heading: 'Functions and quadratics',
+      body: [
+        'A function maps each input in its domain to one output, and an inverse exists only for one-to-one functions.',
+        'Completing the square reveals the turning point, and the discriminant b\u00b2 \u2212 4ac determines how many real roots exist.',
+        'Simultaneous equations, including one linear and one quadratic, are solved by substitution or elimination.',
+      ],
+    },
+    {
+      heading: 'Algebra and logarithms',
+      body: [
+        'Index laws and surd simplification underpin almost every later topic.',
+        'The factor and remainder theorems turn polynomial division into evaluation.',
+        'Logarithm laws convert exponential equations into linear ones, and ln is the logarithm to base e.',
+      ],
+    },
+    {
+      heading: 'Geometry and trigonometry',
+      body: [
+        'Gradient, midpoint and perpendicularity drive straight-line geometry.',
+        'In radians, arc length is r\u03b8 and sector area is \u00bdr\u00b2\u03b8 \u2014 set your calculator to radians first.',
+        'Sin\u00b2\u03b8 + cos\u00b2\u03b8 = 1, the sine and cosine rules, and \u00bdab sin C cover non-right-angled triangles.',
+      ],
+    },
+    {
+      heading: 'Counting, series, vectors and calculus',
+      body: [
+        'Permutations count arrangements where order matters; combinations count selections where it does not.',
+        'Arithmetic series add a constant difference, geometric series multiply by a constant ratio.',
+        'Differentiation gives gradients and stationary points, while integration reverses it to find areas.',
+      ],
+    },
+  ],
+  further_math: [
+    {
+      heading: 'Further Pure 1',
+      body: [
+        'Roots and coefficients are linked by the sum and product relationships for quadratics and cubics.',
+        'The method of differences sums series by cancelling consecutive terms.',
+        'Matrices, polar coordinates, three-dimensional vectors and proof by induction complete the paper.',
+      ],
+    },
+    {
+      heading: 'Further Pure 2',
+      body: [
+        'Hyperbolic functions mirror the circular identities, with cosh\u00b2x \u2212 sinh\u00b2x = 1.',
+        'Maclaurin series, reduction formulae and improper integrals extend differentiation and integration.',
+        'De Moivre\u2019s theorem handles powers and roots of complex numbers; second-order equations need a complementary function plus a particular integral.',
+      ],
+    },
+    {
+      heading: 'Further Mechanics',
+      body: [
+        'Projectiles separate into constant horizontal velocity and vertical acceleration g.',
+        'Rigid-body equilibrium needs both zero resultant force and zero resultant moment.',
+        'Circular motion requires mv\u00b2/r towards the centre, while Hooke\u2019s law governs elastic strings and springs.',
+      ],
+    },
+    {
+      heading: 'Further Probability and Statistics',
+      body: [
+        'A density function integrates to 1, and E(X) and Var(X) come from integrating x f(x) and x\u00b2 f(x).',
+        'Confidence intervals and hypothesis tests use the normal or t distribution depending on whether \u03c3 is known.',
+        'Chi-squared, non-parametric tests and probability generating functions extend inference beyond the normal model.',
+      ],
+    },
+  ],
+  psychology: [
+    {
+      heading: 'Approaches, issues and debates',
+      body: [
+        'Biological explanations use genes, neurotransmitters and brain structure; cognitive explanations use schemas and processing.',
+        'Learning explanations use conditioning and observation, and the social approach adds group identity and norms.',
+        'Debates over nature and nurture, determinism and free will, culture bias and reductionism decide how far each explanation holds.',
+      ],
+    },
+    {
+      heading: 'Research methods',
+      body: [
+        'Experiments manipulate an independent variable and measure a dependent variable, with designs chosen to control bias.',
+        'Observations, questionnaires, interviews and case studies answer questions experiments cannot address.',
+        'Validity, reliability, representativeness and ethics decide what the data can support.',
+      ],
+    },
+    {
+      heading: 'Clinical and health psychology',
+      body: [
+        'Schizophrenia is explained through the dopamine hypothesis and family environment, and treated with antipsychotics and therapy.',
+        'Depression and bipolar disorder involve negative schemas as well as neurotransmitter activity.',
+        'Stress, pain perception and adherence show how psychology shapes physical health outcomes.',
+      ],
+    },
+    {
+      heading: 'Organisational and consumer psychology',
+      body: [
+        'Herzberg separates hygiene factors that prevent dissatisfaction from motivators that create satisfaction.',
+        'Leadership style and group processes such as groupthink and social loafing shape performance.',
+        'Consumer decisions rely on heuristics, and advertising exploits anchoring, social proof and scarcity.',
+      ],
+    },
+  ],
+  sociology: [
+    {
+      heading: 'Socialisation, identity and research methods',
+      body: [
+        'Primary socialisation happens in the family, with secondary socialisation continuing through school, peers and media.',
+        'Social control works formally through laws and informally through the reactions of those around us.',
+        'Primary and secondary data, and the criteria of validity, reliability and representativeness, decide how much research can support.',
+      ],
+    },
+    {
+      heading: 'The family',
+      body: [
+        'Functionalists stress the functions the family performs; Marxists stress inequality; feminists stress patriarchy.',
+        'Family diversity includes lone-parent, reconstituted, cohabiting, same-sex and beanpole families.',
+        'Gender and age shape roles within the home, producing the dual burden and the triple shift.',
+      ],
+    },
+    {
+      heading: 'Education',
+      body: [
+        'Functionalism sees education creating solidarity, while Marxism sees it reproducing class inequality.',
+        'Material deprivation, cultural factors and labelling all help explain differences in achievement.',
+        'Policy from the tripartite system through comprehensivisation to marketisation has aimed at mobility with mixed results.',
+      ],
+    },
+    {
+      heading: 'Globalisation and development',
+      body: [
+        'Globalisation intensifies economic and cultural connections, with transnational corporations at its centre.',
+        'Modernisation and dependency theory give opposing accounts of why some countries remain poor.',
+        'Poverty, migration, media and religion show how global forces reshape local identities.',
+      ],
+    },
+  ],
+  global_perspectives: [
+    {
+      heading: 'Research and critical thinking',
+      body: [
+        'A global issue affects several countries and requires cooperation beyond a single government.',
+        'Primary and secondary sources, and quantitative and qualitative data, serve different purposes.',
+        'Arguments consist of claims, evidence, reasoning and often unstated assumptions worth exposing.',
+      ],
+    },
+    {
+      heading: 'The written paper',
+      body: [
+        'Judge sources on their provenance, purpose and audience before trusting their content.',
+        'Structure responses around a thesis, with each paragraph making one point supported by evidence.',
+        'A conclusion must state a judgement, justify it with the evidence discussed, and acknowledge its limits.',
+      ],
+    },
+    {
+      heading: 'The individual report',
+      body: [
+        'Choose an approved topic and frame a research question that is focused, answerable and arguable.',
+        'Analyse the issue at local, national and global scales, since each reveals different causes and stakeholders.',
+        'Reference every factual claim, and never paraphrase a source without attribution.',
+      ],
+    },
+    {
+      heading: 'The team project and global topics',
+      body: [
+        'The team project is assessed on both the outcome and the evidence of how the team worked together.',
+        'Sustainability topics such as biodiversity loss, water scarcity and energy connect environment to development.',
+        'Poverty, inequality and human rights are examined through competing perspectives and named examples.',
+      ],
+    },
+  ],
+};
+
+const UNIT_GUIDE_OVERVIEWS: Record<string, string> = {
+  history:
+    'History rewards causal reasoning as much as knowledge. This guide follows the Cambridge IGCSE 0470 shape \u2014 peacemaking and the League, the road to war and the Cold War, then the depth studies on Germany and Russia \u2014 and shows how to use evidence to reach a judgement.',
+  art:
+    'Art & Design is assessed on how you record, explore, develop and present ideas. This guide follows the Cambridge IGCSE 0400 structure: recording and researching, exploring composition and colour, the areas of study, then the portfolio and externally set assignment.',
+  add_math:
+    'Additional Mathematics extends the core syllabus into functions, logarithms, circular measure, vectors and calculus. This guide follows the Cambridge IGCSE 0606 content overview, with the exact results and methods examiners award marks for.',
+  further_math:
+    'Further Mathematics rewards precision across four demanding papers. This guide follows Cambridge A Level 9231: Further Pure 1 and 2, Further Mechanics, and Further Probability and Statistics, with the standard results and proof structures you need.',
+  psychology:
+    'Psychology explains behaviour through competing approaches and tests those explanations with research. This guide follows Cambridge A Level 9990: approaches, issues and debates, research methods, then clinical, health, organisational and consumer psychology.',
+  sociology:
+    'Sociology asks how society shapes individuals and how groups reproduce inequality. This guide follows Cambridge A Level 9699: socialisation, identity and research methods, the family, education, then globalisation and development.',
+  global_perspectives:
+    'Global Perspectives is assessed on thinking, not recall. This guide follows the Cambridge IGCSE 0457 structure: research and critical thinking, the written paper, the individual report, then the team project and the global topics.',
+};
+
+Object.entries(UNIT_GUIDE_SECTIONS).forEach(([code, sections]) => {
+  const guide = GUIDES[code];
+  if (guide) guide.sections = sections;
+});
+
+Object.entries(UNIT_GUIDE_OVERVIEWS).forEach(([code, overview]) => {
+  const guide = GUIDES[code];
+  if (guide) guide.overview = overview;
+});
+
 export function getGuide(code: string): StudyGuide | undefined {
   return GUIDES[code];
 }

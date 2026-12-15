@@ -57,6 +57,7 @@ StudyHub is a study hub for IGCSE and A Level students. Students create an accou
 - [x] Mathematics: all eight Edexcel strands now carry 15 questions per subtopic (author-set plus generated on-topic practice)
 - [x] Physics, Chemistry and Biology rebuilt in the same format as Business and Mathematics: 4 units → 12 chapters each, with chapter notes, a 15-question quiz per chapter and a unit exam question with mark scheme
 - [x] Design & Technology, Economics and Computer Science rebuilt in the same format: 4 units → 12 chapters each, with chapter notes, a 15-question quiz per chapter and a unit exam question with mark scheme
+- [x] Full catalogue consistency audit: all twenty subjects now show 4 units and 12 chapters, with History, Art & Design, Additional Mathematics, Further Mathematics, Psychology, Sociology and Global Perspectives rebuilt last — content taken from the published Cambridge syllabus overviews (0470, 0400, 0606, 9231, 9990, 9699, 0457) so no topic is invented
 - [x] Removed sample data: the fabricated homepage "This week's plan" percentages and made-up marketing counts are gone, replaced with figures counted from the real subject catalogue
 - [x] Notes are teacher-style lessons: objectives, concept, method steps, worked example, common mistake, quiz checklist, examiner tips
 - [x] Mark-scheme exam bank for every subject (`/exam-bank/:code`) with tap-to-award self-marking
@@ -200,5 +201,8 @@ StudyHub is a study hub for IGCSE and A Level students. Students create an accou
 
 ### Phase 6: Full subject content build
 - Goal: bring every subject up to the same depth as Business Studies and Mathematics.
-- Done: Mathematics (15 questions per subtopic across all 8 strands); Physics, Chemistry and Biology (4 units, 12 chapters each, 15 questions per chapter); Design & Technology, Economics and Computer Science (4 units, 12 chapters each, 15 questions per chapter).
-- Next: English Language, English Literature, Accounting, Geography, History, Art & Design, Additional Mathematics, Further Mathematics, Psychology, Sociology and Global Perspectives.
+- Done: every subject in the catalogue now uses the same four units of three chapters, each chapter carrying notes, key-term fact cards and a full 15-question quiz, plus one worked exam question per unit.
+- Mathematics (eight Edexcel strands, 15 questions per subtopic); Business Studies; Chinese (Mandarin).
+- Physics, Chemistry, Biology, Design & Technology, Economics, Computer Science, English Language, English Literature, Accounting and Geography — all rebuilt on the unit → chapter engine.
+- History (Cambridge 0470: Option B core plus the Germany and Russia depth studies), Art & Design (Cambridge 0400: assessment objectives, areas of study, portfolio and externally set assignment), Additional Mathematics (Cambridge 0606: all fourteen content topics), Further Mathematics (Cambridge 9231: Further Pure 1 and 2, Further Mechanics, Further Probability and Statistics), Psychology (Cambridge 9990: approaches and debates, research methods, clinical and health, organisational and consumer), Sociology (Cambridge 9699: socialisation and methods, the family, education, globalisation and development) and Global Perspectives (Cambridge 0457: research and critical thinking, written paper, individual report, team project and global topics).
+- Topic titles were taken from the published Cambridge syllabus content overviews for each subject rather than invented, so the chapter structure matches what students are actually examined on.

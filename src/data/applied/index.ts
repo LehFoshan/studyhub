@@ -10,6 +10,13 @@ import { englishLanguageUnits } from '../englishLanguage';
 import { englishLiteratureUnits } from '../englishLiterature';
 import { accountingUnits } from '../accounting';
 import { geographyUnits } from '../geography';
+import { historyUnits } from '../history';
+import { artDesignUnits } from '../artDesign';
+import { addMathUnits } from '../addMath';
+import { furtherMathUnits } from '../furtherMath';
+import { psychologyUnits } from '../psychology';
+import { sociologyUnits } from '../sociology';
+import { globalPerspectivesUnits } from '../globalPerspectives';
 
 export const appliedUnits: Record<string, ScienceUnit[]> = {
   dt: dtUnits,
@@ -19,6 +26,13 @@ export const appliedUnits: Record<string, ScienceUnit[]> = {
   eng_lit: englishLiteratureUnits,
   accounting: accountingUnits,
   geography: geographyUnits,
+  history: historyUnits,
+  art: artDesignUnits,
+  add_math: addMathUnits,
+  further_math: furtherMathUnits,
+  psychology: psychologyUnits,
+  sociology: sociologyUnits,
+  global_perspectives: globalPerspectivesUnits,
 };
 
 // Flat question list per subject, grouped by unit so topic order matches the
@@ -91,6 +105,41 @@ const lessonMeta: Record<string, { title: string; intro: string }> = {
     title: 'Geography',
     intro:
       'Geography is organised into four units: rivers, coasts and climate, tectonics and landscapes, population and settlement, then development and the environment. Every chapter has its own notes, a full 15-question quiz and a worked exam question.',
+  },
+  history: {
+    title: 'History',
+    intro:
+      'History follows the Cambridge IGCSE 0470 structure: peacemaking and the League of Nations, the road to war and the Cold War, then the depth studies on Germany and Russia. Every chapter has its own notes, a full 15-question quiz and a worked exam question.',
+  },
+  art: {
+    title: 'Art & Design',
+    intro:
+      'Art & Design follows the Cambridge IGCSE 0400 structure: recording and researching, exploring ideas and composition, the areas of study, then presenting and evaluating. Each chapter carries focused notes, a 15-question quiz and an exam-style question.',
+  },
+  add_math: {
+    title: 'Additional Mathematics',
+    intro:
+      'Additional Mathematics covers the Cambridge IGCSE 0606 content: functions and quadratics, algebra and logarithms, geometry and trigonometry, then counting, series, vectors, differentiation and integration. Every chapter has its own notes and a full 15-question quiz.',
+  },
+  further_math: {
+    title: 'Further Mathematics',
+    intro:
+      'Further Mathematics follows the Cambridge A Level 9231 papers: Further Pure 1, Further Pure 2, Further Mechanics, and Further Probability and Statistics. Every chapter has its own notes, a 15-question quiz and a worked exam question.',
+  },
+  psychology: {
+    title: 'Psychology',
+    intro:
+      'Psychology follows the Cambridge A Level 9990 structure: approaches, issues and debates, research methods, clinical and health psychology, then organisational and consumer psychology. Each chapter carries focused notes and a full 15-question quiz.',
+  },
+  sociology: {
+    title: 'Sociology',
+    intro:
+      'Sociology follows the Cambridge A Level 9699 papers: socialisation, identity and research methods, the family, education, then globalisation and development. Every chapter has its own notes and a full 15-question quiz.',
+  },
+  global_perspectives: {
+    title: 'Global Perspectives',
+    intro:
+      'Global Perspectives follows the Cambridge IGCSE 0457 structure: research and critical thinking, the written paper, the individual report, then the team project and the global topics. Every chapter has its own notes and a full 15-question quiz.',
   },
 };
 
@@ -478,6 +527,380 @@ const exams: Record<string, Record<string, ExamQuestion>> = {
         'Zoom in on one word and explore its connotations.',
         'Explain the effect on the reader.',
         'Link the point back to the overall argument.',
+      ],
+    },
+  },
+  history: {
+    'Peacemaking and the League of Nations': {
+      question:
+        'How far was the Treaty of Versailles a fair settlement for Germany? Explain your answer.',
+      marks: 6,
+      scheme: [
+        'Explains that Germany was blamed through Article 231 and forced to accept responsibility.',
+        'Explains the military restrictions, loss of territory and loss of colonies.',
+        'Explains the burden of reparations and its later economic effects.',
+        'Argues the treaty was fair: Germany had caused severe damage and needed limiting.',
+        'Argues it was unfair: the terms were dictated, not negotiated, and were harsh enough to create grievance.',
+        'Reaches a justified overall judgement rather than listing terms.',
+      ],
+    },
+    'The Road to War and the Cold War': {
+      question:
+        'Who was to blame for the Cold War: the USA or the USSR? Use evidence from 1945 onwards.',
+      marks: 6,
+      scheme: [
+        'Evidence against the USSR: Soviet expansion in eastern Europe and the Berlin Blockade.',
+        'Evidence that Stalin secured a buffer zone after two invasions through Russia.',
+        'Evidence against the USA: the atomic bomb, the Truman Doctrine and the Marshall Plan as economic pressure.',
+        'Evidence that the USA was responding to Soviet actions and protecting Western Europe.',
+        'Explains that ideological differences made conflict likely whichever side acted first.',
+        'Reaches a clear, supported judgement on relative responsibility.',
+      ],
+    },
+    'Germany, 1918\u201345 (Depth Study)': {
+      question:
+        'Explain how the Nazis controlled Germany between 1933 and 1939. Refer to terror and to consent in your answer.',
+      marks: 6,
+      scheme: [
+        'Describes terror through the SS, Gestapo and concentration camps.',
+        'Describes the removal of legal opposition through the Enabling Act and one-party rule.',
+        'Describes consent through propaganda controlled by Goebbels.',
+        'Describes the Hitler Youth and control of education.',
+        'Explains that terror and consent worked together rather than separately.',
+        'Supports points with specific dates, laws or organisations.',
+      ],
+    },
+    'Russia, 1905\u201341 (Depth Study)': {
+      question:
+        'Why did the Tsarist regime survive the 1905 Revolution but collapse in February 1917?',
+      marks: 6,
+      scheme: [
+        'In 1905 the army stayed loyal and the October Manifesto divided the opposition.',
+        'In 1917 the army joined the protesters after defeats and huge casualties.',
+        'In 1905 there was no organised revolutionary leadership; by 1917 the Soviets existed.',
+        'In 1917 food shortages and the war economy had destroyed living standards.',
+        'Explains that the Tsar had lost legitimacy and could not rely on force.',
+        'Reaches a judgement about which factor mattered most.',
+      ],
+    },
+  },
+  art: {
+    'Recording and Researching': {
+      question:
+        'A student records a still life in pencil only. Describe two ways the recording could be improved and explain why each would raise the mark.',
+      marks: 5,
+      scheme: [
+        'Adds tone to show light and form rather than outline only.',
+        'Uses a wider range of mark-making to describe texture.',
+        'Records from direct observation rather than a photograph.',
+        'Annotates the recording with what was observed and what will be changed.',
+        'Explains that both improved recording and reflection meet the assessment objectives.',
+      ],
+    },
+    'Exploring Ideas and Composition': {
+      question:
+        'Explain how you would develop one starting point into a resolved outcome, referring to composition and colour.',
+      marks: 6,
+      scheme: [
+        'States a clear personal intention for the project.',
+        'Describes initial recording from primary sources.',
+        'Explains testing compositions using thumbnail sketches.',
+        'Justifies a colour scheme using colour theory.',
+        'Explains refining the strongest idea through further studies.',
+        'Describes the resolved final outcome and how it meets the intention.',
+      ],
+    },
+    'Areas of Study': {
+      question:
+        'Choose one area of study and explain why it suits a project responding to a school recycling campaign.',
+      marks: 5,
+      scheme: [
+        'Names a valid area of study such as graphic communication.',
+        'Explains the conventions of that area, such as type and layout.',
+        'Links the area to the campaign requirement of a clear message.',
+        'Refers to the audience the campaign must reach.',
+        'Justifies the choice against an alternative area.',
+      ],
+    },
+    'Presenting and Evaluating': {
+      question:
+        'A portfolio contains twelve pages, but the examiner cannot see how the ideas developed. Explain what should change.',
+      marks: 6,
+      scheme: [
+        'Select fewer, stronger pages so the progression is visible.',
+        'Sequence work so recording leads into exploration and development.',
+        'Add annotation explaining decisions and changes.',
+        'Show refinement of one idea rather than many unrelated experiments.',
+        'Include a resolved outcome that answers the original intention.',
+        'Explain that this evidences all four assessment objectives.',
+      ],
+    },
+  },
+  add_math: {
+    'Functions and Quadratics': {
+      question:
+        'A function is defined by f(x) = x\u00b2 \u2212 4x + 7 for x \u2265 2. (a) Express f(x) in completed-square form. (b) State the range. (c) Explain why f has an inverse on this domain.',
+      marks: 6,
+      scheme: [
+        'Completes the square as (x \u2212 2)\u00b2 + 3.',
+        'Identifies the turning point at (2, 3).',
+        'States the range as f(x) \u2265 3.',
+        'Explains that for x \u2265 2 the function is increasing.',
+        'An increasing function is one-to-one, so an inverse exists.',
+        'Correct notation and clear reasoning throughout.',
+      ],
+    },
+    'Algebra and Logarithms': {
+      question:
+        'Solve 2\u02e3 = 50, giving your answer to 3 significant figures, and solve log\u2082(x + 3) + log\u2082(x) = 3.',
+      marks: 6,
+      scheme: [
+        'Takes logarithms: x log 2 = log 50.',
+        'Obtains x = log 50 \u00f7 log 2 = 5.64 (3 s.f.).',
+        'Combines the logs: log\u2082(x\u00b2 + 3x) = 3.',
+        'Converts to x\u00b2 + 3x = 8.',
+        'Solves the quadratic to x = 1.70 or x = \u22124.70.',
+        'Rejects the negative root because logarithms need a positive argument.',
+      ],
+    },
+    'Geometry and Trigonometry': {
+      question:
+        'A sector has radius 9 cm and angle 1.2 radians. (a) Find the arc length. (b) Find the area. (c) Find the area of the triangle formed by the two radii and the chord, and hence the segment area.',
+      marks: 6,
+      scheme: [
+        'Uses arc length = r\u03b8 = 9 \u00d7 1.2 = 10.8 cm.',
+        'Uses sector area = \u00bdr\u00b2\u03b8.',
+        'Sector area = 0.5 \u00d7 81 \u00d7 1.2 = 48.6 cm\u00b2.',
+        'Triangle area = \u00bdr\u00b2 sin \u03b8 = 0.5 \u00d7 81 \u00d7 sin 1.2.',
+        'Triangle area = 37.7 cm\u00b2 (3 s.f.).',
+        'Segment area = 48.6 \u2212 37.7 = 10.9 cm\u00b2.',
+      ],
+    },
+    'Counting, Series, Vectors and Calculus': {
+      question:
+        'A curve has equation y = 2x\u00b3 \u2212 9x\u00b2 + 12x. (a) Find dy/dx. (b) Find the stationary points. (c) Determine their nature.',
+      marks: 6,
+      scheme: [
+        'Differentiates to dy/dx = 6x\u00b2 \u2212 18x + 12.',
+        'Sets dy/dx = 0 and divides by 6: x\u00b2 \u2212 3x + 2 = 0.',
+        'Factorises to (x \u2212 1)(x \u2212 2), giving x = 1 and x = 2.',
+        'Finds the corresponding y values, 5 and 4.',
+        'Uses the second derivative 12x \u2212 18.',
+        'x = 1 gives \u22126, a maximum; x = 2 gives 6, a minimum.',
+      ],
+    },
+  },
+  further_math: {
+    'Further Pure Mathematics 1': {
+      question:
+        'The roots of the equation 2x\u00b3 \u2212 5x\u00b2 + 4x \u2212 7 = 0 are \u03b1, \u03b2 and \u03b3. Find \u03a3\u03b1, \u03a3\u03b1\u03b2 and \u03b1\u03b2\u03b3, then state the equation whose roots are 2\u03b1, 2\u03b2, 2\u03b3.',
+      marks: 6,
+      scheme: [
+        'States \u03a3\u03b1 = \u2212b/a = 5/2.',
+        'States \u03a3\u03b1\u03b2 = c/a = 2.',
+        'States \u03b1\u03b2\u03b3 = \u2212d/a = 7/2.',
+        'Replaces x by x/2 to double the roots.',
+        'Obtains 2(x/2)\u00b3 \u2212 5(x/2)\u00b2 + 4(x/2) \u2212 7 = 0.',
+        'Simplifies to x\u00b3 \u2212 5x\u00b2 + 8x \u2212 28 = 0.',
+      ],
+    },
+    'Further Pure Mathematics 2': {
+      question:
+        'Solve the differential equation d\u00b2y/dx\u00b2 \u2212 3 dy/dx + 2y = 4x, given that y = 0 and dy/dx = 0 when x = 0.',
+      marks: 6,
+      scheme: [
+        'Writes the auxiliary equation m\u00b2 \u2212 3m + 2 = 0.',
+        'Roots m = 1 and m = 2, so the complementary function is Ae\u02e3 + Be\u00b2\u02e3.',
+        'Proposes a particular integral of the form Cx + D.',
+        'Substitutes to find C = 2 and D = 3.',
+        'Uses the initial conditions to find A and B.',
+        'States the complete solution y = Ae\u02e3 + Be\u00b2\u02e3 + 2x + 3 with correct constants.',
+      ],
+    },
+    'Further Mechanics': {
+      question:
+        'A particle is projected at 20 m/s at 30\u00b0 above the horizontal from ground level. Taking g = 10 m/s\u00b2, find the time of flight, the horizontal range and the greatest height.',
+      marks: 6,
+      scheme: [
+        'Resolves velocity into 20cos30\u00b0 horizontally and 20sin30\u00b0 vertically.',
+        'Vertical component = 10 m/s; horizontal component = 17.3 m/s.',
+        'Time of flight = 2u sin\u03b8 / g = 2 s.',
+        'Range = horizontal component \u00d7 time = 34.6 m.',
+        'Greatest height uses v\u00b2 = u\u00b2 \u2212 2gs with v = 0.',
+        'Greatest height = 5 m.',
+      ],
+    },
+    'Further Probability and Statistics': {
+      question:
+        'A random variable X has probability density function f(x) = kx for 0 \u2264 x \u2264 2. (a) Find k. (b) Find E(X) and Var(X). (c) Find P(X > 1).',
+      marks: 6,
+      scheme: [
+        'Integrates kx over 0 to 2 and sets the result equal to 1.',
+        'Obtains 2k = 1, so k = 0.5.',
+        'E(X) = \u222bx f(x) dx from 0 to 2 = 4/3.',
+        'E(X\u00b2) = \u222bx\u00b2 f(x) dx = 2.',
+        'Var(X) = 2 \u2212 (4/3)\u00b2 = 2/9.',
+        'P(X > 1) = \u222b from 1 to 2 of 0.5x dx = 0.75.',
+      ],
+    },
+  },
+  psychology: {
+    'Approaches, Issues and Debates': {
+      question:
+        'Compare the biological and social learning approaches to explaining aggression. Which offers the stronger explanation?',
+      marks: 6,
+      scheme: [
+        'Outlines biological explanation through genes, testosterone and brain structures.',
+        'Uses evidence such as twin or animal studies.',
+        'Outlines social learning explanation through observation and vicarious reinforcement.',
+        'Uses evidence such as Bandura.',
+        'Evaluates each using reductionism, ecological validity or determinism.',
+        'Reaches a justified judgement rather than describing both equally.',
+      ],
+    },
+    'Research Methods': {
+      question:
+        'Design an experiment to test whether background music affects recall of a word list. Identify the design, variables, controls and ethical safeguards.',
+      marks: 6,
+      scheme: [
+        'States an operationalised hypothesis.',
+        'Identifies the independent variable as presence or absence of music.',
+        'Identifies the dependent variable as the number of words correctly recalled.',
+        'Chooses and justifies independent measures or repeated measures.',
+        'Controls such as standardised word lists, time and instructions.',
+        'Ethics: informed consent, confidentiality, right to withdraw.',
+      ],
+    },
+    'Clinical and Health Psychology': {
+      question:
+        'Discuss one biological and one psychological explanation of schizophrenia and evaluate their treatments.',
+      marks: 6,
+      scheme: [
+        'Explains the dopamine hypothesis and supporting drug evidence.',
+        'Explains a psychological account such as expressed emotion or cognitive bias.',
+        'Links each explanation to its treatment: antipsychotics and CBT or family therapy.',
+        'Evaluates the biological account for treating symptoms but ignoring meaning.',
+        'Evaluates the psychological account for explaining relapse but not onset.',
+        'Reaches a balanced conclusion about combining explanations.',
+      ],
+    },
+    'Organisational and Consumer Psychology': {
+      question:
+        'A company finds staff are unmotivated despite a recent pay rise. Use motivation theory to explain this and recommend changes.',
+      marks: 6,
+      scheme: [
+        'Applies Herzberg: pay is a hygiene factor and prevents dissatisfaction without motivating.',
+        'Identifies motivators such as responsibility, recognition and achievement.',
+        'Applies expectancy theory to low expected performance or outcome value.',
+        'Recommends job enrichment or greater autonomy.',
+        'Recommends feedback and recognition systems.',
+        'Justifies the recommendations against the evidence described.',
+      ],
+    },
+  },
+  sociology: {
+    'Socialisation, Identity and Research Methods': {
+      question:
+        'Assess the strengths and limitations of using unstructured interviews to study family life.',
+      marks: 6,
+      scheme: [
+        'Gives a strength: rich, valid qualitative data on meaning.',
+        'Gives a strength: flexibility allows unexpected topics to emerge.',
+        'Gives a limitation: small, unrepresentative samples.',
+        'Gives a limitation: interviewer effect and social desirability bias.',
+        'Compares with alternatives such as structured interviews or questionnaires.',
+        'Reaches a judgement about suitability for the specific topic.',
+      ],
+    },
+    'The Family': {
+      question:
+        'Assess the view that the symmetrical family has made gender roles equal.',
+      marks: 6,
+      scheme: [
+        'Outlines the march of progress view, citing Young and Willmott.',
+        'Uses evidence of men doing more housework and childcare.',
+        'Challenges it with evidence of the continuing dual burden.',
+        'Uses the concept of the triple shift, citing Duncombe and Marsden.',
+        'Refers to patriarchy and decision-making inequalities.',
+        'Reaches a justified judgement about the extent of change.',
+      ],
+    },
+    Education: {
+      question:
+        'Explain why pupils from poorer backgrounds underachieve in school, and evaluate whether education policy has reduced the gap.',
+      marks: 6,
+      scheme: [
+        'Explains material deprivation: housing, diet and study resources.',
+        'Explains cultural factors while noting the risk of blaming the victim.',
+        'Explains labelling, setting and the self-fulfilling prophecy.',
+        'Evaluates policy such as compensatory education or pupil premium.',
+        'Notes that marketisation may increase inequality between schools.',
+        'Reaches a justified conclusion about how far the gap has narrowed.',
+      ],
+    },
+    'Globalisation and Development': {
+      question:
+        'Evaluate the view that globalisation benefits developing countries.',
+      marks: 6,
+      scheme: [
+        'Gives the case for: investment, jobs and technology transfer.',
+        'Gives the case for: access to global markets and remittances.',
+        'Gives the case against: exploitation of cheap labour.',
+        'Gives the case against: dependency and widening inequality.',
+        'Uses dependency or neoliberal theory to organise the argument.',
+        'Reaches a balanced judgement with named examples.',
+      ],
+    },
+  },
+  global_perspectives: {
+    'Research and Critical Thinking': {
+      question:
+        'Explain why an issue such as water scarcity can be described as a global issue, and identify two stakeholders with opposing interests.',
+      marks: 5,
+      scheme: [
+        'Explains that the issue affects several countries.',
+        'Explains that it requires cooperation beyond one government.',
+        'Shows how local, national and global scales interact.',
+        'Identifies one stakeholder, such as farmers, with its interest.',
+        'Identifies a contrasting stakeholder, such as industry, and explains the conflict.',
+      ],
+    },
+    'The Written Paper': {
+      question:
+        'A statistic shows a rise in floods alongside a rise in carbon emissions. Explain what can and cannot be concluded.',
+      marks: 5,
+      scheme: [
+        'States that the two variables are correlated.',
+        'Explains that correlation does not prove causation.',
+        'Identifies a possible third factor or alternative explanation.',
+        'Considers the reliability and provenance of the data.',
+        'Concludes what further evidence would be needed.',
+      ],
+    },
+    'The Individual Report': {
+      question:
+        'Explain how you would analyse a chosen global topic at local, national and global scales.',
+      marks: 6,
+      scheme: [
+        'States a focused research question and its scope.',
+        'Describes the local case and its specific effects.',
+        'Describes the national response or policy.',
+        'Describes the global pattern or international response.',
+        'Compares the three scales to generate analysis rather than description.',
+        'Explains the sources that would be referenced for each scale.',
+      ],
+    },
+    'The Team Project and Global Topics': {
+      question:
+        'Describe how a team could plan and evaluate a project on reducing plastic waste in school, and explain how individual contributions would be evidenced.',
+      marks: 6,
+      scheme: [
+        'States a clear shared aim for the project.',
+        'Describes an action plan with tasks and deadlines.',
+        'Assigns identifiable roles to each member.',
+        'Describes evidence such as minutes, drafts and photographs.',
+        'Describes how stakeholders such as pupils or staff were involved.',
+        'Evaluates both the outcome and how the team worked together.',
       ],
     },
   },

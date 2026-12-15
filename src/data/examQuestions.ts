@@ -911,6 +911,20 @@ examQuestions.eng_lit = appliedExams('eng_lit');
 examQuestions.accounting = appliedExams('accounting');
 examQuestions.geography = appliedExams('geography');
 
+// History, Art & Design, Additional Mathematics, Further Mathematics, Psychology,
+// Sociology and Global Perspectives use one exam question per unit.
+[
+  'history',
+  'art',
+  'add_math',
+  'further_math',
+  'psychology',
+  'sociology',
+  'global_perspectives',
+].forEach((code) => {
+  examQuestions[code] = appliedExams(code);
+});
+
 export function getExamQuestions(code: string): ExamQuestion[] {
   return examQuestions[code] ?? [];
 }

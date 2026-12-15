@@ -2118,3 +2118,19 @@ questions.eng_lit = appliedQuestionBank('eng_lit');
 // (see ./accounting, ./geography).
 questions.accounting = appliedQuestionBank('accounting');
 questions.geography = appliedQuestionBank('geography');
+
+// History, Art & Design, Additional Mathematics, Further Mathematics, Psychology,
+// Sociology and Global Perspectives use the same unit → chapter structure
+// (see ./history, ./artDesign, ./addMath, ./furtherMath, ./psychology,
+// ./sociology, ./globalPerspectives).
+[
+  'history',
+  'art',
+  'add_math',
+  'further_math',
+  'psychology',
+  'sociology',
+  'global_perspectives',
+].forEach((code) => {
+  questions[code] = appliedQuestionBank(code);
+});
