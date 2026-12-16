@@ -169,6 +169,32 @@ export default function LearnSubject() {
           </section>
         )}
 
+        {curriculum.code === 'chemistry' && (
+          <section className="mt-7 rounded-xl border border-secondary-200 bg-secondary-50 p-5 md:p-6 flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+            <div className="min-w-0">
+              <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-secondary-500 text-white text-[11px] font-bold uppercase tracking-wide whitespace-nowrap">
+                <i className="ri-flask-line"></i>
+                Interactive tool
+              </span>
+              <h2 className="mt-2 font-heading text-lg font-bold text-secondary-950">
+                Periodic table &amp; compound explorer
+              </h2>
+              <p className="mt-1 text-sm text-secondary-900/85 max-w-xl leading-relaxed">
+                Tap any of the 118 elements for its atomic number, mass number, electron shells and
+                atomic model, then type a formula such as NaCl, H&#8322;O or HCl to see its bonding,
+                functional groups and why it has the properties it does.
+              </p>
+            </div>
+            <Link
+              to="/periodic-table"
+              className="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-full bg-secondary-600 text-white text-sm font-bold hover:bg-secondary-700 transition-colors whitespace-nowrap shrink-0"
+            >
+              Open periodic table
+              <i className="ri-arrow-right-line"></i>
+            </Link>
+          </section>
+        )}
+
         {/* Topics */}
         <section className="mt-10">
           <h2 className="font-heading text-xl font-bold text-foreground-950">Topics</h2>

@@ -23,6 +23,7 @@ import AdminPage from "@/pages/admin/page";
 import ClassroomPage from "@/pages/classroom/page";
 import ClassTaskPage from "@/pages/classroom/task/page";
 import SettingsPage from "@/pages/settings/page";
+import PeriodicTablePage from "@/pages/periodic-table/page";
 
 const routes: RouteObject[] = [
   {
@@ -100,6 +101,10 @@ const routes: RouteObject[] = [
   {
     path: "/classroom/task/:taskId",
     element: <ClassTaskPage />,
+  },
+  {
+    path: "/periodic-table",
+    element: <PeriodicTablePage />,
   },
   {
     path: "/settings",
