@@ -95,7 +95,7 @@ export default function ElementDetail({ element, onCompound }: ElementDetailProp
         <p className="mt-4 text-sm leading-relaxed max-w-3xl">{element.summary}</p>
       </div>
 
-      <div className="p-5 md:p-7 grid grid-cols-1 lg:grid-cols-[1.15fr_0.85fr] gap-6 lg:gap-8">
+      <div className="p-5 md:p-7 grid grid-cols-1 lg:grid-cols-[1fr_1fr] gap-6 lg:gap-8">
         <div>
           <h3 className="font-heading text-sm font-bold uppercase tracking-wide text-foreground-500">
             Atomic data
@@ -131,9 +131,13 @@ export default function ElementDetail({ element, onCompound }: ElementDetailProp
 
         <div>
           <h3 className="font-heading text-sm font-bold uppercase tracking-wide text-foreground-500">
-            Atomic model
+            Atomic models
           </h3>
-          <div className="mt-3 rounded-lg border border-background-200 bg-background-50 py-5">
+          <p className="mt-1 text-[11px] leading-relaxed text-foreground-500">
+            Five ways chemists have pictured this atom — switch between them to see what each one
+            shows.
+          </p>
+          <div className="mt-3">
             <AtomModel
               symbol={element.symbol}
               protons={element.number}
@@ -141,9 +145,11 @@ export default function ElementDetail({ element, onCompound }: ElementDetailProp
               shells={element.shells}
             />
           </div>
-          <p className="mt-2 text-center text-[11px] text-foreground-500">
-            {element.number} protons · {neutrons} neutrons · {element.number} electrons in{' '}
-            {element.shells.length} shell{element.shells.length === 1 ? '' : 's'}
+          <p className="mt-3 text-center text-[11px] text-foreground-500">
+            {element.number} proton{element.number === 1 ? '' : 's'} · {neutrons} neutron
+            {neutrons === 1 ? '' : 's'} · {element.number} electron
+            {element.number === 1 ? '' : 's'} in {element.shells.length} shell
+            {element.shells.length === 1 ? '' : 's'} ({element.shells.join(', ')})
           </p>
         </div>
       </div>
