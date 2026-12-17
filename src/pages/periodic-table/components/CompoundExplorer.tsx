@@ -1,5 +1,6 @@
 import type { CompoundAnalysis } from '@/lib/chemistry';
 import FormulaText from './FormulaText';
+import FormulaPanel from './FormulaPanel';
 
 interface CompoundExplorerProps {
   query: string;
@@ -151,6 +152,8 @@ export default function CompoundExplorer({
               </p>
             </div>
           </div>
+
+          <FormulaPanel analysis={analysis} />
 
           <div>
             <h3 className="font-heading text-sm font-bold uppercase tracking-wide text-foreground-500">

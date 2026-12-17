@@ -1,6 +1,12 @@
 import { chemicalElements, elementBySymbol } from '@/data/periodicTable/elements';
 import type { ChemicalElement, ElementCategory } from '@/data/periodicTable/types';
 import { compoundDatabase, type CompoundEntry } from '@/data/periodicTable/compounds';
+import {
+  condensedFormulas,
+  displayedFormulas,
+  type DisplayedStructure,
+} from '@/data/periodicTable/structures';
+import { findIsomerSet, type IsomerSet } from '@/data/periodicTable/isomers';
 
 const SUBSCRIPTS: Record<string, string> = {
   '\u2080': '0',
@@ -180,6 +186,40 @@ export function hillKey(counts: Counts): string {
   return ordered.map((symbol) => `${symbol}${counts[symbol] > 1 ? counts[symbol] : ''}`).join('');
 }
 
+const gcd = (a: number, b: number): number => (b === 0 ? a : gcd(b, a % b));
+
+/** Highest whole number that divides every atom count (1 when already simplest). */
+function commonDivisor(counts: Counts): number {
+  const values = Object.keys(counts).map((symbol) => counts[symbol]);
+  return values.reduce((acc, value) => gcd(acc, value), values[0] ?? 1) || 1;
+}
+
+/** Simplest whole-number ratio of the atoms, written in Hill order. */
+export function empiricalFormulaOf(counts: Counts): string {
+  const divisor = commonDivisor(counts);
+  const reduced: Counts = {};
+  Object.keys(counts).forEach((symbol) => {
+    reduced[symbol] = counts[symbol] / divisor;
+  });
+  return hillKey(reduced);
+}
+
+/** Looks up a curated condensed structure and drawn structure for a formula. */
+function findStructures(
+  formula: string,
+  curatedFormula?: string
+): { condensed: string | null; displayed: DisplayedStructure | null } {
+  const keys = [formula, curatedFormula].filter((key): key is string => Boolean(key));
+  for (const key of keys) {
+    const displayed = displayedFormulas[key];
+    const condensed = condensedFormulas[key];
+    if (displayed || condensed) {
+      return { displayed: displayed ?? null, condensed: condensed ?? null };
+    }
+  }
+  return { condensed: null, displayed: null };
+}
+
 let curatedIndex: Map<string, CompoundEntry> | null = null;
 
 function getCurated(formula: string, counts: Counts): CompoundEntry | undefined {
@@ -196,9 +236,19 @@ function getCurated(formula: string, counts: Counts): CompoundEntry | undefined 
 export interface CompoundAnalysis {
   /** Formula exactly as displayed, e.g. CH3COOH. */
   formula: string;
+  /** Simplest whole-number ratio of the atoms, e.g. CH2O for glucose. */
+  empiricalFormula: string;
+  /** True when the empirical formula is the same as the molecular formula. */
+  empiricalIsMolecular: boolean;
   name: string;
   type: string;
   generalFormula: string;
+  /** Condensed structural formula, e.g. CH3\u2013CH2\u2013OH. Null when unknown. */
+  structuralFormula: string | null;
+  /** Drawn (displayed) formula, when a reliable structure is curated. */
+  displayed: DisplayedStructure | null;
+  /** Structural isomers sharing this molecular formula. */
+  isomers: IsomerSet | null;
   molarMass: number;
   parts: FormulaPart[];
   atomCount: number;
@@ -648,8 +698,13 @@ export function analyseFormula(input: string): CompoundAnalysis | null {
   if (!parsed.valid) {
     return {
       formula: parsed.formula,
+      empiricalFormula: parsed.formula,
+      empiricalIsMolecular: true,
       name: 'Unknown formula',
       type: 'Not recognised',
+      structuralFormula: null,
+      displayed: null,
+      isomers: null,
       generalFormula: '\u2014',
       molarMass: 0,
       parts: parsed.parts,
@@ -670,6 +725,11 @@ export function analyseFormula(input: string): CompoundAnalysis | null {
   }
 
   const curated = getCurated(parsed.formula, parsed.counts);
+  const structures = findStructures(parsed.formula, curated?.formula);
+  const simplestRatio = commonDivisor(parsed.counts) === 1;
+  const empiricalFormula = simplestRatio ? parsed.formula : empiricalFormulaOf(parsed.counts);
+  const empiricalIsMolecular = simplestRatio;
+  const isomers = findIsomerSet(parsed.counts);
   const metals = parsed.parts.filter((part) => isMetal(part.element));
   const nonMetals = parsed.parts.filter((part) => !isMetal(part.element));
   const organic =
@@ -720,9 +780,14 @@ export function analyseFormula(input: string): CompoundAnalysis | null {
   if (curated) {
     return {
       formula: curated.formula,
+      empiricalFormula,
+      empiricalIsMolecular,
       name: curated.name,
       type: curated.type,
       generalFormula: curated.generalFormula,
+      structuralFormula: structures.condensed,
+      displayed: structures.displayed,
+      isomers,
       molarMass: parsed.molarMass,
       parts: parsed.parts,
       atomCount: parsed.atomCount,
@@ -771,9 +836,16 @@ export function analyseFormula(input: string): CompoundAnalysis | null {
 
   return {
     formula: parsed.formula,
+    empiricalFormula,
+    empiricalIsMolecular,
     name: `Compound ${parsed.formula}`,
     type,
-    generalFormula: organic ? organicGeneralFormula(parsed.counts, parsed.formula, groups) : inorganicGeneralFormula(parsed.parts),
+    generalFormula: organic
+      ? organicGeneralFormula(parsed.counts, parsed.formula, groups)
+      : inorganicGeneralFormula(parsed.parts),
+    structuralFormula: structures.condensed,
+    displayed: structures.displayed,
+    isomers,
     molarMass: parsed.molarMass,
     parts: parsed.parts,
     atomCount: parsed.atomCount,
@@ -817,4 +889,6 @@ export const compoundExamples = [
   'CuSO4',
   'KMnO4',
   'H2',
+  'C4H10',
+  'C2H6O',
 ];

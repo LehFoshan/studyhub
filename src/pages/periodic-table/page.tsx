@@ -60,8 +60,9 @@ export default function PeriodicTablePage() {
           </h1>
           <p className="mt-2 max-w-3xl text-sm md:text-base leading-relaxed text-foreground-600">
             Every element is one tap away: atomic number, mass number, electron shells and an
-            atomic model. Then type any formula — NaCl, H₂O, HCl, CH₃COOH — to see its bonding,
-            functional groups and the reason behind each property.
+            atomic model. Then type any formula — NaCl, H₂O, HCl, CH₃COOH, C₄H₁₀ — to see its
+            molecular, empirical and displayed formulas, its structural isomers, its functional
+            groups and the reason behind each property.
           </p>
 
           <div className="mt-6 grid grid-cols-2 md:grid-cols-4 gap-3">
@@ -186,7 +187,7 @@ export default function PeriodicTablePage() {
           <h2 className="font-heading text-base font-bold text-foreground-950">
             How to read a formula
           </h2>
-          <div className="mt-4 grid grid-cols-1 md:grid-cols-3 gap-4">
+          <div className="mt-4 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
             {[
               {
                 icon: 'ri-font-size-2',
@@ -216,6 +217,17 @@ export default function PeriodicTablePage() {
                     Formula order matters: <FormulaText formula="CO" className="font-semibold" /> is
                     carbon monoxide but <FormulaText formula="Co" className="font-semibold" /> is the
                     element cobalt.
+                  </>
+                ),
+              },
+              {
+                icon: 'ri-node-tree',
+                title: 'Same atoms, different structure',
+                body: (
+                  <>
+                    <FormulaText formula="C4H10" className="font-semibold" /> can be butane, a
+                    straight chain, or 2-methylpropane, a branched chain. Same molecular formula,
+                    different displayed formula — these are structural isomers.
                   </>
                 ),
               },

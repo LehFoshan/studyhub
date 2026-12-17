@@ -238,11 +238,12 @@ export const biologyUnits: ScienceUnit[] = [
   {
     title: 'Genetics and Reproduction',
     overview:
-      'DNA, inheritance and how organisms reproduce. Genetic diagrams are the main calculation, and ratio terminology earns marks.',
+      'DNA, inheritance, how organisms reproduce, and how a gene can be cut from one organism and spliced into another. Genetic diagrams are the main calculation, and ratio terminology earns marks.',
     objectives: [
       'Describe chromosomes, genes and alleles.',
       'Use genetic diagrams to predict offspring ratios.',
       'Compare mitosis and meiosis.',
+      'Describe the steps of DNA splicing and explain why bacteria can express a human gene.',
     ],
     examTip:
       'Label both parents and all possible offspring in a genetic diagram. The gamete row is often worth a mark on its own.',
@@ -349,6 +350,53 @@ export const biologyUnits: ScienceUnit[] = [
           },
         ],
       },
+      {
+        number: 10,
+        title: 'Genetic Engineering and DNA Splicing',
+        notes: [
+          'DNA splicing (genetic engineering) means cutting a gene out of one organism and joining it into the DNA of another.',
+          'A restriction enzyme cuts DNA at a specific base sequence and leaves short single-stranded sticky ends.',
+          'The plasmid vector is cut with the same enzyme, so its sticky ends are complementary to the gene and the two can base-pair.',
+          'DNA ligase seals the sugar-phosphate backbone of the joins, forming a recombinant plasmid.',
+          'The plasmid is put into a host cell such as a bacterium, which is then selected and cloned to make the product.',
+          'The genetic code is universal, which is why a human insulin gene is read correctly by a bacterium.',
+        ],
+        facts: [
+          { term: 'Restriction enzyme', definition: 'An enzyme that cuts DNA at a specific base sequence' },
+          { term: 'Sticky end', definition: 'A short single-stranded overhang that can base-pair with a complementary end' },
+          { term: 'DNA ligase', definition: 'The enzyme that joins the sugar-phosphate backbones of DNA fragments' },
+          { term: 'Plasmid', definition: 'A small circular DNA molecule used as a vector in bacteria' },
+          { term: 'Vector', definition: 'A carrier that transfers a gene into a host cell' },
+          { term: 'Recombinant DNA', definition: 'DNA made by joining together fragments from two different organisms' },
+          { term: 'Transgenic organism', definition: 'An organism containing a gene that has been transferred from another species' },
+          { term: 'Marker gene', definition: 'A gene that shows which cells have taken up the plasmid' },
+          { term: 'Gene therapy', definition: 'Treating a genetic disorder by inserting a working copy of the faulty gene' },
+          { term: 'CRISPR-Cas9', definition: 'A gene-editing tool that cuts DNA at a chosen target sequence' },
+        ],
+        mcqs: [
+          {
+            q: 'Which enzyme cuts DNA at a specific base sequence to make sticky ends?',
+            options: ['A restriction enzyme', 'DNA ligase', 'DNA polymerase', 'A protease'],
+            answer: 0,
+            difficulty: 'medium',
+            explanation: 'A restriction enzyme recognises a specific sequence and cuts there, leaving sticky ends.',
+          },
+          {
+            q: 'Why can a bacterium make human insulin once the human gene is inserted?',
+            options: ['The genetic code is universal', 'Bacteria use different bases', 'Bacteria have a nucleus', 'Bacterial DNA is smaller'],
+            answer: 0,
+            difficulty: 'medium',
+            explanation: 'The same bases code for the same amino acids in almost all organisms, so the bacterial ribosomes translate the human gene correctly.',
+          },
+          {
+            q: 'Which enzyme joins the gene into the plasmid?',
+            options: ['DNA ligase', 'A restriction enzyme', 'DNA helicase', 'Amylase'],
+            answer: 0,
+            difficulty: 'medium',
+            explanation: 'DNA ligase seals the sugar-phosphate backbone once the matching sticky ends have base-paired.',
+          },
+        ],
+      },
     ],
   },
   {
@@ -364,7 +412,7 @@ export const biologyUnits: ScienceUnit[] = [
       'Remember energy is lost as heat at every trophic level, so biomass pyramids narrow upwards.',
     chapters: [
       {
-        number: 10,
+        number: 11,
         title: 'Ecosystems and Food Chains',
         notes: [
           'Producers make their own food and start every food chain.',
@@ -398,7 +446,7 @@ export const biologyUnits: ScienceUnit[] = [
         ],
       },
       {
-        number: 11,
+        number: 12,
         title: 'Photosynthesis and Plant Transport',
         notes: [
           'Photosynthesis: carbon dioxide + water \u2192 glucose + oxygen.',
@@ -432,7 +480,7 @@ export const biologyUnits: ScienceUnit[] = [
         ],
       },
       {
-        number: 12,
+        number: 13,
         title: 'Human Impact and Cycles',
         notes: [
           'Burning fossil fuels increases atmospheric carbon dioxide.',
